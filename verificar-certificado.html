@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <meta name="theme-color" content="#2563eb"/>
+  <title>Verificar certificado – EduPro Química</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    body{min-height:100vh;background:#eff6ff;color:#0f172a;font-family:Inter,Arial,sans-serif}
+    main{max-width:680px;margin:12vh auto;padding:0 20px}
+    .verify-card{background:#fff;border:1px solid #dbeafe;border-radius:18px;padding:32px;box-shadow:0 12px 35px rgba(15, 23, 42,.08)}
+    h1{font-size:1.55rem;margin-bottom:8px}.status{margin:18px 0;padding:14px;border-radius:10px;font-weight:700}
+    .valid{background:#eff6ff;color:#1e40af}.invalid{background:#eff6ff;color:#1e3a8a}
+    dl{display:grid;grid-template-columns:150px 1fr;gap:12px;font-size:.92rem}dt{font-weight:700;color:#475569}dd{margin:0;overflow-wrap:anywhere}
+    .verify-breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:18px;color:#475569;font-size:.8rem}
+    .verify-breadcrumb a{color:#2563eb;font-weight:600}.verify-breadcrumb [aria-current=page]{font-weight:700}
+    @media(max-width:520px){.verify-card{padding:24px 18px}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:10px}}
+  </style>
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <main>
+    <article class="verify-card">
+      <nav class="verify-breadcrumb" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Verificar certificado</span>
+      </nav>
+      <h1>Verificación de certificado</h1>
+      <p>Consulta la autenticidad de un certificado emitido por EduPro Química.</p>
+      <div id="verification-status" class="status" role="status">Verificando código…</div>
+      <dl id="certificate-details" hidden></dl>
+    </article>
+  </main>
+  <script src="js/auth-api.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script>
+    (async function verifyCertificate() {
+      const code = new URLSearchParams(location.search).get('code') || '';
+      const status = document.getElementById('verification-status');
+      const details = document.getElementById('certificate-details');
+      if (!code) {
+        status.className = 'status invalid';
+        status.textContent = 'Falta el código del certificado.';
+        return;
+      }
+      try {
+        const result = await AuthAPI.apiRequest('api/certificates.php', 'verify', null, { code });
+        if (!result?.ok || !result.certificate) throw new Error(result?.error || 'Certificado no válido.');
+        const certificate = result.certificate;
+        status.className = 'status valid';
+        status.textContent = 'Certificado auténtico';
+        const fields = [
+          ['Nombre', certificate.studentName],
+          ['Curso', certificate.courseName],
+          ['Calificación', `${certificate.score}/100`],
+          ['Duración', `${certificate.hours} horas`],
+          ['Fecha de emisión', new Date(certificate.issuedAt).toLocaleDateString('es-MX')],
+          ['Código', certificate.code],
+        ];
+        details.replaceChildren(...fields.flatMap(([label, value]) => {
+          const term = document.createElement('dt');
+          term.textContent = label;
+          const description = document.createElement('dd');
+          description.textContent = value;
+          return [term, description];
+        }));
+        details.hidden = false;
+      } catch (error) {
+        status.className = 'status invalid';
+        status.textContent = error.message || 'No se pudo verificar el certificado.';
+      }
+    })();
+  </script>
+</body>
+</html>
