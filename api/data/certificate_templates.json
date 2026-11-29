@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "courseId": 1,
+        "title": "Certificado de Completación – Química Orgánica I",
+        "body": "Se certifica que [NOMBRE_ESTUDIANTE] ha completado satisfactoriamente el curso de [NOMBRE_CURSO] con una duración de [HORAS] horas, otorgado el día [FECHA].",
+        "signer": "Dr. Roberto Vega",
+        "signerRole": "Director Académico",
+        "color": "#2563eb",
+        "logo": ""
+    },
+    {
+        "id": 3,
+        "courseId": 3,
+        "title": "Certificado de Completación – Química Inorgánica I",
+        "body": "La institución EduPro certifica que [NOMBRE_ESTUDIANTE] ha concluido exitosamente el programa de [NOMBRE_CURSO] el día [FECHA].",
+        "signer": "Dra. Patricia Moreno",
+        "signerRole": "Coordinadora de Química",
+        "color": "#0284c7",
+        "logo": ""
+    }
+]

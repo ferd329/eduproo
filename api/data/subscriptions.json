@@ -1,0 +1,40 @@
+[
+    {
+        "id": 1,
+        "folio": "PAY-20261127-DF5B8E",
+        "email": "damian68225@gmail.com",
+        "buyerName": "fullstack",
+        "itemType": "course",
+        "itemId": 2,
+        "itemTitle": "Química Orgánica II: Reacciones Avanzadas",
+        "start": "2026-11-27",
+        "end": "2036-11-24",
+        "status": "activa"
+    },
+    {
+        "id": 2,
+        "folio": "PAY-20261128-FBBC8F",
+        "email": "damian68225@gmail.com",
+        "buyerName": "fullstack",
+        "itemType": "course",
+        "itemId": 4,
+        "itemTitle": "Química Inorgánica II: Compuestos y Reacciones",
+        "courseIds": [],
+        "start": "2026-11-28",
+        "end": "2036-11-25",
+        "status": "activa"
+    },
+    {
+        "id": 3,
+        "folio": "PAY-20261128-1933D4",
+        "email": "damian68225@gmail.com",
+        "buyerName": "fullstack",
+        "itemType": "course",
+        "itemId": 4,
+        "itemTitle": "Química Inorgánica II: Compuestos y Reacciones",
+        "courseIds": [],
+        "start": "2026-11-28",
+        "end": "2036-11-25",
+        "status": "activa"
+    }
+]

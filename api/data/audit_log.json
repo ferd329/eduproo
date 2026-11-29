@@ -1,0 +1,20 @@
+[
+    {
+        "id": 2,
+        "actor": "AutoScheduler",
+        "role": "sistema",
+        "action": "Respaldo automático",
+        "entity": "Respaldos",
+        "detail": "backup_2026-11-29_16-14-45.json",
+        "createdAt": "2026-11-29T16:14:46-06:00"
+    },
+    {
+        "id": 1,
+        "actor": "AutoScheduler",
+        "role": "sistema",
+        "action": "Respaldo automático",
+        "entity": "Respaldos",
+        "detail": "backup_2026-11-28_00-07-09.json",
+        "createdAt": "2026-11-28T00:07:09-06:00"
+    }
+]

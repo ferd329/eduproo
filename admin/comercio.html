@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/pwa-icon.svg"/>
+  <title>Preventa – Admin EduPro Química</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <link rel="stylesheet" href="../css/commerce.css"/>
+  <link rel="stylesheet" href="css/admin.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body{padding-top:96px}.admin-commerce{padding-bottom:48px}.admin-commerce h1{margin-bottom:20px}
+    .commerce-table{width:100%;border-collapse:collapse}.commerce-table th,.commerce-table td{text-align:left;padding:10px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+    .commerce-table th{color:var(--text-muted);font-size:.85rem}.commerce-table-wrap{overflow-x:auto}
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><i class="fas fa-flask"></i> EduPro Química Admin</a>
+      <nav class="nav-links"><a href="index.html">Panel principal</a><a href="../index.html">Ver sitio</a></nav>
+    </div>
+  </header>
+  <main class="container admin-commerce">
+    <h1>Registros de preventa</h1>
+    <section class="commerce-card">
+      <p id="admin-commerce-status" aria-live="polite">Cargando registros…</p>
+      <div class="commerce-table-wrap">
+        <table class="commerce-table">
+          <thead><tr><th>Curso</th><th>Correo</th><th>Registro</th><th>Notificación</th></tr></thead>
+          <tbody id="early-list"></tbody>
+        </table>
+      </div>
+    </section>
+    <form class="commerce-card commerce-form" id="notify-form" style="margin-top:24px">
+      <h2>Enviar aviso de disponibilidad</h2>
+      <label for="notify-course">Curso</label>
+      <select id="notify-course" name="course" required><option value="">Selecciona un curso</option></select>
+      <label for="notify-message">Mensaje</label>
+      <textarea id="notify-message" name="message" rows="5" maxlength="1200" required placeholder="Incluye cómo pueden consultar o comprar el curso."></textarea>
+      <button type="submit" class="btn-primary">Enviar correo a interesados</button>
+      <p class="commerce-feedback" id="notify-feedback" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="../js/auth-api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const status = document.getElementById('admin-commerce-status');
+      const list = document.getElementById('early-list');
+      const courseSelect = document.getElementById('notify-course');
+
+      function cell(row, value) {
+        const td = document.createElement('td');
+        td.textContent = value || '—';
+        row.appendChild(td);
+      }
+
+      async function loadRegistrations() {
+        try {
+          const result = await AuthAPI.apiRequest('api/commerce.php', 'early_bird_list');
+          if (!result || !result.ok) throw new Error(result && result.error ? result.error : 'No se pudieron cargar los registros.');
+          const courses = new Set();
+          (result.entries || []).forEach(entry => {
+            const row = document.createElement('tr');
+            cell(row, entry.course);
+            cell(row, entry.email);
+            cell(row, entry.createdAt ? new Date(entry.createdAt).toLocaleString() : '');
+            cell(row, entry.notifiedAt ? new Date(entry.notifiedAt).toLocaleString() : 'Pendiente');
+            list.appendChild(row);
+            courses.add(entry.course);
+          });
+          Array.from(courses).sort((a, b) => a.localeCompare(b, 'es')).forEach(course => {
+            const option = document.createElement('option');
+            option.value = course;
+            option.textContent = course;
+            courseSelect.appendChild(option);
+          });
+          status.textContent = `${(result.entries || []).length} registro(s).`;
+        } catch (error) {
+          status.textContent = `No se pudieron cargar los registros: ${error.message}`;
+        }
+      }
+
+      document.getElementById('notify-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const button = form.querySelector('button[type="submit"]');
+        const feedback = document.getElementById('notify-feedback');
+        button.disabled = true;
+        feedback.textContent = 'Enviando…';
+        feedback.dataset.state = '';
+        try {
+          const result = await AuthAPI.apiRequest('api/commerce.php', 'early_bird_notify', {
+            course: courseSelect.value,
+            message: document.getElementById('notify-message').value.trim()
+          });
+          if (!result || !result.ok) throw new Error(result && result.error ? result.error : 'No se pudo enviar el aviso.');
+          feedback.textContent = `Avisos enviados: ${result.sent}. No enviados: ${result.failed}.`;
+          feedback.dataset.state = result.failed ? 'error' : 'success';
+        } catch (error) {
+          feedback.textContent = error.message || 'No se pudo enviar el aviso.';
+          feedback.dataset.state = 'error';
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      loadRegistrations();
+    })();
+  </script>
+</body>
+</html>

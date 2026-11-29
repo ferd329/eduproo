@@ -1,0 +1,21 @@
+{
+    "enabled": true,
+    "interval": 5000,
+    "slides": [
+        {
+            "image": "assets\/img\/course-1.webp",
+            "title": "",
+            "link": "#cursos"
+        },
+        {
+            "image": "assets\/img\/course-3.webp",
+            "title": "",
+            "link": "#cursos"
+        },
+        {
+            "image": "assets\/img\/course-5.webp",
+            "title": "",
+            "link": "#cursos"
+        }
+    ]
+}

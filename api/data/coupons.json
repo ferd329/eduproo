@@ -1,0 +1,29 @@
+[
+  {
+    "code": "QUIMICA15",
+    "percent": 15,
+    "enabled": true,
+    "public": true,
+    "title": "Descuento en cursos de química",
+    "description": "Ahorra 15% en cursos o suscripciones elegibles.",
+    "allowedTypes": ["course", "subscription"]
+  },
+  {
+    "code": "RETO20",
+    "percent": 20,
+    "enabled": true,
+    "public": true,
+    "title": "Reto de aprendizaje",
+    "description": "Ahorra 20% en cursos o suscripciones elegibles.",
+    "allowedTypes": ["course", "subscription"]
+  },
+  {
+    "code": "EXCELENCIA25",
+    "percent": 25,
+    "enabled": true,
+    "public": true,
+    "title": "Descuento por excelencia",
+    "description": "Ahorra 25% en cursos o suscripciones elegibles.",
+    "allowedTypes": ["course", "subscription"]
+  }
+]

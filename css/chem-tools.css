@@ -1,0 +1,159 @@
+.chem-tools-page { padding-top: 68px; background: var(--bg-alt); min-height: 100vh; }
+.chem-tools-hero {
+  padding: 64px 0 42px;
+  color: #fff;
+  background: linear-gradient(125deg, #1e3a8a, #1d4ed8 58%, #1d4ed8);
+}
+.chem-tools-hero h1 { margin-top: 10px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; }
+.chem-tools-hero p { margin-top: 12px; color: rgba(255,255,255,.82); max-width: 680px; }
+.chem-tools-hero .section-tag { color: #bfdbfe; background: rgba(255,255,255,.12); }
+.chem-tools-nav { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+.chem-tools-nav a {
+  padding: 8px 13px;
+  color: #fff;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 600;
+}
+.chem-tools-nav a:hover { background: rgba(255,255,255,.24); }
+.chem-tools-content { padding-top: 34px; padding-bottom: 64px; }
+.chem-tool-section {
+  scroll-margin-top: 92px;
+  margin-bottom: 26px;
+  padding: clamp(20px, 4vw, 34px);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.chem-section-heading { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 22px; }
+.chem-tool-icon {
+  display: grid;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  background: #eff6ff;
+  border-radius: 14px;
+  font-size: 1.55rem;
+}
+.chem-section-heading h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.3; }
+.chem-section-heading p { max-width: 760px; margin-top: 5px; color: var(--text-muted); font-size: .92rem; }
+.chem-section-heading code, .chem-form code { color: var(--primary-dark); font-weight: 700; }
+.chem-muted { color: var(--text-muted); font-size: .84rem; }
+.chem-search { display: flex; align-items: center; gap: 10px; max-width: 680px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; }
+.chem-search i { color: var(--primary); }
+.chem-search input { width: 100%; min-height: 48px; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; }
+#glossary-count { margin: 12px 0; }
+.glossary-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.glossary-item { padding: 15px; border: 1px solid var(--border); border-radius: 11px; background: var(--bg-alt); }
+.glossary-item h3 { margin-bottom: 5px; color: var(--primary-dark); font-size: .95rem; }
+.glossary-item p { color: var(--text-muted); font-size: .86rem; line-height: 1.55; }
+.glossary-category { display: inline-block; margin-top: 9px; color: var(--primary); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.chem-form { display: grid; gap: 10px; max-width: 780px; }
+.chem-form label, .exam-toolbar label { font-size: .85rem; font-weight: 700; }
+.chem-form input, .chem-form select, .exam-toolbar select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.chem-inline-form { display: flex; align-items: end; gap: 10px; }
+.chem-inline-form label { display: grid; flex: 1; gap: 7px; }
+.chem-form .btn-primary, .flashcard .btn-primary { min-height: 44px; padding: 10px 20px; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.chem-form small { color: var(--text-muted); font-size: .8rem; }
+.chem-result { margin-top: 16px; }
+.chem-result:empty { display: none; }
+.chem-result-box { padding: 16px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; }
+.chem-result-box h3 { margin-bottom: 7px; color: #1e3a8a; font-size: 1rem; }
+.chem-result-box p { color: var(--text); }
+.chem-result-box ol, .chem-result-box ul { margin: 9px 0 0 20px; list-style: decimal; color: var(--text-muted); font-size: .88rem; }
+.chem-result-box li + li { margin-top: 4px; }
+.chem-error { padding: 12px 14px; border: 1px solid #bfdbfe; border-radius: 9px; background: #eff6ff; color: #1e40af; font-size: .88rem; }
+.flashcard-toolbar, .exam-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.btn-chem-outline { padding: 9px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--primary-dark); cursor: pointer; font: inherit; font-size: .82rem; font-weight: 700; }
+.btn-chem-outline:hover { background: #eff6ff; border-color: #bfdbfe; }
+.flashcard { min-height: 220px; padding: 24px; border-radius: 15px; background: linear-gradient(145deg, #eff6ff, #f8fbff); text-align: center; }
+.flashcard-category, .challenge-label { color: var(--primary); font-size: .75rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.flashcard-text { max-width: 720px; margin: 22px auto; font-size: clamp(1.1rem, 3vw, 1.45rem); font-weight: 700; }
+.flashcard-answer { max-width: 720px; margin: -7px auto 18px; color: var(--text-muted); }
+.flashcard-grades { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 15px; }
+.flashcard-grades button { padding: 9px 14px; border: 0; border-radius: 8px; color: #fff; cursor: pointer; font: inherit; font-size: .82rem; font-weight: 700; }
+.grade-again { background: #1d4ed8; } .grade-hard { background: #60a5fa; } .grade-good { background: #2563eb; } .grade-easy { background: #2563eb; }
+.challenge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.challenge-card { padding: 20px; border: 1px solid var(--border); border-radius: 13px; background: var(--bg-alt); }
+.challenge-card h3 { margin: 8px 0 14px; font-size: 1rem; line-height: 1.45; }
+.challenge-weekly { background: #eff6ff; border-color: #dbeafe; }
+.challenge-options { display: grid; gap: 8px; }
+.challenge-option, .exam-option {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  font-size: .86rem;
+}
+.challenge-option:hover, .exam-option:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+.challenge-option:disabled, .exam-option:disabled { cursor: default; opacity: .8; }
+.challenge-option.is-correct, .exam-option.is-correct { border-color: #3b82f6; background: #eff6ff; }
+.challenge-option.is-wrong, .exam-option.is-wrong { border-color: #2563eb; background: #eff6ff; }
+.challenge-feedback, .exam-feedback { margin-top: 11px; color: var(--text-muted); font-size: .84rem; line-height: 1.5; }
+.challenge-feedback strong { color: var(--text); }
+.path-intro { margin-bottom: 18px; color: var(--text-muted); }
+.path-month { margin: 10px 0; border: 1px solid var(--border); border-radius: 11px; background: var(--bg); }
+.path-month summary { padding: 15px 18px; cursor: pointer; font-weight: 700; }
+.path-month[open] summary { color: var(--primary-dark); border-bottom: 1px solid var(--border); }
+.path-month-body { padding: 16px 20px 19px; }
+.path-month-body h4 { margin: 12px 0 6px; font-size: .88rem; }
+.path-month-body ul { list-style: disc; margin-left: 20px; color: var(--text-muted); font-size: .86rem; }
+.path-month-body li + li { margin-top: 4px; }
+.path-month-body p { color: var(--text-muted); font-size: .86rem; }
+.path-check { display: inline-flex; align-items: center; gap: 8px; margin-top: 13px; font-size: .84rem; font-weight: 700; }
+.path-check input { accent-color: var(--primary); }
+.exam-toolbar label { display: flex; align-items: center; gap: 8px; }
+.exam-question { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-alt); }
+.exam-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.exam-meta span { padding: 4px 9px; border-radius: 99px; background: #eff6ff; color: var(--primary-dark); font-size: .72rem; font-weight: 800; }
+.exam-question h3 { margin-bottom: 14px; font-size: 1rem; line-height: 1.5; }
+.exam-options { display: grid; gap: 8px; }
+.exam-next { margin-top: 14px; padding: 9px 16px; border: 0; border-radius: 99px; background: var(--primary); color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+.exam-empty { color: var(--text-muted); text-align: center; padding: 18px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+html[data-theme="dark"] .chem-tool-section,
+html[data-theme="dark"] .glossary-item,
+html[data-theme="dark"] .challenge-card,
+html[data-theme="dark"] .exam-question,
+html[data-theme="dark"] .path-month,
+html[data-theme="dark"] .flashcard { background: #0f2747; border-color: var(--border); }
+html[data-theme="dark"] .chem-result-box { background: #172554; border-color: #1e40af; }
+html[data-theme="dark"] .chem-result-box h3,
+html[data-theme="dark"] .glossary-item h3,
+html[data-theme="dark"] .path-month[open] summary { color: #bfdbfe; }
+html[data-theme="dark"] .challenge-weekly { background: #1e3a8a; border-color: #1e40af; }
+html[data-theme="dark"] .challenge-option:hover,
+html[data-theme="dark"] .exam-option:hover:not(:disabled),
+html[data-theme="dark"] .btn-chem-outline:hover { background: #172554; }
+html[data-theme="dark"] .exam-meta span { background: #172554; color: #bfdbfe; }
+html[data-theme="dark"] .chem-error { background: #450a0a; border-color: #7f1d1d; color: #bfdbfe; }
+
+@media (max-width: 700px) {
+  .chem-tools-hero { padding: 44px 0 32px; }
+  .chem-tools-content { padding-left: 16px; padding-right: 16px; }
+  .chem-inline-form { align-items: stretch; flex-direction: column; }
+  .chem-inline-form button { width: 100%; }
+  .challenge-grid { grid-template-columns: 1fr; }
+  .flashcard { padding: 20px 14px; }
+  .chem-tools-nav { gap: 7px; }
+  .chem-tools-nav a { padding: 7px 10px; }
+}

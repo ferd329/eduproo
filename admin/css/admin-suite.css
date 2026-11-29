@@ -1,0 +1,208 @@
+/* ============================================================
+   ADMIN SUITE – Reseñas, Quizzes, CRM, Reportes, Bitácora, Respaldos
+   ============================================================ */
+
+.suite-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.suite-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.suite-kpi {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+
+.suite-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.suite-kpi-val {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.banner-slides-admin {
+  display: grid;
+  gap: 16px;
+}
+
+.banner-slide-admin {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+}
+
+.banner-slide-preview {
+  min-height: 150px;
+  border-radius: 10px;
+  background-position: center;
+  background-size: cover;
+}
+
+.banner-slide-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  align-content: start;
+}
+
+.banner-slide-fields label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.banner-slide-fields .banner-link {
+  grid-column: span 1;
+}
+
+.banner-upload-label,
+.banner-remove {
+  align-self: end;
+  justify-content: center;
+  height: 38px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .banner-slide-admin {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-slide-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.suite-kpi-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #1d4ed8;
+  margin: 2px;
+}
+
+.badge-role.soporte {
+  background: #cffafe;
+  color: #0369a1;
+}
+
+.badge-status.pendiente {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-status.aprobada {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-status.rechazada {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.badge-stage {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.badge-stage.nuevo { background: #dbeafe; color: #1e40af; }
+.badge-stage.contactado { background: #dbeafe; color: #1e40af; }
+.badge-stage.en_riesgo { background: #dbeafe; color: #1e3a8a; }
+.badge-stage.vip { background: #dbeafe; color: #1e40af; }
+
+.stars-inline {
+  color: #2563eb;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.role-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.role-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: var(--bg);
+}
+
+.role-card h4 {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.role-card ul {
+  padding-left: 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.quiz-opt-row {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.backup-config-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+html[data-theme="dark"] .suite-kpi,
+html[data-theme="dark"] .role-card {
+  background: #111c2e;
+  border-color: var(--border);
+}

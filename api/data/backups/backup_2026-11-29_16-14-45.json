@@ -1,0 +1,155 @@
+{
+    "createdAt": "2026-11-29T16:14:45-06:00",
+    "trigger": "automatico",
+    "actor": "AutoScheduler",
+    "collections": {
+        "users.json": [
+            {
+                "id": 1,
+                "name": "Administrador",
+                "email": "ferrergilfernandodamian@gmail.com",
+                "password": "$2y$10$Z95ICTx4ZcaEmJfPze7PQubeUl5cQDpyHC\/ZNjHFHh.sl6SFzyMUa",
+                "role": "admin",
+                "status": "activo",
+                "registered": "2026-11-27",
+                "token": null,
+                "token_exp": null
+            },
+            {
+                "id": 2,
+                "name": "fullstack",
+                "email": "damian68225@gmail.com",
+                "password": "$2y$10$ZD.I6w5qWYdebMpweNhBVeRRr4083kKGg.RZtW98uE0O3Yid1sGqS",
+                "role": "estudiante",
+                "status": "activo",
+                "registered": "2026-11-27",
+                "token": null,
+                "token_exp": null
+            }
+        ],
+        "payments.json": [
+            {
+                "id": 1,
+                "folio": "PAY-20261127-DF5B8E",
+                "itemType": "course",
+                "itemId": 2,
+                "itemTitle": "Química Orgánica II: Reacciones Avanzadas",
+                "amount": 2200,
+                "currency": "MXN",
+                "method": "card",
+                "details": {
+                    "brand": "Visa",
+                    "last4": "4242",
+                    "holder": "fullstack"
+                },
+                "buyerName": "fullstack",
+                "buyerEmail": "damian68225@gmail.com",
+                "status": "pagado",
+                "mode": "sandbox",
+                "createdAt": "2026-11-27T19:41:47-06:00"
+            },
+            {
+                "id": 2,
+                "folio": "PAY-20261128-FBBC8F",
+                "itemType": "course",
+                "itemId": 4,
+                "itemTitle": "Química Inorgánica II: Compuestos y Reacciones",
+                "originalAmount": 1900,
+                "baseAmount": 1900,
+                "couponCode": null,
+                "couponType": null,
+                "discountPercent": 0,
+                "amount": 1900,
+                "currency": "MXN",
+                "method": "oxxo",
+                "details": {
+                    "store": "OXXO Pay",
+                    "reference": "93002615625193"
+                },
+                "buyerName": "fullstack",
+                "buyerEmail": "damian68225@gmail.com",
+                "status": "pagado",
+                "mode": "sandbox",
+                "createdAt": "2026-11-28T18:10:43-06:00"
+            },
+            {
+                "id": 3,
+                "folio": "PAY-20261128-1933D4",
+                "itemType": "course",
+                "itemId": 4,
+                "itemTitle": "Química Inorgánica II: Compuestos y Reacciones",
+                "originalAmount": 1900,
+                "baseAmount": 1900,
+                "couponCode": null,
+                "couponType": null,
+                "discountPercent": 0,
+                "amount": 1900,
+                "currency": "MXN",
+                "method": "oxxo",
+                "details": {
+                    "store": "OXXO Pay",
+                    "reference": "93003758097341"
+                },
+                "buyerName": "fullstack",
+                "buyerEmail": "damian68225@gmail.com",
+                "status": "pagado",
+                "mode": "sandbox",
+                "createdAt": "2026-11-28T18:11:20-06:00"
+            }
+        ],
+        "subscriptions.json": [
+            {
+                "id": 1,
+                "folio": "PAY-20261127-DF5B8E",
+                "email": "damian68225@gmail.com",
+                "buyerName": "fullstack",
+                "itemType": "course",
+                "itemId": 2,
+                "itemTitle": "Química Orgánica II: Reacciones Avanzadas",
+                "start": "2026-11-27",
+                "end": "2036-11-24",
+                "status": "activa"
+            },
+            {
+                "id": 2,
+                "folio": "PAY-20261128-FBBC8F",
+                "email": "damian68225@gmail.com",
+                "buyerName": "fullstack",
+                "itemType": "course",
+                "itemId": 4,
+                "itemTitle": "Química Inorgánica II: Compuestos y Reacciones",
+                "courseIds": [],
+                "start": "2026-11-28",
+                "end": "2036-11-25",
+                "status": "activa"
+            },
+            {
+                "id": 3,
+                "folio": "PAY-20261128-1933D4",
+                "email": "damian68225@gmail.com",
+                "buyerName": "fullstack",
+                "itemType": "course",
+                "itemId": 4,
+                "itemTitle": "Química Inorgánica II: Compuestos y Reacciones",
+                "courseIds": [],
+                "start": "2026-11-28",
+                "end": "2036-11-25",
+                "status": "activa"
+            }
+        ],
+        "reviews.json": [],
+        "crm.json": [],
+        "quizzes.json": [],
+        "audit_log.json": [
+            {
+                "id": 1,
+                "actor": "AutoScheduler",
+                "role": "sistema",
+                "action": "Respaldo automático",
+                "entity": "Respaldos",
+                "detail": "backup_2026-11-28_00-07-09.json",
+                "createdAt": "2026-11-28T00:07:09-06:00"
+            }
+        ]
+    }
+}

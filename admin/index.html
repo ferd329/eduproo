@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/pwa-icon.svg"/>
+  <title>Admin – EduPro Química</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <link rel="stylesheet" href="css/admin.css"/>
+  <link rel="stylesheet" href="css/admin-suite.css"/>
+  <link rel="stylesheet" href="../css/preloader.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/features.css" />
+</head>
+<body class="admin-body">
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="../js/preloader.js"></script>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-flask"></i>
+        <div>
+          <span class="logo-title">EduPro Química</span>
+          <span class="logo-sub">Química</span>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="banner">
+        <i class="fas fa-images"></i><span>Banner de Inicio</span>
+      </a>
+      <a href="#" class="nav-item" data-page="courses">
+        <i class="fas fa-book-open"></i><span>Cursos</span>
+      </a>
+      <a href="react-courses-build/index.html" class="nav-item">
+        <i class="fab fa-react" aria-hidden="true"></i><span>Catálogo React + BD</span>
+      </a>
+      <a href="#" class="nav-item" data-page="topics">
+        <i class="fas fa-list-ul"></i><span>Temas por Curso</span>
+      </a>
+      <a href="#" class="nav-item" data-page="videos">
+        <i class="fab fa-youtube"></i><span>Videos de YouTube</span>
+      </a>
+      <a href="#" class="nav-item" data-page="quizzes">
+        <i class="fas fa-question-circle"></i><span>Constructor Quizzes</span>
+      </a>
+
+      <div class="nav-section-label">Gestión</div>
+      <a href="#" class="nav-item" data-page="users">
+        <i class="fas fa-users"></i><span>Usuarios</span>
+      </a>
+      <a href="#" class="nav-item" data-page="crm">
+        <i class="fas fa-address-book"></i><span>CRM Alumnos</span>
+      </a>
+      <a href="#" class="nav-item" data-page="reviews">
+        <i class="fas fa-star"></i><span>Moderar Reseñas</span>
+      </a>
+      <a href="#" class="nav-item" data-page="subscriptions">
+        <i class="fas fa-id-card"></i><span>Suscripciones</span>
+      </a>
+      <a href="comercio.html" class="nav-item">
+        <i class="fas fa-bullhorn"></i><span>Preventa</span>
+      </a>
+      <a href="#" class="nav-item" data-page="certificates">
+        <i class="fas fa-certificate"></i><span>Certificados</span>
+      </a>
+
+      <div class="nav-section-label">Análisis y Sistema</div>
+      <a href="#" class="nav-item" data-page="reports">
+        <i class="fas fa-chart-line"></i><span>Reportes y CSV</span>
+      </a>
+      <a href="#" class="nav-item" data-page="analytics">
+        <i class="fas fa-chart-area"></i><span>Analítica del sitio</span>
+      </a>
+      <a href="#" class="nav-item" data-page="affiliates">
+        <i class="fas fa-handshake"></i><span>Programa de afiliados</span>
+      </a>
+      <a href="#" class="nav-item" data-page="audit">
+        <i class="fas fa-user-shield"></i><span>Roles y Bitácora</span>
+      </a>
+      <a href="#" class="nav-item" data-page="backups">
+        <i class="fas fa-database"></i><span>Respaldos BD</span>
+      </a>
+      <a href="../index.html" class="nav-item">
+        <i class="fas fa-globe"></i><span>Ver Sitio Web</span>
+      </a>
+      <a href="#" class="nav-item" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main" id="adminMain">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <div class="breadcrumb"><span id="breadcrumb-text">Dashboard</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Buscar…" id="globalSearch"/>
+        </div>
+        <div class="topbar-avatar">
+          <div class="avatar-circle" id="topbar-user-avatar">A</div>
+          <span id="topbar-user-name">Administrador</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content" id="pageContent">
+
+      <!-- ======= DASHBOARD ======= -->
+      <section class="page" id="page-dashboard" style="display:block">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p>Resumen general de la plataforma</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-courses">6</span>
+              <span class="stat-label">Cursos activos</span>
+            </div>
+          </div>
+          <div class="stat-card sky">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-users">124</span>
+              <span class="stat-label">Usuarios registrados</span>
+            </div>
+          </div>
+          <div class="stat-card light-blue">
+            <div class="stat-icon"><i class="fas fa-id-card"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-subs">89</span>
+              <span class="stat-label">Suscripciones activas</span>
+            </div>
+          </div>
+          <div class="stat-card deep-blue">
+            <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-certs">47</span>
+              <span class="stat-label">Certificados emitidos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Best sellers -->
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-header-admin">
+              <h3><i class="fas fa-fire"></i> Cursos Más Vendidos</h3>
+            </div>
+            <div class="card-body-admin">
+              <div class="bestsellers-list" id="bestsellers-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-admin">
+              <h3><i class="fas fa-clock"></i> Últimos Registros</h3>
+            </div>
+            <div class="card-body-admin">
+              <table class="admin-table compact">
+                <thead><tr><th>Usuario</th><th>Curso</th><th>Fecha</th></tr></thead>
+                <tbody id="recent-regs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue chart placeholder -->
+        <div class="card mt-24">
+          <div class="card-header-admin">
+            <h3><i class="fas fa-chart-bar"></i> Ventas por Categoría</h3>
+          </div>
+          <div class="card-body-admin">
+            <div class="bar-chart-wrapper" id="bar-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= BANNER DE INICIO ======= -->
+      <section class="page" id="page-banner" style="display:none">
+        <div class="page-header">
+          <div>
+            <h1>Banner de Inicio</h1>
+            <p>Administra las imágenes del inicio. La rotación automática está desactivada; cada visitante puede elegir la imagen.</p>
+          </div>
+          <label class="backup-config-bar" style="width:auto;gap:8px">
+            <input type="checkbox" id="banner-enabled" checked/>
+            <span>Activar banner</span>
+          </label>
+        </div>
+
+        <div class="card" style="margin-bottom:24px">
+          <div class="card-header-admin"><h3><i class="fas fa-sliders-h"></i> Configuración general</h3></div>
+          <div class="card-body-admin">
+            <div class="backup-config-bar">
+              <span>El visitante cambia de imagen con los controles del banner.</span>
+              <button class="btn-admin btn-primary" id="btn-save-banner"><i class="fas fa-save"></i> Guardar configuración</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-admin">
+            <h3><i class="fas fa-images"></i> Imágenes del banner</h3>
+            <button class="btn-admin btn-primary" id="btn-add-banner-slide"><i class="fas fa-plus"></i> Agregar imagen</button>
+          </div>
+          <div class="card-body-admin">
+            <div id="banner-slides-admin" class="banner-slides-admin"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= CURSOS ======= -->
+      <section class="page" id="page-courses" style="display:none">
+        <div class="page-header">
+          <h1>Gestión de Cursos</h1>
+          <button class="btn-admin btn-primary" id="btn-add-course">
+            <i class="fas fa-plus"></i> Agregar Curso
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-header-admin">
+            <div class="table-toolbar">
+              <input type="text" class="search-input" placeholder="Buscar curso…" id="course-search"/>
+              <select class="filter-select" id="course-filter-cat">
+                <option value="">Todas las categorías</option>
+                <option value="organica">Química Orgánica</option>
+                <option value="inorganica">Química Inorgánica</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body-admin">
+            <table class="admin-table" id="courses-table">
+              <thead>
+                <tr>
+                  <th>Curso</th>
+                  <th>Categoría</th>
+                  <th>Duración</th>
+                  <th>Precio</th>
+                  <th>Alumnos</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="courses-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= TEMAS ======= -->
+      <section class="page" id="page-topics" style="display:none">
+        <div class="page-header">
+          <h1>Temas por Curso</h1>
+          <button class="btn-admin btn-primary" id="btn-add-topic">
+            <i class="fas fa-plus"></i> Agregar Tema
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-header-admin">
+            <div class="table-toolbar">
+              <select class="filter-select" id="topics-course-filter">
+                <option value="">Todos los cursos</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body-admin">
+            <table class="admin-table" id="topics-table">
+              <thead>
+                <tr><th>#</th><th>Tema</th><th>Curso</th><th>Duración</th><th>Descripción</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="topics-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= VIDEOS ======= -->
+      <section class="page" id="page-videos" style="display:none">
+        <div class="page-header">
+          <h1>Videos de YouTube</h1>
+          <button class="btn-admin btn-primary" id="btn-add-video">
+            <i class="fas fa-plus"></i> Agregar Video
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-header-admin">
+            <div class="table-toolbar">
+              <select class="filter-select" id="videos-course-filter">
+                <option value="">Todos los cursos</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body-admin">
+            <div class="videos-grid" id="videos-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= USUARIOS ======= -->
+      <section class="page" id="page-users" style="display:none">
+        <div class="page-header">
+          <h1>Usuarios Registrados</h1>
+          <div class="suite-toolbar">
+            <button class="btn-admin btn-ghost" id="btn-export-users-csv">
+              <i class="fas fa-file-csv"></i> Exportar Alumnos CSV
+            </button>
+            <button class="btn-admin btn-primary" id="btn-add-user">
+              <i class="fas fa-plus"></i> Agregar Usuario
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header-admin">
+            <div class="table-toolbar">
+              <input type="text" class="search-input" placeholder="Buscar usuario…" id="user-search"/>
+              <select class="filter-select" id="user-filter-role">
+                <option value="">Todos los roles</option>
+                <option value="estudiante">Estudiante</option>
+                <option value="instructor">Instructor</option>
+                <option value="soporte">Soporte</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body-admin">
+            <table class="admin-table" id="users-table">
+              <thead>
+                <tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Cursos</th><th>Registro</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= SUSCRIPCIONES ======= -->
+      <section class="page" id="page-subscriptions" style="display:none">
+        <div class="page-header">
+          <h1>Suscripciones</h1>
+          <div class="suite-toolbar">
+            <button class="btn-admin btn-ghost" id="btn-export-sales-csv">
+              <i class="fas fa-file-csv"></i> Exportar Ventas CSV
+            </button>
+            <button class="btn-admin btn-primary" id="btn-add-sub">
+              <i class="fas fa-plus"></i> Nueva Suscripción
+            </button>
+          </div>
+        </div>
+        <div class="subs-plans-grid" id="subs-plans-grid"></div>
+        <div class="card mt-24">
+          <div class="card-header-admin"><h3>Suscripciones de Usuarios</h3></div>
+          <div class="card-body-admin">
+            <table class="admin-table" id="subs-table">
+              <thead><tr><th>Usuario</th><th>Plan</th><th>Curso</th><th>Inicio</th><th>Vence</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="subs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= CERTIFICADOS ======= -->
+      <section class="page" id="page-certificates" style="display:none">
+        <div class="page-header">
+          <h1>Plantillas de Certificados</h1>
+          <button class="btn-admin btn-primary" id="btn-add-cert">
+            <i class="fas fa-plus"></i> Nueva Plantilla
+          </button>
+        </div>
+        <div class="certs-grid" id="certs-grid"></div>
+      </section>
+
+      <!-- ======= MODERACIÓN DE RESEÑAS ======= -->
+      <section class="page" id="page-reviews" style="display:none">
+        <div class="page-header">
+          <div>
+            <h1>Moderación de Reseñas</h1>
+            <p>Aprueba, rechaza o elimina opiniones enviadas por estudiantes</p>
+          </div>
+          <select class="filter-select" id="reviews-filter-status">
+            <option value="">Todas las reseñas</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="aprobada">Aprobadas</option>
+            <option value="rechazada">Rechazadas</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="card-body-admin">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Autor</th><th>Curso</th><th>Calificación</th><th>Comentario</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="reviews-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= CONSTRUCTOR DE QUIZZES ======= -->
+      <section class="page" id="page-quizzes" style="display:none">
+        <div class="page-header">
+          <div>
+            <h1>Constructor de Quizzes y Exámenes</h1>
+            <p>Las preguntas creadas aquí aparecen automáticamente en la pestaña de Ejercicios o Examen Final del curso</p>
+          </div>
+          <button class="btn-admin btn-primary" id="btn-add-quiz">
+            <i class="fas fa-plus"></i> Nueva Pregunta
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-header-admin">
+            <div class="table-toolbar">
+              <select class="filter-select" id="quiz-course-filter">
+                <option value="">Todos los cursos</option>
+              </select>
+              <select class="filter-select" id="quiz-type-filter">
+                <option value="">Ejercicios y Exámenes</option>
+                <option value="exercise">Solo Ejercicios</option>
+                <option value="exam">Solo Examen Final</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body-admin">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Curso</th><th>Tipo</th><th>Pregunta</th><th>Opciones</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="quizzes-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= CRM DE ALUMNOS ======= -->
+      <section class="page" id="page-crm" style="display:none">
+        <div class="page-header">
+          <div>
+            <h1>CRM de Alumnos</h1>
+            <p>Etiquetas, notas internas y seguimiento personalizado por estudiante</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header-admin">
+            <div class="table-toolbar">
+              <input type="text" class="search-input" id="crm-search" placeholder="Buscar alumno o etiqueta…"/>
+              <select class="filter-select" id="crm-stage-filter">
+                <option value="">Todas las etapas</option>
+                <option value="nuevo">Nuevo</option>
+                <option value="contactado">Contactado</option>
+                <option value="en_riesgo">En riesgo</option>
+                <option value="vip">VIP activo</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body-admin">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Alumno</th><th>Seguimiento</th><th>Etiquetas</th><th>Notas</th><th>Próx. contacto</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="crm-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= REPORTES ======= -->
+      <section class="page" id="page-reports" style="display:none">
+        <div class="page-header">
+          <div>
+            <h1>Reportes: Ingresos, Finalización y Ventas</h1>
+            <p>Métricas en tiempo real y exportación directa a CSV</p>
+          </div>
+          <div class="suite-toolbar">
+            <button class="btn-admin btn-ghost" id="btn-rep-export-users"><i class="fas fa-file-csv"></i> Exportar Alumnos CSV</button>
+            <button class="btn-admin btn-primary" id="btn-rep-export-sales"><i class="fas fa-file-csv"></i> Exportar Ventas CSV</button>
+          </div>
+        </div>
+        <div class="suite-kpi-grid" id="reports-kpis"></div>
+        <div class="card">
+          <div class="card-header-admin"><h3><i class="fas fa-trophy"></i> Desglose por Curso (Más Vendidos)</h3></div>
+          <div class="card-body-admin">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Curso</th><th>Precio</th><th>Ventas Checkout</th><th>Ventas Totales</th><th>Ingresos Reales</th><th>Ingresos Estimados</th></tr>
+              </thead>
+              <tbody id="reports-courses-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-analytics" style="display:none">
+        <div class="page-header">
+          <div>
+            <h1>Analítica del sitio</h1>
+            <p>Eventos y páginas vistos durante los últimos 30 días. Solo se registran con consentimiento de analítica.</p>
+          </div>
+          <button type="button" class="btn-admin btn-primary" id="btn-refresh-analytics"><i class="fas fa-sync"></i> Actualizar</button>
+        </div>
+        <div id="analytics-report" aria-live="polite"></div>
+      </section>
+
+      <section class="page" id="page-affiliates" style="display:none">
+        <div class="page-header">
+          <div>
+            <h1>Programa de afiliados</h1>
+            <p>Revisa solicitudes y registra el pago manual de comisiones.</p>
+          </div>
+          <button type="button" class="btn-admin btn-primary" id="btn-refresh-affiliates"><i class="fas fa-sync"></i> Actualizar</button>
+        </div>
+        <div id="affiliate-admin-content" aria-live="polite"></div>
+      </section>
+
+      <!-- ======= ROLES Y BITÁCORA ======= -->
+      <section class="page" id="page-audit" style="display:none">
+        <div class="page-header">
+          <div>
+            <h1>Roles y Bitácora de Cambios</h1>
+            <p>Control de acceso por rol (Admin, Instructor, Soporte) y registro de auditoría</p>
+          </div>
+        </div>
+        <div class="role-matrix-grid">
+          <div class="role-card">
+            <h4><span class="badge-role admin">Admin</span> Control total</h4>
+            <ul><li>Cursos, temas, videos y quizzes</li><li>Usuarios, roles y respaldos BD</li><li>Reseñas, CRM, reportes y bitácora</li></ul>
+          </div>
+          <div class="role-card">
+            <h4><span class="badge-role instructor">Instructor</span> Académico</h4>
+            <ul><li>Cursos, temas y videos</li><li>Constructor de quizzes y certificados</li><li>Moderación de reseñas y reportes</li></ul>
+          </div>
+          <div class="role-card">
+            <h4><span class="badge-role soporte">Soporte</span> Atención</h4>
+            <ul><li>Usuarios, CRM y suscripciones</li><li>Moderación de reseñas</li><li>Reportes y consulta de bitácora</li></ul>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:24px">
+          <div class="card-header-admin"><h3><i class="fas fa-users-cog"></i> Asignación de Roles (Servidor)</h3></div>
+          <div class="card-body-admin">
+            <table class="admin-table compact">
+              <thead><tr><th>Usuario</th><th>Rol asignado</th><th>Estado</th><th>Acción</th></tr></thead>
+              <tbody id="roles-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header-admin">
+            <h3><i class="fas fa-history"></i> Bitácora de Cambios</h3>
+            <input type="text" class="search-input" id="audit-search" placeholder="Filtrar bitácora…"/>
+          </div>
+          <div class="card-body-admin">
+            <table class="admin-table compact">
+              <thead><tr><th>Fecha</th><th>Usuario</th><th>Rol</th><th>Módulo</th><th>Acción</th><th>Detalle</th></tr></thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= RESPALDOS AUTOMÁTICOS ======= -->
+      <section class="page" id="page-backups" style="display:none">
+        <div class="page-header">
+          <div>
+            <h1>Respaldos Automáticos de la Base de Datos</h1>
+            <p>Snapshots JSON de usuarios, pagos, suscripciones, reseñas, CRM, quizzes y bitácora</p>
+          </div>
+          <button class="btn-admin btn-primary" id="btn-create-backup">
+            <i class="fas fa-save"></i> Crear Respaldo Ahora
+          </button>
+        </div>
+        <div class="card" style="margin-bottom:24px">
+          <div class="card-header-admin"><h3><i class="fas fa-clock"></i> Programación Automática</h3></div>
+          <div class="card-body-admin">
+            <div class="backup-config-bar">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem">
+                <input type="checkbox" id="backup-auto-enabled" checked/> Activar respaldo automático
+              </label>
+              <select class="filter-select" id="backup-auto-interval">
+                <option value="6">Cada 6 horas</option>
+                <option value="12">Cada 12 horas</option>
+                <option value="24" selected>Cada 24 horas</option>
+                <option value="168">Cada 7 días</option>
+              </select>
+              <button class="btn-admin btn-ghost" id="btn-save-backup-cfg"><i class="fas fa-check"></i> Guardar programación</button>
+              <span id="backup-last-auto" style="font-size:.82rem;color:var(--text-muted)"></span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header-admin"><h3><i class="fas fa-archive"></i> Respaldos Guardados</h3></div>
+          <div class="card-body-admin">
+            <table class="admin-table">
+              <thead><tr><th>Archivo</th><th>Fecha</th><th>Origen</th><th>Ejecutado por</th><th>Tamaño</th><th>Acciones</th></tr></thead>
+              <tbody id="backups-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /page-content -->
+  </div><!-- /admin-main -->
+
+  <!-- =========== MODALES =========== -->
+
+  <!-- MODAL CURSO -->
+  <div class="modal-overlay" id="modal-course">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-course-title">Agregar Curso</h2>
+        <button class="modal-close" data-modal="modal-course"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-course">
+          <input type="hidden" id="course-id"/>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Nombre del curso *</label>
+              <input type="text" id="c-name" required placeholder="Ej. Química Orgánica I"/>
+            </div>
+            <div class="form-group-admin">
+              <label>Categoría *</label>
+              <select id="c-cat" required>
+                <option value="">Selecciona…</option>
+                <option value="organica">Química Orgánica</option>
+                <option value="inorganica">Química Inorgánica</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group-admin">
+            <label>Descripción *</label>
+            <textarea id="c-desc" rows="3" required placeholder="Descripción del curso…"></textarea>
+          </div>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Duración (horas) *</label>
+              <input type="number" id="c-hours" required min="1" placeholder="40"/>
+            </div>
+            <div class="form-group-admin">
+              <label>Nivel</label>
+              <select id="c-level">
+                <option value="Principiante">Principiante</option>
+                <option value="Intermedio">Intermedio</option>
+                <option value="Avanzado">Avanzado</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label>Precio (MXN) *</label>
+              <input type="number" id="c-price" required min="0" placeholder="1500"/>
+            </div>
+          </div>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>URL de imagen</label>
+              <input type="url" id="c-img" placeholder="https://…"/>
+            </div>
+            <div class="form-group-admin">
+              <label>Estado</label>
+              <select id="c-status">
+                <option value="activo">Activo</option>
+                <option value="borrador">Borrador</option>
+                <option value="inactivo">Inactivo</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-admin btn-ghost" data-modal="modal-course">Cancelar</button>
+            <button type="submit" class="btn-admin btn-primary"><i class="fas fa-save"></i> Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TEMA -->
+  <div class="modal-overlay" id="modal-topic">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-topic-title">Agregar Tema</h2>
+        <button class="modal-close" data-modal="modal-topic"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-topic">
+          <input type="hidden" id="topic-id"/>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Curso *</label>
+              <select id="t-course" required>
+                <option value="">Selecciona un curso…</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label>Número de tema *</label>
+              <input type="number" id="t-num" min="1" required placeholder="1"/>
+            </div>
+          </div>
+          <div class="form-group-admin">
+            <label>Título del tema *</label>
+            <input type="text" id="t-title" required placeholder="Ej. Introducción a los hidrocarburos"/>
+          </div>
+          <div class="form-group-admin">
+            <label>Descripción</label>
+            <textarea id="t-desc" rows="3" placeholder="Contenido del tema…"></textarea>
+          </div>
+          <div class="form-group-admin">
+            <label>Duración estimada</label>
+            <input type="text" id="t-duration" placeholder="Ej. 2 horas"/>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-admin btn-ghost" data-modal="modal-topic">Cancelar</button>
+            <button type="submit" class="btn-admin btn-primary"><i class="fas fa-save"></i> Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VIDEO -->
+  <div class="modal-overlay" id="modal-video">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="modal-video-title">Agregar Video de YouTube</h2>
+        <button class="modal-close" data-modal="modal-video"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-video">
+          <input type="hidden" id="video-id"/>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Curso *</label>
+              <select id="v-course" required>
+                <option value="">Selecciona un curso…</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label>Tema relacionado</label>
+              <select id="v-topic">
+                <option value="">Sin tema específico</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group-admin">
+            <label>Título del video *</label>
+            <input type="text" id="v-title" required placeholder="Ej. Introducción a los alcanos"/>
+          </div>
+          <div class="form-group-admin">
+            <label>URL de YouTube *</label>
+            <input type="url" id="v-url" required placeholder="https://www.youtube.com/watch?v=…"/>
+            <small>Acepta links normales o embed. Ejemplo: https://www.youtube.com/watch?v=dQw4w9WgXcQ</small>
+          </div>
+          <div class="form-group-admin">
+            <label>Vista previa</label>
+            <div class="video-preview" id="video-preview">
+              <div class="preview-placeholder"><i class="fab fa-youtube"></i><span>Ingresa una URL para ver la vista previa</span></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-admin btn-ghost" data-modal="modal-video">Cancelar</button>
+            <button type="submit" class="btn-admin btn-primary"><i class="fas fa-save"></i> Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL USUARIO -->
+  <div class="modal-overlay" id="modal-user">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-user-title">Agregar Usuario</h2>
+        <button class="modal-close" data-modal="modal-user"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-user">
+          <input type="hidden" id="user-id"/>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Nombre *</label>
+              <input type="text" id="u-name" required placeholder="Nombre completo"/>
+            </div>
+            <div class="form-group-admin">
+              <label>Correo *</label>
+              <input type="email" id="u-email" required placeholder="correo@ejemplo.com"/>
+            </div>
+          </div>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Rol</label>
+              <select id="u-role">
+                <option value="estudiante">Estudiante</option>
+                <option value="instructor">Instructor</option>
+                <option value="soporte">Soporte</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label>Estado</label>
+              <select id="u-status">
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group-admin">
+            <label>Contraseña <small>(dejar vacío para mantener)</small></label>
+            <input type="password" id="u-pass" placeholder="••••••••"/>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-admin btn-ghost" data-modal="modal-user">Cancelar</button>
+            <button type="submit" class="btn-admin btn-primary"><i class="fas fa-save"></i> Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SUSCRIPCIÓN -->
+  <div class="modal-overlay" id="modal-sub">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-sub-title">Nueva Suscripción</h2>
+        <button class="modal-close" data-modal="modal-sub"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-sub">
+          <input type="hidden" id="sub-id"/>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Usuario *</label>
+              <select id="s-user" required>
+                <option value="">Selecciona usuario…</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label>Plan *</label>
+              <select id="s-plan" required>
+                <option value="">Selecciona plan…</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Curso *</label>
+              <select id="s-course" required>
+                <option value="">Selecciona curso…</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label>Fecha de inicio *</label>
+              <input type="date" id="s-start" required/>
+            </div>
+          </div>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Fecha de vencimiento *</label>
+              <input type="date" id="s-end" required/>
+            </div>
+            <div class="form-group-admin">
+              <label>Estado</label>
+              <select id="s-status">
+                <option value="activa">Activa</option>
+                <option value="vencida">Vencida</option>
+                <option value="cancelada">Cancelada</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-admin btn-ghost" data-modal="modal-sub">Cancelar</button>
+            <button type="submit" class="btn-admin btn-primary"><i class="fas fa-save"></i> Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CERTIFICADO -->
+  <div class="modal-overlay" id="modal-cert">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="modal-cert-title">Plantilla de Certificado</h2>
+        <button class="modal-close" data-modal="modal-cert"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-cert">
+          <input type="hidden" id="cert-id"/>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Curso *</label>
+              <select id="cert-course" required>
+                <option value="">Selecciona curso…</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label>Título del certificado *</label>
+              <input type="text" id="cert-title" required placeholder="Ej. Certificado de Completación"/>
+            </div>
+          </div>
+          <div class="form-group-admin">
+            <label>Texto principal *</label>
+            <textarea id="cert-body" rows="4" required placeholder="Ej. Se certifica que [NOMBRE_ESTUDIANTE] ha completado satisfactoriamente el curso de [NOMBRE_CURSO]…"></textarea>
+            <small>Variables disponibles: <code>[NOMBRE_ESTUDIANTE]</code>, <code>[NOMBRE_CURSO]</code>, <code>[FECHA]</code>, <code>[HORAS]</code></small>
+          </div>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Nombre del firmante</label>
+              <input type="text" id="cert-signer" placeholder="Ej. Dr. Juan García"/>
+            </div>
+            <div class="form-group-admin">
+              <label>Cargo del firmante</label>
+              <input type="text" id="cert-signer-role" placeholder="Ej. Director Académico"/>
+            </div>
+          </div>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Color principal</label>
+              <input type="color" id="cert-color" value="#2563eb"/>
+            </div>
+            <div class="form-group-admin">
+              <label>Logo / URL imagen</label>
+              <input type="url" id="cert-logo" placeholder="https://…"/>
+            </div>
+          </div>
+          <!-- PREVIEW -->
+          <div class="form-group-admin">
+            <label>Vista previa del certificado</label>
+            <div class="cert-preview" id="cert-preview-box">
+              <div class="cert-preview-inner" id="cert-preview-render">
+                <p class="cert-prev-title">Certificado de Completación</p>
+                <p class="cert-prev-body">Se certifica que <strong>[NOMBRE_ESTUDIANTE]</strong> ha completado satisfactoriamente el curso.</p>
+                <p class="cert-prev-signer">Dr. Juan García — Director Académico</p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-admin btn-ghost" data-modal="modal-cert">Cancelar</button>
+            <button type="submit" class="btn-admin btn-primary"><i class="fas fa-save"></i> Guardar Plantilla</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL QUIZ -->
+  <div class="modal-overlay" id="modal-quiz">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="modal-quiz-title">Nueva Pregunta de Quiz / Examen</h2>
+        <button class="modal-close" data-modal="modal-quiz"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-quiz">
+          <input type="hidden" id="qz-id"/>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Curso *</label>
+              <select id="qz-course" required></select>
+            </div>
+            <div class="form-group-admin">
+              <label>Ubicación *</label>
+              <select id="qz-type" required>
+                <option value="exercise">Ejercicio práctico</option>
+                <option value="exam">Examen final</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group-admin">
+            <label>Pregunta *</label>
+            <textarea id="qz-question" rows="2" required placeholder="Ej. ¿Cuál es la hibridación del carbono en el eteno?"></textarea>
+          </div>
+          <div class="form-group-admin">
+            <label>Opciones de respuesta *</label>
+            <div class="quiz-opt-row"><strong>A)</strong><input type="text" id="qz-opt-0" required placeholder="Opción A"/></div>
+            <div class="quiz-opt-row"><strong>B)</strong><input type="text" id="qz-opt-1" required placeholder="Opción B"/></div>
+            <div class="quiz-opt-row"><strong>C)</strong><input type="text" id="qz-opt-2" placeholder="Opción C (opcional)"/></div>
+            <div class="quiz-opt-row"><strong>D)</strong><input type="text" id="qz-opt-3" placeholder="Opción D (opcional)"/></div>
+          </div>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Respuesta correcta *</label>
+              <select id="qz-answer">
+                <option value="0">Opción A</option>
+                <option value="1">Opción B</option>
+                <option value="2">Opción C</option>
+                <option value="3">Opción D</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label>Explicación / retroalimentación</label>
+              <input type="text" id="qz-explanation" placeholder="Por qué esta opción es correcta…"/>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-admin btn-ghost" data-modal="modal-quiz">Cancelar</button>
+            <button type="submit" class="btn-admin btn-primary"><i class="fas fa-save"></i> Guardar Pregunta</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CRM -->
+  <div class="modal-overlay" id="modal-crm">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Seguimiento CRM de Alumno</h2>
+        <button class="modal-close" data-modal="modal-crm"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-crm">
+          <input type="hidden" id="crm-email"/>
+          <p id="crm-student-label" style="font-weight:700;margin-bottom:14px;color:var(--primary)"></p>
+          <div class="form-row-admin">
+            <div class="form-group-admin">
+              <label>Estado de seguimiento</label>
+              <select id="crm-stage">
+                <option value="nuevo">Nuevo</option>
+                <option value="contactado">Contactado</option>
+                <option value="en_riesgo">En riesgo</option>
+                <option value="vip">VIP activo</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label>Próximo seguimiento</label>
+              <input type="date" id="crm-followup"/>
+            </div>
+          </div>
+          <div class="form-group-admin">
+            <label>Etiquetas (separadas por coma)</label>
+            <input type="text" id="crm-tags" placeholder="Ej. VIP, Orgánica, Beca, Interesado Pro"/>
+          </div>
+          <div class="form-group-admin">
+            <label>Notas de seguimiento</label>
+            <textarea id="crm-notes" rows="3" placeholder="Observaciones, acuerdos, avance o dudas del alumno…"></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-admin btn-ghost" data-modal="modal-crm">Cancelar</button>
+            <button type="submit" class="btn-admin btn-primary"><i class="fas fa-save"></i> Guardar CRM</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR ELIMINAR -->
+  <div class="modal-overlay" id="modal-delete">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Confirmar eliminación</h2>
+        <button class="modal-close" data-modal="modal-delete"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="delete-confirm">
+          <i class="fas fa-exclamation-triangle"></i>
+          <p id="delete-confirm-text">¿Estás seguro de que deseas eliminar este elemento? Esta acción no se puede deshacer.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-admin btn-ghost" data-modal="modal-delete">Cancelar</button>
+        <button class="btn-admin btn-danger" id="btn-confirm-delete"><i class="fas fa-trash"></i> Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/auth-api.js"></script>
+  <script src="../js/courses-catalog.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin-suite.js?v=20261128"></script>
+  <script src="js/admin.js"></script>
+  <script src="../js/site-features.js"></script>
+</body>
+</html>

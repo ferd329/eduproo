@@ -1,0 +1,70 @@
+[
+    {
+        "id": 1,
+        "folio": "PAY-20261127-DF5B8E",
+        "itemType": "course",
+        "itemId": 2,
+        "itemTitle": "Química Orgánica II: Reacciones Avanzadas",
+        "amount": 2200,
+        "currency": "MXN",
+        "method": "card",
+        "details": {
+            "brand": "Visa",
+            "last4": "4242",
+            "holder": "fullstack"
+        },
+        "buyerName": "fullstack",
+        "buyerEmail": "damian68225@gmail.com",
+        "status": "pagado",
+        "mode": "sandbox",
+        "createdAt": "2026-11-27T19:41:47-06:00"
+    },
+    {
+        "id": 2,
+        "folio": "PAY-20261128-FBBC8F",
+        "itemType": "course",
+        "itemId": 4,
+        "itemTitle": "Química Inorgánica II: Compuestos y Reacciones",
+        "originalAmount": 1900,
+        "baseAmount": 1900,
+        "couponCode": null,
+        "couponType": null,
+        "discountPercent": 0,
+        "amount": 1900,
+        "currency": "MXN",
+        "method": "oxxo",
+        "details": {
+            "store": "OXXO Pay",
+            "reference": "93002615625193"
+        },
+        "buyerName": "fullstack",
+        "buyerEmail": "damian68225@gmail.com",
+        "status": "pagado",
+        "mode": "sandbox",
+        "createdAt": "2026-11-28T18:10:43-06:00"
+    },
+    {
+        "id": 3,
+        "folio": "PAY-20261128-1933D4",
+        "itemType": "course",
+        "itemId": 4,
+        "itemTitle": "Química Inorgánica II: Compuestos y Reacciones",
+        "originalAmount": 1900,
+        "baseAmount": 1900,
+        "couponCode": null,
+        "couponType": null,
+        "discountPercent": 0,
+        "amount": 1900,
+        "currency": "MXN",
+        "method": "oxxo",
+        "details": {
+            "store": "OXXO Pay",
+            "reference": "93003758097341"
+        },
+        "buyerName": "fullstack",
+        "buyerEmail": "damian68225@gmail.com",
+        "status": "pagado",
+        "mode": "sandbox",
+        "createdAt": "2026-11-28T18:11:20-06:00"
+    }
+]

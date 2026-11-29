@@ -1,0 +1,71 @@
+{
+    "createdAt": "2026-11-28T00:07:09-06:00",
+    "trigger": "automatico",
+    "actor": "AutoScheduler",
+    "collections": {
+        "users.json": [
+            {
+                "id": 1,
+                "name": "Administrador",
+                "email": "ferrergilfernandodamian@gmail.com",
+                "password": "$2y$10$b3OKEbvxmP7XvdOUjRjPVuTCxeheUmBGvBWA16Ku1bgqoTurJHhfa",
+                "role": "admin",
+                "status": "activo",
+                "registered": "2026-11-27",
+                "token": null,
+                "token_exp": null
+            },
+            {
+                "id": 2,
+                "name": "fullstack",
+                "email": "damian68225@gmail.com",
+                "password": "$2y$10$mondviQmrgddNU6LAte5.OMZ\/\/pZm4Lz6Fgs0zr4cK8T2GTYWfkpm",
+                "role": "estudiante",
+                "status": "activo",
+                "registered": "2026-11-27",
+                "token": null,
+                "token_exp": null
+            }
+        ],
+        "payments.json": [
+            {
+                "id": 1,
+                "folio": "PAY-20261127-DF5B8E",
+                "itemType": "course",
+                "itemId": 2,
+                "itemTitle": "Química Orgánica II: Reacciones Avanzadas",
+                "amount": 2200,
+                "currency": "MXN",
+                "method": "card",
+                "details": {
+                    "brand": "Visa",
+                    "last4": "4242",
+                    "holder": "fullstack"
+                },
+                "buyerName": "fullstack",
+                "buyerEmail": "damian68225@gmail.com",
+                "status": "pagado",
+                "mode": "sandbox",
+                "createdAt": "2026-11-27T19:41:47-06:00"
+            }
+        ],
+        "subscriptions.json": [
+            {
+                "id": 1,
+                "folio": "PAY-20261127-DF5B8E",
+                "email": "damian68225@gmail.com",
+                "buyerName": "fullstack",
+                "itemType": "course",
+                "itemId": 2,
+                "itemTitle": "Química Orgánica II: Reacciones Avanzadas",
+                "start": "2026-11-27",
+                "end": "2036-11-24",
+                "status": "activa"
+            }
+        ],
+        "reviews.json": [],
+        "crm.json": [],
+        "quizzes.json": [],
+        "audit_log.json": []
+    }
+}

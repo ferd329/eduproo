@@ -1,0 +1,24 @@
+[
+    {
+        "id": 1,
+        "name": "Administrador",
+        "email": "ferrergilfernandodamian@gmail.com",
+        "password": "$2y$10$Z95ICTx4ZcaEmJfPze7PQubeUl5cQDpyHC\/ZNjHFHh.sl6SFzyMUa",
+        "role": "admin",
+        "status": "activo",
+        "registered": "2026-11-27",
+        "token": null,
+        "token_exp": null
+    },
+    {
+        "id": 2,
+        "name": "fullstack",
+        "email": "damian68225@gmail.com",
+        "password": "$2y$10$ZD.I6w5qWYdebMpweNhBVeRRr4083kKGg.RZtW98uE0O3Yid1sGqS",
+        "role": "estudiante",
+        "status": "activo",
+        "registered": "2026-11-27",
+        "token": null,
+        "token_exp": null
+    }
+]

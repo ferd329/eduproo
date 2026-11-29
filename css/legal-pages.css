@@ -1,0 +1,30 @@
+.legal-navbar { position: relative; }
+.legal-navbar .nav-links { position: static; flex-direction: row; padding: 0; border: 0; background: transparent; opacity: 1; pointer-events: auto; transform: none; }
+.legal-page { min-height: calc(100vh - 190px); padding: 52px 0 72px; background: #f8fbff; }
+.legal-content { max-width: 860px; padding: 38px clamp(22px, 5vw, 56px); border: 1px solid var(--border); border-radius: 20px; background: #fff; }
+.legal-breadcrumbs { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--text-muted); font-size: .8rem; }
+.legal-breadcrumbs a { color: var(--primary); }
+.legal-breadcrumbs [aria-current="page"] { color: var(--text); font-weight: 600; }
+.legal-content h1 { margin: 8px 0; color: var(--text); font-size: clamp(2rem, 5vw, 2.8rem); }
+.legal-content h2 { margin: 30px 0 10px; color: var(--text); font-size: 1.2rem; }
+.legal-content p, .legal-content li { color: var(--text-muted); font-size: .96rem; line-height: 1.75; }
+.legal-content ul, .legal-content ol { display: grid; gap: 7px; padding-left: 24px; }
+.legal-content a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.legal-updated { margin-bottom: 22px; font-size: .82rem !important; }
+.legal-draft-warning { margin: 20px 0; padding: 16px 18px; border-left: 4px solid #2563eb; border-radius: 8px; background: #f0f7ff; color: #1e3a8a; font-size: .9rem; line-height: 1.6; }
+.legal-help-link { margin-top: 32px; }
+.legal-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 24px; }
+.legal-footer-inner .logo { color: #fff; }
+.legal-footer-inner nav { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.legal-footer-inner nav a { color: rgba(255,255,255,.7); font-size: .84rem; }
+.legal-footer-inner nav a:hover { color: #fff; }
+html[data-theme="dark"] .legal-page { background: var(--bg-alt); }
+html[data-theme="dark"] .legal-content { border-color: var(--border); background: var(--bg); }
+@media (max-width: 650px) {
+  .legal-navbar .nav-inner { flex-wrap: wrap; gap: 8px; }
+  .legal-navbar .nav-links { flex: 1 1 100%; flex-wrap: wrap; gap: 0 4px; }
+  .legal-navbar .nav-links a { padding: 8px 10px; font-size: .88rem; }
+  .legal-page { padding: 28px 0 44px; }
+  .legal-content { padding: 26px 20px; }
+  .legal-footer-inner { align-items: flex-start; flex-direction: column; }
+}
