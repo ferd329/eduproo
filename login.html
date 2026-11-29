@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <title>Iniciar Sesión – EduPro Química</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+  <link rel="stylesheet" href="css/preloader.css"/>
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+
+  <div class="auth-bg">
+    <div class="auth-bg-shape shape1"></div>
+    <div class="auth-bg-shape shape2"></div>
+    <div class="auth-bg-shape shape3"></div>
+  </div>
+
+  <div class="auth-wrapper">
+
+    <!-- Panel izquierdo decorativo -->
+    <div class="auth-side">
+      <a href="index.html" class="auth-logo">
+        <i class="fas fa-flask"></i>
+        <div>
+          <span class="logo-t">EduPro Química</span>
+          <span class="logo-s">Química</span>
+        </div>
+      </a>
+      <div class="auth-side-content">
+        <h2>Aprende Química<br/>con expertos</h2>
+        <p>Cursos de Química Orgánica e Inorgánica diseñados para llevarte del nivel básico al avanzado con videos, temas estructurados y certificados.</p>
+        <div class="auth-features">
+          <div class="af-item"><i class="fas fa-play-circle"></i><span>Videos de YouTube integrados</span></div>
+          <div class="af-item"><i class="fas fa-certificate"></i><span>Certificados al completar</span></div>
+          <div class="af-item"><i class="fas fa-book-open"></i><span>Temarios detallados</span></div>
+          <div class="af-item"><i class="fas fa-users"></i><span>+5,000 estudiantes</span></div>
+        </div>
+      </div>
+      <a href="index.html" class="back-site"><i class="fas fa-arrow-left"></i> Volver al sitio</a>
+    </div>
+
+    <!-- Formulario -->
+    <div class="auth-form-side">
+      <nav class="page-breadcrumbs auth-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Iniciar sesión</span>
+      </nav>
+      <div class="auth-card">
+
+        <!-- Tabs rol -->
+        <div class="role-tabs">
+          <button class="role-tab active" data-role="estudiante">
+            <i class="fas fa-user-graduate"></i> Estudiante
+          </button>
+          <button class="role-tab" data-role="admin">
+            <i class="fas fa-shield-alt"></i> Administrador
+          </button>
+        </div>
+
+        <div class="auth-card-body">
+          <h1 class="auth-title">Bienvenido de nuevo</h1>
+          <p class="auth-subtitle">Ingresa tus credenciales para continuar</p>
+
+          <div class="alert alert-error" id="login-error" style="display:none">
+            <i class="fas fa-exclamation-circle"></i><span id="login-error-msg"></span>
+          </div>
+
+          <form id="login-form" autocomplete="on">
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Correo electrónico</label>
+              <input type="email" id="l-email" name="email" placeholder="tu@correo.com" required autocomplete="email"/>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> Contraseña</label>
+              <div class="input-eye">
+                <input type="password" id="l-pass" name="password" placeholder="••••••••" required autocomplete="current-password"/>
+                <button type="button" class="eye-toggle" id="eye-toggle"><i class="fas fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="form-row-opts">
+              <label class="checkbox-label">
+                <input type="checkbox" id="remember"/> Recordarme
+              </label>
+              <a href="forgot-password.html" class="forgot-link">¿Olvidaste tu contraseña?</a>
+            </div>
+            <button type="submit" class="btn-auth" id="btn-login">
+              <span>Iniciar sesión</span>
+              <div class="btn-spinner" id="login-spinner" style="display:none"></div>
+            </button>
+          </form>
+
+          <div class="auth-divider" id="divider-register">
+            <span>¿No tienes cuenta?</span>
+          </div>
+          <a href="registro.html" class="btn-auth-outline" id="link-register">
+            <i class="fas fa-user-plus"></i> Crear cuenta de estudiante
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth-api.js?v=20261128"></script>
+  <script>
+    let currentRole = 'estudiante';
+    const urlParams = new URLSearchParams(window.location.search);
+    const nextRaw = urlParams.get('next');
+
+    function getSafeNextUrl() {
+      if (!nextRaw) return null;
+      try {
+        const u = new URL(nextRaw, window.location.href);
+        if (u.origin === window.location.origin) return u.href;
+      } catch (e) {}
+      return null;
+    }
+
+    if (urlParams.get('msg') === 'auth_required') {
+      const box = document.getElementById('login-error');
+      document.getElementById('login-error-msg').textContent = 'Debes iniciar sesión para poder comprar un curso o suscripción.';
+      box.style.display = 'flex';
+    }
+    const safeNext = getSafeNextUrl();
+    if (safeNext) {
+      document.getElementById('link-register').href = 'registro.html?next=' + encodeURIComponent(safeNext);
+    }
+
+    // ── Tabs de rol ───────────────────────────────────────
+    document.querySelectorAll('.role-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentRole = tab.dataset.role;
+
+        const isAdmin = currentRole === 'admin';
+        document.getElementById('divider-register').style.display = isAdmin ? 'none' : '';
+        document.getElementById('link-register').style.display    = isAdmin ? 'none' : '';
+        document.getElementById('l-email').value = '';
+      });
+    });
+
+    // ── Mostrar/ocultar contraseña ────────────────────────
+    document.getElementById('eye-toggle').addEventListener('click', () => {
+      const inp  = document.getElementById('l-pass');
+      const icon = document.querySelector('#eye-toggle i');
+      if (inp.type === 'password') { inp.type = 'text'; icon.className = 'fas fa-eye-slash'; }
+      else { inp.type = 'password'; icon.className = 'fas fa-eye'; }
+    });
+
+    // ── Submit ────────────────────────────────────────────
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email   = document.getElementById('l-email').value.trim();
+      const pass    = document.getElementById('l-pass').value;
+      const spinner = document.getElementById('login-spinner');
+      const btnTxt  = document.querySelector('#btn-login span');
+
+      document.getElementById('login-error').style.display = 'none';
+      spinner.style.display = 'inline-block';
+      btnTxt.textContent = 'Verificando…';
+
+      try {
+        const data = await AuthAPI.request('login', { email, password: pass });
+
+        if (data.ok && data.user) {
+          const isStaffRole = ['admin', 'instructor', 'soporte'].includes(data.user.role);
+          if (currentRole === 'admin' && !isStaffRole) {
+            try { await AuthAPI.request('logout'); } catch (e) {}
+            showError('No tienes permisos de administrador o staff.');
+            return;
+          }
+          if (currentRole === 'estudiante' && isStaffRole) {
+            try { await AuthAPI.request('logout'); } catch (e) {}
+            showError('Usa la pestaña Administrador para acceder.');
+            return;
+          }
+
+          localStorage.setItem('edu_user', JSON.stringify(data.user));
+
+          const targetNext = getSafeNextUrl();
+          if (targetNext && !isStaffRole) {
+            window.location.href = targetNext;
+            return;
+          }
+          window.location.href = isStaffRole
+            ? AuthAPI.appUrl('admin/index.html')
+            : (targetNext || AuthAPI.appUrl('estudiante/dashboard.html'));
+        } else {
+          showError(data.error || 'Error al iniciar sesión.');
+        }
+      } catch (err) {
+        showError(AuthAPI.getErrorMessage(err));
+        console.error(err);
+      } finally {
+        spinner.style.display = 'none';
+        btnTxt.textContent = 'Iniciar sesión';
+      }
+    });
+
+    function showError(msg) {
+      document.getElementById('login-error-msg').textContent = msg;
+      document.getElementById('login-error').style.display = 'flex';
+    }
+
+    // ── Auto-redirect si ya hay sesión ────────────────────────
+    try {
+      const u = JSON.parse(localStorage.getItem('edu_user') || 'null');
+      const targetNext = getSafeNextUrl();
+      if (!AuthAPI.isRedirecting() && u) {
+        if (targetNext)               window.location.href = targetNext;
+        else if (['admin', 'instructor', 'soporte'].includes(u.role))  window.location.href = AuthAPI.appUrl('admin/index.html');
+        else if (u.role)              window.location.href = AuthAPI.appUrl('estudiante/dashboard.html');
+      }
+    } catch(e) {}
+  </script>
+  <script src="js/site-features.js"></script>
+  <script src="js/cookie-consent.js"></script>
+</body>
+</html>

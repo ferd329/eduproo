@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <title>Checkout Seguro – EduPro Química</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+  <link rel="stylesheet" href="css/preloader.css"/>
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+
+  <div class="auth-bg">
+    <div class="auth-bg-shape shape1"></div>
+    <div class="auth-bg-shape shape2"></div>
+    <div class="auth-bg-shape shape3"></div>
+  </div>
+
+  <div class="auth-wrapper">
+
+    <!-- Panel izquierdo: resumen de compra -->
+    <div class="auth-side">
+      <a href="index.html" class="auth-logo">
+        <i class="fas fa-flask"></i>
+        <div>
+          <span class="logo-t">EduPro Química</span>
+          <span class="logo-s">Química</span>
+        </div>
+      </a>
+
+      <div class="auth-side-content" style="padding:32px 0">
+        <h2>Finaliza tu<br/>inscripción</h2>
+        <p>Acceso inmediato al contenido, temario completo, videos y certificado al completar tu curso o suscripción.</p>
+
+        <div class="checkout-summary-box">
+          <div class="checkout-summary-tag" id="sum-tag"><i class="fas fa-shopping-bag"></i> Curso</div>
+          <div class="checkout-summary-title" id="sum-title">Cargando…</div>
+          <div class="checkout-summary-meta" id="sum-meta">Selecciona un curso o plan de suscripción</div>
+          <div class="checkout-summary-price">
+            <span>Total a pagar</span>
+            <strong id="sum-price">$0 MXN</strong>
+          </div>
+        </div>
+
+        <div class="auth-features" style="margin-top:24px">
+          <div class="af-item"><i class="fas fa-lock"></i><span>Pago cifrado y validación inmediata</span></div>
+          <div class="af-item"><i class="fas fa-bolt"></i><span>Activación automática de tu acceso</span></div>
+          <div class="af-item"><i class="fas fa-receipt"></i><span>Comprobante digital con folio único</span></div>
+        </div>
+      </div>
+
+      <a href="index.html" class="back-site"><i class="fas fa-arrow-left"></i> Volver al sitio</a>
+    </div>
+
+    <!-- Panel derecho: ventana especial de pago -->
+    <div class="auth-form-side">
+      <nav class="page-breadcrumbs auth-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a><span aria-hidden="true">›</span>
+        <a href="index.html#cursos">Cursos</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Pago seguro</span>
+      </nav>
+      <div class="auth-card auth-card-wide">
+
+        <!-- Tabs de método de pago -->
+        <div class="role-tabs pay-tabs" id="pay-tabs">
+          <button type="button" class="role-tab pay-tab active" data-method="card">
+            <i class="fas fa-credit-card"></i><span>Tarjeta</span>
+          </button>
+          <button type="button" class="role-tab pay-tab" data-method="spei">
+            <i class="fas fa-university"></i><span>SPEI</span>
+          </button>
+          <button type="button" class="role-tab pay-tab" data-method="oxxo">
+            <i class="fas fa-barcode"></i><span>OXXO</span>
+          </button>
+          <button type="button" class="role-tab pay-tab" data-method="gateway">
+            <i class="fas fa-globe"></i><span>Pasarela</span>
+          </button>
+        </div>
+
+        <div class="auth-card-body" id="checkout-body">
+          <div class="mobile-summary">
+            <div>
+              <div style="font-size:.75rem;color:var(--muted)" id="mob-tag">Curso</div>
+              <div style="font-weight:700;font-size:.9rem" id="mob-title">Cargando…</div>
+            </div>
+            <strong id="mob-price">$0 MXN</strong>
+          </div>
+
+          <h1 class="auth-title">Método de pago</h1>
+          <p class="auth-subtitle" id="checkout-subtitle">Cargando opciones de pago…</p>
+
+          <div class="alert alert-error" id="pay-error" style="display:none">
+            <i class="fas fa-exclamation-circle"></i><span id="pay-error-msg"></span>
+          </div>
+          <div class="alert alert-success" id="gateway-status" style="display:none;margin-bottom:16px">
+            <i class="fas fa-info-circle"></i><span id="gateway-status-msg"></span>
+          </div>
+
+          <form id="checkout-form" novalidate>
+            <!-- Selector de producto/suscripción -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label><i class="fas fa-layer-group"></i> Tipo</label>
+                <select id="p-type">
+                  <option value="course">Curso individual</option>
+                  <option value="subscription">Suscripción</option>
+                  <option value="bundle">Paquete</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-tag"></i> Selección</label>
+                <select id="p-item"></select>
+              </div>
+            </div>
+
+            <!-- Datos del comprador -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> Nombre completo</label>
+                <input type="text" id="p-name" placeholder="Tu nombre" required autocomplete="name"/>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Correo electrónico</label>
+                <input type="email" id="p-email" placeholder="tu@correo.com" required autocomplete="email"/>
+              </div>
+            </div>
+
+            <!-- Cupón de descuento por retos -->
+            <div class="form-group">
+              <label><i class="fas fa-ticket-alt"></i> Cupón de descuento (opcional)</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="text" id="p-coupon" placeholder="Ej. QUIMICA15, RETO20, EXCELENCIA25" style="text-transform:uppercase"/>
+                <button type="button" class="test-card-btn" id="btn-apply-coupon" style="width:auto;margin:0;white-space:nowrap">Aplicar</button>
+              </div>
+              <small id="coupon-msg" style="display:block;margin-top:5px;font-size:.78rem;color:#475569"></small>
+            </div>
+
+            <!-- Panel Tarjeta -->
+            <div id="method-card">
+              <button type="button" class="test-card-btn" id="btn-fill-test-card">
+                <i class="fas fa-magic"></i> Rellenar tarjeta de prueba gratuita (4242 •••• 4242)
+              </button>
+              <div class="form-group">
+                <label><i class="fas fa-credit-card"></i> Número de tarjeta <span id="card-brand" style="margin-left:auto;color:var(--primary)"></span></label>
+                <input type="text" id="c-number" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000"/>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label><i class="fas fa-calendar"></i> Expiración (MM/AA)</label>
+                  <input type="text" id="c-exp" inputmode="numeric" maxlength="5" placeholder="12/28"/>
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-shield-alt"></i> CVV</label>
+                  <input type="password" id="c-cvv" inputmode="numeric" maxlength="4" placeholder="123"/>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel SPEI -->
+            <div id="method-spei" style="display:none">
+              <div class="method-info-box">
+                <strong><i class="fas fa-university"></i> Transferencia SPEI (Sandbox)</strong><br/>
+                Al confirmar, el API generará una cuenta <strong>CLABE STP</strong> y referencia única para activar tu acceso al instante en entorno local.
+              </div>
+            </div>
+
+            <!-- Panel OXXO -->
+            <div id="method-oxxo" style="display:none">
+              <div class="method-info-box">
+                <strong><i class="fas fa-barcode"></i> Pago en OXXO / Efectivo (Sandbox)</strong><br/>
+                Al confirmar, se generará tu referencia numérica de 14 dígitos y tu comprobante de compra.
+              </div>
+            </div>
+
+            <!-- Panel Pasarelas Externas -->
+            <div id="method-gateway" style="display:none">
+              <div class="method-info-box">
+                Paga de forma segura en Mercado Pago. Podrás elegir tarjeta, OXXO o SPEI según disponibilidad. Las mensualidades dependen de tu tarjeta y de las condiciones de Mercado Pago; no se garantiza que sean sin intereses.
+              </div>
+              <div class="gateway-grid">
+                <button type="button" class="gateway-btn" id="btn-mp">
+                  <i class="fas fa-handshake" style="font-size:1.4rem;color:#009ee3"></i>
+                  <span>Mercado Pago</span>
+                  <small id="mp-status">Verificando…</small>
+                </button>
+                <button type="button" class="gateway-btn" id="btn-stripe" style="display:none">
+                  <i class="fab fa-stripe-s" style="font-size:1.4rem;color:#2563eb"></i>
+                  <span>Stripe Checkout</span>
+                  <small id="stripe-status">Verificando…</small>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-auth" id="btn-pay">
+              <span id="btn-pay-txt">Pagar ahora</span>
+              <div class="btn-spinner" id="pay-spinner" style="display:none"></div>
+            </button>
+          </form>
+
+          <div class="auth-divider"><span>¿Ya tienes cuenta?</span></div>
+          <a href="login.html" class="btn-auth-outline" id="link-account">
+            <i class="fas fa-user-circle"></i> Iniciar sesión / Ir a mi cuenta
+          </a>
+        </div>
+
+        <!-- Vista de comprobante tras pagar -->
+        <div class="auth-card-body" id="receipt-view" style="display:none">
+          <div style="text-align:center;margin-bottom:14px">
+            <div style="width:64px;height:64px;border-radius:50%;background:#dbeafe;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin:0 auto 12px">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h1 class="auth-title">¡Pago aprobado!</h1>
+            <p class="auth-subtitle" style="margin-bottom:0">Tu acceso ya quedó activado.</p>
+          </div>
+
+          <div class="receipt-box" id="receipt-details"></div>
+
+          <a href="estudiante/dashboard.html" class="btn-auth" id="btn-go-access" style="text-decoration:none">
+            <i class="fas fa-play-circle"></i> Ir a mi curso / dashboard
+          </a>
+          <a href="index.html" class="btn-auth-outline">
+            <i class="fas fa-home"></i> Volver al inicio
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth-api.js"></script>
+  <script>
+    const FALLBACK_CATALOG = {
+      courses: [
+        { id: 1, name: 'Química Orgánica I: Fundamentos', category: 'Química Orgánica', hours: 60, level: 'Principiante', price: 1800 },
+        { id: 2, name: 'Química Orgánica II: Reacciones Avanzadas', category: 'Química Orgánica', hours: 70, level: 'Avanzado', price: 2200 },
+        { id: 3, name: 'Química Inorgánica I: Tabla Periódica y Enlace', category: 'Química Inorgánica', hours: 55, level: 'Principiante', price: 1600 },
+        { id: 4, name: 'Química Inorgánica II: Compuestos y Reacciones', category: 'Química Inorgánica', hours: 65, level: 'Intermedio', price: 1900 },
+        { id: 5, name: 'Laboratorio de Química Orgánica', category: 'Química Orgánica', hours: 40, level: 'Intermedio', price: 2500 },
+        { id: 6, name: 'Termodinámica Química', category: 'Química Inorgánica', hours: 50, level: 'Avanzado', price: 2100 },
+      ],
+      plans: [
+        { id: 1, slug: 'basico', name: 'Plan Básico', price: 299, period: 'mes', features: ['Acceso a 1 curso'] },
+        { id: 2, slug: 'pro', name: 'Plan Pro', price: 699, period: 'mes', features: ['Acceso a todos los cursos'] },
+        { id: 3, slug: 'anual', name: 'Plan Anual', price: 4999, period: 'año', features: ['Todo lo del Plan Pro'] },
+      ],
+      bundles: [
+        { id: 'organic-complete', slug: 'organic-complete', name: 'Orgánica completa', price: 5525, regularPrice: 6500, discountPercent: 15, courseIds: [1, 2, 5], period: 'acceso permanente', features: ['Química Orgánica I', 'Química Orgánica II', 'Laboratorio de Química Orgánica'] },
+      ],
+      gateways: {
+        sandbox: ['localhost', '127.0.0.1', '::1'].includes(location.hostname),
+        mercadopago: false,
+        stripe: false,
+      },
+    };
+
+    let catalog = FALLBACK_CATALOG;
+    let currentMethod = 'card';
+
+    const loggedUser = AuthAPI.getLoggedUser();
+    if (!loggedUser) {
+      AuthAPI.redirectToLoginForCheckout(window.location.href);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedType = params.get('type');
+    const initType = ['subscription', 'bundle'].includes(requestedType) ? requestedType : 'course';
+    const initItem = params.get('id') || params.get('plan') || '1';
+    const requestedCoupon = params.get('coupon') || '';
+    const affiliateCode = params.get('aff') || localStorage.getItem('edupro_affiliate_code') || '';
+    const changeFromSubscriptionId = params.get('changeFromSubscriptionId') || '';
+    if (params.get('aff')) localStorage.setItem('edupro_affiliate_code', affiliateCode.toUpperCase());
+    let activeCoupon = '';
+    let activeDiscountPercent = 0;
+    let couponRequestId = 0;
+
+    // Prefill user con sesión iniciada
+    if (loggedUser) {
+      if (loggedUser.name) document.getElementById('p-name').value = loggedUser.name;
+      if (loggedUser.email) {
+        const emailInput = document.getElementById('p-email');
+        emailInput.value = loggedUser.email;
+        emailInput.setAttribute('readonly', true);
+      }
+      const accLink = document.getElementById('link-account');
+      accLink.href = loggedUser.role === 'admin' ? AuthAPI.appUrl('admin/index.html') : AuthAPI.appUrl('estudiante/dashboard.html');
+      accLink.innerHTML = `<i class="fas fa-user-check"></i> Sesión activa: ${loggedUser.name}`;
+    }
+
+    // Tabs de métodos de pago
+    document.querySelectorAll('.pay-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentMethod = tab.dataset.method;
+        ['card', 'spei', 'oxxo', 'gateway'].forEach(m => {
+          document.getElementById('method-' + m).style.display = m === currentMethod ? '' : 'none';
+        });
+        document.getElementById('btn-pay').style.display = currentMethod === 'gateway' ? 'none' : 'flex';
+        hideError();
+      });
+    });
+
+    function populateItemSelect(type, selectedVal) {
+      const sel = document.getElementById('p-item');
+      const list = type === 'subscription' ? catalog.plans : (type === 'bundle' ? catalog.bundles : catalog.courses);
+      sel.innerHTML = list.map(item => {
+        const label = type === 'subscription'
+          ? `${item.name} ($${Number(item.price).toLocaleString()} / ${item.period})`
+          : type === 'bundle'
+            ? `${item.name} ($${Number(item.price).toLocaleString()}; 15% menos que por separado)`
+            : `${item.name} ($${Number(item.price).toLocaleString()})`;
+        return `<option value="${item.id}">${label}</option>`;
+      }).join('');
+
+      if (selectedVal) {
+        const match = list.find(x => String(x.id) === String(selectedVal) || (x.slug && x.slug === String(selectedVal).toLowerCase()));
+        if (match) sel.value = String(match.id);
+      }
+      updateSummary();
+    }
+
+    function getSelectedItem() {
+      const type = document.getElementById('p-type').value;
+      const id = document.getElementById('p-item').value;
+      const list = type === 'subscription' ? catalog.plans : (type === 'bundle' ? catalog.bundles : catalog.courses);
+      return { type, item: list.find(x => String(x.id) === String(id)) || list[0] };
+    }
+
+    function updateSummary() {
+      const { type, item } = getSelectedItem();
+      if (!item) return;
+      const pct = activeDiscountPercent;
+      const finalPrice = pct > 0 ? Math.max(1, Math.round(Number(item.price) * (1 - pct / 100))) : Number(item.price);
+      const tag = type === 'subscription' ? 'Suscripción' : (type === 'bundle' ? 'Paquete de cursos' : 'Curso individual');
+      const priceText = type === 'subscription'
+        ? `$${finalPrice.toLocaleString()} MXN / ${item.period}`
+        : `$${finalPrice.toLocaleString()} MXN`;
+      const meta = type === 'subscription'
+        ? (item.features || []).slice(0, 2).join(' · ')
+        : type === 'bundle'
+          ? `${(item.features || []).join(' + ')} · 15% de ahorro`
+          : `${item.category || 'Química'} · ${item.hours || 40} hrs · ${item.level || 'Todos'}`;
+
+      document.getElementById('sum-tag').innerHTML = `<i class="fas ${type === 'subscription' ? 'fa-crown' : 'fa-book-open'}"></i> ${tag}`;
+      document.getElementById('sum-title').textContent = item.name;
+      document.getElementById('sum-meta').textContent = pct > 0 ? `${meta} · Código ${activeCoupon} (-${pct}%)` : meta;
+      document.getElementById('sum-price').textContent = priceText;
+
+      document.getElementById('mob-tag').textContent = tag;
+      document.getElementById('mob-title').textContent = item.name;
+      document.getElementById('mob-price').textContent = priceText;
+      document.getElementById('btn-pay-txt').textContent = `Pagar $${finalPrice.toLocaleString()} MXN`;
+    }
+
+    async function applyCouponCode(raw) {
+      const code = String(raw || '').trim().toUpperCase();
+      const msgEl = document.getElementById('coupon-msg');
+      const requestId = ++couponRequestId;
+      if (!code) {
+        activeCoupon = '';
+        activeDiscountPercent = 0;
+        msgEl.textContent = '';
+        updateSummary();
+        return;
+      }
+      msgEl.style.color = '#475569';
+      msgEl.textContent = 'Validando código…';
+      const { type, item } = getSelectedItem();
+      try {
+        const data = await AuthAPI.paymentRequest('validate_coupon', {
+          itemType: type,
+          itemId: String(item.id),
+          couponCode: code,
+        });
+        if (requestId !== couponRequestId) return;
+        if (!data.ok) throw new Error(data.error || 'No se pudo validar el código.');
+        activeCoupon = data.coupon;
+        activeDiscountPercent = Number(data.discountPercent) || 0;
+        msgEl.style.color = '#2563eb';
+        msgEl.textContent = `✓ Código ${activeCoupon} aplicado (${activeDiscountPercent}% de descuento).`;
+        const selected = getSelectedItem();
+        if (window.EduAnalytics) EduAnalytics.track('coupon_apply', { courseId: selected.type === 'course' ? Number(selected.item.id) : undefined });
+      } catch (error) {
+        if (requestId !== couponRequestId) return;
+        activeCoupon = '';
+        activeDiscountPercent = 0;
+        msgEl.style.color = '#2563eb';
+        msgEl.textContent = error.message || 'No se pudo validar el código.';
+      }
+      updateSummary();
+    }
+
+    document.getElementById('btn-apply-coupon').addEventListener('click', () => {
+      applyCouponCode(document.getElementById('p-coupon').value);
+    });
+    const initCoupon = params.get('coupon');
+    if (initCoupon) {
+      document.getElementById('p-coupon').value = initCoupon.toUpperCase();
+      applyCouponCode(initCoupon);
+    }
+
+    document.getElementById('p-type').addEventListener('change', (e) => {
+      populateItemSelect(e.target.value);
+      if (activeCoupon) applyCouponCode(activeCoupon);
+    });
+    document.getElementById('p-item').addEventListener('change', () => {
+      if (activeCoupon) applyCouponCode(activeCoupon);
+      else updateSummary();
+    });
+
+    // Formato de tarjeta y expiración
+    document.getElementById('c-number').addEventListener('input', function () {
+      const digits = this.value.replace(/\D/g, '').slice(0, 16);
+      this.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+      const brandEl = document.getElementById('card-brand');
+      if (digits.startsWith('4')) brandEl.textContent = 'Visa';
+      else if (digits.startsWith('5')) brandEl.textContent = 'Mastercard';
+      else if (digits.startsWith('3')) brandEl.textContent = 'Amex';
+      else brandEl.textContent = '';
+    });
+
+    document.getElementById('c-exp').addEventListener('input', function () {
+      const d = this.value.replace(/\D/g, '').slice(0, 4);
+      this.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+    });
+
+    document.getElementById('btn-fill-test-card').addEventListener('click', () => {
+      document.getElementById('c-number').value = '4242 4242 4242 4242';
+      document.getElementById('card-brand').textContent = 'Visa';
+      document.getElementById('c-exp').value = '12/29';
+      document.getElementById('c-cvv').value = '424';
+    });
+
+    function showError(msg) {
+      document.getElementById('pay-error-msg').textContent = msg;
+      document.getElementById('pay-error').style.display = 'flex';
+    }
+    function hideError() {
+      document.getElementById('pay-error').style.display = 'none';
+    }
+
+    function saveLocalPurchase(payment, sub) {
+      try {
+        const purchases = JSON.parse(localStorage.getItem('edupro_purchases') || '[]');
+        purchases.push(payment);
+        localStorage.setItem('edupro_purchases', JSON.stringify(purchases));
+        if (sub && sub.itemType === 'subscription') {
+          const subs = JSON.parse(localStorage.getItem('edupro_subs') || '[]');
+          const u = JSON.parse(localStorage.getItem('edu_user') || 'null');
+          subs.push({
+            id: Date.now(),
+            userId: u?.id || 0,
+            email: (payment.buyerEmail || u?.email || '').toLowerCase(),
+            planId: sub.itemId,
+            courseId: 1,
+            start: sub.start,
+            end: sub.end,
+            status: 'activa',
+          });
+          localStorage.setItem('edupro_subs', JSON.stringify(subs));
+        }
+      } catch (e) {}
+    }
+
+    function showReceipt(data) {
+      const p = data.payment;
+      saveLocalPurchase(p, data.subscription);
+      if (p && p.status === 'pagado') {
+        if (window.EduCartRecovery) EduCartRecovery.clear();
+        localStorage.removeItem('edupro_affiliate_code');
+      }
+      document.getElementById('checkout-body').style.display = 'none';
+      document.getElementById('pay-tabs').style.display = 'none';
+      document.getElementById('receipt-view').style.display = '';
+
+      let extraRow = '';
+      if (p.method === 'card' && p.details?.last4) {
+        extraRow = `<div class="receipt-row"><span>Tarjeta</span><strong>${p.details.brand || 'Tarjeta'} •••• ${p.details.last4}</strong></div>`;
+      } else if (p.method === 'spei' && p.details?.clabe) {
+        extraRow = `<div class="receipt-row"><span>CLABE SPEI</span><strong>${p.details.clabe}</strong></div>
+                    <div class="receipt-row"><span>Referencia</span><strong>${p.details.reference}</strong></div>`;
+      } else if (p.method === 'oxxo' && p.details?.reference) {
+        extraRow = `<div class="receipt-row"><span>Referencia OXXO</span><strong>${p.details.reference}</strong></div>`;
+      }
+
+      document.getElementById('receipt-details').innerHTML = `
+        <div class="receipt-row"><span>Folio</span><strong>${p.folio}</strong></div>
+        <div class="receipt-row"><span>Concepto</span><strong>${p.itemTitle}</strong></div>
+        <div class="receipt-row"><span>Comprador</span><strong>${p.buyerName} (${p.buyerEmail})</strong></div>
+        <div class="receipt-row"><span>Método</span><strong>${p.method.toUpperCase()}</strong></div>
+        ${extraRow}
+        <div class="receipt-row"><span>Total pagado</span><strong style="color:#2563eb">$${Number(p.amount).toLocaleString()} MXN</strong></div>
+      `;
+
+      const goBtn = document.getElementById('btn-go-access');
+      if (p.itemType === 'course') {
+        goBtn.href = AuthAPI.appUrl(`curso.html?id=${p.itemId}`);
+        goBtn.innerHTML = '<i class="fas fa-play-circle"></i> Entrar al curso ahora';
+      } else if (p.itemType === 'bundle') {
+        goBtn.href = AuthAPI.appUrl('estudiante/dashboard.html');
+        goBtn.innerHTML = '<i class="fas fa-layer-group"></i> Acceder a mis cursos';
+      } else {
+        const u = JSON.parse(localStorage.getItem('edu_user') || 'null');
+        goBtn.href = u ? AuthAPI.appUrl('estudiante/dashboard.html') : AuthAPI.appUrl('registro.html');
+        goBtn.innerHTML = u
+          ? '<i class="fas fa-tachometer-alt"></i> Ir a mi dashboard'
+          : '<i class="fas fa-user-plus"></i> Crear cuenta para usar mi suscripción';
+      }
+    }
+
+    // Submit pago Sandbox
+    document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+      const { type, item } = getSelectedItem();
+      const buyerName = document.getElementById('p-name').value.trim();
+      const buyerEmail = document.getElementById('p-email').value.trim();
+      if (window.EduAnalytics) EduAnalytics.track('checkout_start', { courseId: type === 'course' ? Number(item.id) : undefined });
+
+      const spinner = document.getElementById('pay-spinner');
+      const btnTxt = document.getElementById('btn-pay-txt');
+      spinner.style.display = 'inline-block';
+      btnTxt.textContent = 'Procesando pago…';
+
+      try {
+        const payload = {
+          itemType: type,
+          itemId: String(item.id),
+          method: currentMethod,
+          buyerName,
+          buyerEmail,
+          couponCode: activeCoupon,
+          affiliateCode,
+          changeFromSubscriptionId,
+        };
+        if (currentMethod === 'card') {
+          payload.cardNumber = document.getElementById('c-number').value;
+          payload.cardExp = document.getElementById('c-exp').value;
+          payload.cardCvv = document.getElementById('c-cvv').value;
+          payload.cardHolder = buyerName;
+        }
+
+        const data = await AuthAPI.paymentRequest('pay', payload);
+        if (data.ok) {
+          showReceipt(data);
+        } else {
+          showError(data.error || 'No se pudo procesar el pago.');
+        }
+      } catch (err) {
+        showError(AuthAPI.getErrorMessage(err));
+      } finally {
+        spinner.style.display = 'none';
+        updateSummary();
+      }
+    });
+
+    // Pasarelas externas (Mercado Pago / Stripe)
+    async function triggerGateway(gateway) {
+      hideError();
+      const { type, item } = getSelectedItem();
+      const buyerEmail = document.getElementById('p-email').value.trim();
+      if (window.EduAnalytics) EduAnalytics.track('checkout_start', { courseId: type === 'course' ? Number(item.id) : undefined });
+      try {
+        const data = await AuthAPI.paymentRequest('create_gateway_checkout', {
+          gateway,
+          itemType: type,
+          itemId: String(item.id),
+          buyerEmail,
+          couponCode: activeCoupon,
+          affiliateCode,
+          changeFromSubscriptionId,
+        });
+        if (data.ok && data.checkoutUrl) {
+          window.location.href = data.checkoutUrl;
+        } else {
+          showError(data.error || 'Pasarela no configurada.');
+        }
+      } catch (err) {
+        showError(AuthAPI.getErrorMessage(err));
+      }
+    }
+    document.getElementById('btn-mp').addEventListener('click', () => triggerGateway('mercadopago'));
+    document.getElementById('btn-stripe').addEventListener('click', () => triggerGateway('stripe'));
+
+    // Cargar catálogo desde el API
+    (async function initCheckout() {
+      document.getElementById('p-type').value = initType;
+      populateItemSelect(initType, initItem);
+      try {
+        const data = await AuthAPI.paymentRequest('catalog');
+        if (data && data.ok) {
+          catalog = data;
+          populateItemSelect(document.getElementById('p-type').value, initItem);
+          applyGatewayMode(data.gateways || {});
+        }
+      } catch (e) {}
+      applyGatewayMode(catalog.gateways || {});
+      if (requestedCoupon) {
+        document.getElementById('p-coupon').value = requestedCoupon;
+        await applyCouponCode(requestedCoupon);
+      }
+      await handleGatewayReturn();
+    })();
+
+    function setGatewayStatus(message) {
+      document.getElementById('gateway-status-msg').textContent = message;
+      document.getElementById('gateway-status').style.display = 'flex';
+    }
+
+    async function handleGatewayReturn() {
+      const status = params.get('status');
+      if (!status) return;
+      if (status === 'failure' || status === 'cancel') {
+        setGatewayStatus('El pago no se completó. No se realizó ningún cobro; puedes intentarlo de nuevo.');
+        return;
+      }
+
+      const paymentId = params.get('payment_id') || params.get('collection_id');
+      const externalReference = params.get('external_reference');
+      if (!paymentId || !externalReference) {
+        setGatewayStatus('Regresaste de Mercado Pago. Estamos esperando la confirmación; revisa tu panel de estudiante en unos minutos.');
+        return;
+      }
+
+      setGatewayStatus('Verificando el pago directamente con Mercado Pago…');
+      try {
+        const result = await AuthAPI.paymentRequest('verify_mp_return', {
+          paymentId,
+          externalReference,
+        });
+        if (result.ok && result.payment?.status === 'pagado') {
+          showReceipt({
+            payment: result.payment,
+            subscription: result.subscription,
+          });
+          return;
+        }
+        setGatewayStatus('El pago aún aparece pendiente. Tu acceso se activará cuando Mercado Pago lo confirme; puedes actualizar esta página después.');
+      } catch (error) {
+        setGatewayStatus('No pudimos verificar el pago en este momento. No vuelvas a pagar todavía; revisa tu panel o inténtalo de nuevo más tarde.');
+      }
+    }
+
+    function applyGatewayMode(gateways) {
+      const sandbox = !!gateways.sandbox;
+      document.querySelectorAll('.pay-tab').forEach(tab => {
+        const method = tab.dataset.method;
+        const isSandbox = method === 'card' || method === 'spei' || method === 'oxxo';
+        tab.style.display = isSandbox && !sandbox ? 'none' : '';
+      });
+      const subtitle = document.getElementById('checkout-subtitle');
+      const testBtn = document.getElementById('btn-fill-test-card');
+      if (testBtn) testBtn.style.display = sandbox ? '' : 'none';
+      document.getElementById('mp-status').textContent = gateways.mercadopago ? 'Activo' : 'Pendiente de configurar';
+      document.getElementById('btn-mp').disabled = !gateways.mercadopago;
+      document.getElementById('btn-stripe').style.display = 'none';
+      if (!sandbox) {
+        document.querySelector('.pay-tab[data-method="gateway"]').click();
+        subtitle.textContent = gateways.mercadopago
+          ? 'Completa tu pago de forma segura en Mercado Pago.'
+          : 'El pago en línea se activa cuando el administrador configura Mercado Pago.';
+      } else {
+        subtitle.textContent = 'Modo de prueba local: la tarjeta 4242 no cobra dinero real.';
+      }
+    }
+  </script>
+  <script src="js/analytics.js"></script>
+  <script src="js/affiliate-tracking.js"></script>
+  <script src="js/cart-recovery.js"></script>
+  <script src="js/site-features.js"></script>
+  <script src="js/cookie-consent.js"></script>
+</body>
+</html>

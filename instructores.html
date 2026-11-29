@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <title>Instructores – EduPro Química</title>
+  <meta name="description" content="Conoce al equipo de instructores expertos de EduPro Química. Especialistas en Química Orgánica, Inorgánica, Laboratorio y Termodinámica con amplia experiencia académica e industrial." />
+  <meta property="og:title" content="Instructores – EduPro Química" />
+  <meta property="og:description" content="Aprende de químicos con experiencia real. Nuestros 4 instructores tienen más de 10 años enseñando y trabajando en la industria." />
+  <meta property="og:image" content="https://cursos.com.mx/assets/img/og-cover.webp" />
+  <meta property="og:url" content="https://cursos.com.mx/instructores.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/preloader.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .instructores-hero {
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      color: #fff;
+      padding: 120px 0 60px;
+      text-align: center;
+    }
+    .instructores-hero h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; margin-bottom: 12px; }
+    .instructores-hero p  { font-size: 1.1rem; opacity: .85; max-width: 600px; margin: 0 auto; }
+
+    .instructores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 32px;
+      padding: 60px 0;
+    }
+
+    .instructor-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(37, 99, 235,.10);
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .instructor-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(37, 99, 235,.18); }
+
+    .instructor-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .instructor-body { padding: 24px; }
+    .instructor-name { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .instructor-specialty {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 600;
+      color: #2563eb;
+      background: #eff6ff;
+      border-radius: 20px;
+      padding: 3px 12px;
+      margin-bottom: 12px;
+    }
+    .instructor-bio { font-size: .88rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+    .instructor-stats { display: flex; gap: 16px; }
+    .instructor-stats span { font-size: .82rem; color: var(--text-muted); }
+    .instructor-stats strong { color: var(--text); font-weight: 700; }
+    .instructor-social { display: flex; gap: 10px; margin-top: 14px; }
+    .instructor-social a {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: #eff6ff;
+      display: flex; align-items: center; justify-content: center;
+      color: #475569;
+      font-size: .78rem;
+      transition: background .2s, color .2s;
+    }
+    .instructor-social a:hover { background: #2563eb; color: #fff; }
+  </style>
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <!-- PRELOADER -->
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/analytics.js"></script>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#cursos">Cursos</a>
+        <a href="index.html#planes">Planes</a>
+        <a href="instructores.html" style="color:#2563eb;font-weight:600">Instructores</a>
+        <a href="faq.html">FAQ</a>
+        <a href="blog.html">Blog</a>
+        <a href="ayuda.html">Ayuda</a>
+        <a href="login.html" style="color:#2563eb;font-weight:600"><i class="fas fa-user"></i> Ingresar</a>
+        <a href="registro.html" class="btn-nav">Regístrate</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="instructores-hero">
+    <div class="container">
+      <h1>Nuestros Instructores</h1>
+      <p>Químicos con experiencia real en la industria y academia. Aprende de los mejores.</p>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORES GRID -->
+  <section class="section">
+    <div class="container">
+      <div class="instructores-grid">
+
+        <!-- Instructor 1 -->
+        <div class="instructor-card">
+          <img src="assets/img/inst-1.webp" alt="Dr. Carlos Mendoza" class="instructor-photo" />
+          <div class="instructor-body">
+            <div class="instructor-name">Dr. Carlos Mendoza Ruiz</div>
+            <span class="instructor-specialty">Química Orgánica</span>
+            <p class="instructor-bio">Doctor en Química Orgánica por la UNAM con 15 años de experiencia docente. Ha publicado más de 20 artículos en revistas indexadas y participado en síntesis de fármacos genéricos para la industria farmacéutica mexicana.</p>
+            <div class="instructor-stats">
+              <span><strong>2</strong> cursos</span>
+              <span><strong>243</strong> alumnos</span>
+              <span><strong>4.9</strong> ⭐</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructor 2 -->
+        <div class="instructor-card">
+          <img src="assets/img/inst-2.webp" alt="Dra. Sofía Ramírez" class="instructor-photo" />
+          <div class="instructor-body">
+            <div class="instructor-name">Dra. Sofía Ramírez Torres</div>
+            <span class="instructor-specialty">Química Inorgánica</span>
+            <p class="instructor-bio">Doctora en Química Inorgánica por el IPN. Especialista en materiales avanzados, catálisis heterogénea y electroquímica. Ha colaborado con el IMSS en proyectos de nuevos biomateriales y lleva 12 años frente a grupo.</p>
+            <div class="instructor-stats">
+              <span><strong>2</strong> cursos</span>
+              <span><strong>321</strong> alumnos</span>
+              <span><strong>4.8</strong> ⭐</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructor 3 -->
+        <div class="instructor-card">
+          <img src="assets/img/inst-3.webp" alt="M.C. Roberto Vega" class="instructor-photo" />
+          <div class="instructor-body">
+            <div class="instructor-name">M.C. Roberto Vega Peña</div>
+            <span class="instructor-specialty">Laboratorio & Técnicas Analíticas</span>
+            <p class="instructor-bio">Maestro en Ciencias con especialidad en química analítica y técnicas de laboratorio. Responsable de laboratorios en PEMEX durante 8 años. Experto en cromatografía, destilación fraccionada y control de calidad industrial.</p>
+            <div class="instructor-stats">
+              <span><strong>1</strong> curso</span>
+              <span><strong>76</strong> alumnos</span>
+              <span><strong>4.7</strong> ⭐</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructor 4 -->
+        <div class="instructor-card">
+          <img src="assets/img/inst-4.webp" alt="Dr. Alejandro Castro" class="instructor-photo" />
+          <div class="instructor-body">
+            <div class="instructor-name">Dr. Alejandro Castro Leal</div>
+            <span class="instructor-specialty">Termodinámica Química</span>
+            <p class="instructor-bio">Doctor en Fisicoquímica por la UAM. Investigador del área de termodinámica estadística y equilibrio de fases. Autor del libro de texto "Termodinámica Aplicada a la Ingeniería Química" adoptado en 5 universidades del país.</p>
+            <div class="instructor-stats">
+              <span><strong>1</strong> curso</span>
+              <span><strong>52</strong> alumnos</span>
+              <span><strong>4.9</strong> ⭐</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+        <p>Transformando vidas a través del conocimiento desde 2015.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="index.html#cursos">Cursos</a></li>
+          <li><a href="instructores.html">Instructores</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="ayuda.html">Centro de Ayuda</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 EduPro Química. Todos los derechos reservados.</p></div>
+  </footer>
+
+  <script src="js/whatsapp-widget.js"></script>
+  <script src="js/auth-api.js"></script>
+  <script>
+    // Navbar scroll + hamburger (mini version para páginas internas)
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+  <script src="js/site-features.js"></script>
+</body>
+</html>

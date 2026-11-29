@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <title>Blog – EduPro Química</title>
+  <meta name="description" content="Artículos, guías y recursos sobre química orgánica, inorgánica, laboratorio y termodinámica. Aprende más allá del aula con EduPro Química." />
+  <meta property="og:title" content="Blog – EduPro Química" />
+  <meta property="og:description" content="Recursos y artículos de química escritos por nuestros instructores expertos." />
+  <meta property="og:image" content="https://cursos.com.mx/assets/img/og-cover.webp" />
+  <meta property="og:url" content="https://cursos.com.mx/blog.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/preloader.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .blog-hero {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+      color: #fff;
+      padding: 120px 0 60px;
+      text-align: center;
+    }
+    .blog-hero h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; margin-bottom: 12px; }
+    .blog-hero p  { font-size: 1.1rem; opacity: .85; max-width: 600px; margin: 0 auto; }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+      padding: 60px 0;
+    }
+
+    .blog-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(37, 99, 235,.10);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .blog-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(37, 99, 235,.18); }
+
+    .blog-card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .blog-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .blog-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: .82rem; color: var(--text-muted); }
+    .blog-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: #2563eb;
+      font-weight: 600;
+      font-size: .75rem;
+      border-radius: 20px;
+      padding: 2px 10px;
+    }
+    .blog-card-title { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+    .blog-card-excerpt { font-size: .88rem; color: var(--text-muted); line-height: 1.65; flex: 1; margin-bottom: 20px; }
+    .blog-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .blog-author { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--text-muted); }
+    .blog-author-avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .blog-read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: #2563eb;
+      border: 1.5px solid #2563eb;
+      border-radius: 8px;
+      padding: 6px 14px;
+      transition: background .2s, color .2s;
+    }
+    .blog-read-link:hover { background: #2563eb; color: #fff; }
+
+    .blog-featured-label {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .blog-featured-label span {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: .78rem;
+      font-weight: 700;
+      border-radius: 20px;
+      padding: 4px 14px;
+    }
+  </style>
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/analytics.js"></script>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#cursos">Cursos</a>
+        <a href="instructores.html">Instructores</a>
+        <a href="faq.html">FAQ</a>
+        <a href="blog.html" style="color:#2563eb;font-weight:600">Blog</a>
+        <a href="ayuda.html">Ayuda</a>
+        <a href="login.html" style="color:#2563eb;font-weight:600"><i class="fas fa-user"></i> Ingresar</a>
+        <a href="registro.html" class="btn-nav">Regístrate</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="blog-hero">
+    <div class="container">
+      <h1>Blog y Recursos</h1>
+      <p>Artículos escritos por nuestros instructores para reforzar lo que aprendes en clase.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="blog-grid">
+
+        <!-- Post 1 -->
+        <article class="blog-card">
+          <img src="assets/img/blog-1.webp" alt="Nomenclatura IUPAC" class="blog-card-img" />
+          <div class="blog-card-body">
+            <div class="blog-meta">
+              <span class="blog-tag">Química Orgánica</span>
+              <span><i class="fas fa-calendar-alt"></i> 10 nov 2026</span>
+              <span><i class="fas fa-clock"></i> 8 min lectura</span>
+            </div>
+            <h2 class="blog-card-title">Guía completa de Nomenclatura IUPAC para compuestos orgánicos</h2>
+            <p class="blog-card-excerpt">Aprende a nombrar cualquier compuesto orgánico siguiendo las reglas de la IUPAC 2013. Desde alcanos simples hasta compuestos polifuncionales, con ejemplos paso a paso y reglas de prioridad de grupos funcionales.</p>
+            <div class="blog-card-footer">
+              <div class="blog-author">
+                <div class="blog-author-avatar">CM</div>
+                <span>Dr. Carlos Mendoza</span>
+              </div>
+              <a href="#" class="blog-read-link"><i class="fas fa-book-open"></i> Leer más</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="blog-card">
+          <img src="assets/img/blog-2.webp" alt="Balanceo Redox" class="blog-card-img" />
+          <div class="blog-card-body">
+            <div class="blog-meta">
+              <span class="blog-tag">Química Inorgánica</span>
+              <span><i class="fas fa-calendar-alt"></i> 3 nov 2026</span>
+              <span><i class="fas fa-clock"></i> 10 min lectura</span>
+            </div>
+            <h2 class="blog-card-title">Balanceo de reacciones Redox: método del ion-electrón paso a paso</h2>
+            <p class="blog-card-excerpt">Domina el balanceo de reacciones de óxido-reducción en medio ácido y básico usando el método del ion-electrón (semirreacciones). Incluye 5 ejemplos resueltos con verificación de carga y masa, y los errores más comunes a evitar.</p>
+            <div class="blog-card-footer">
+              <div class="blog-author">
+                <div class="blog-author-avatar">SR</div>
+                <span>Dra. Sofía Ramírez</span>
+              </div>
+              <a href="#" class="blog-read-link"><i class="fas fa-book-open"></i> Leer más</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="blog-card">
+          <img src="assets/img/blog-3.webp" alt="Seguridad en laboratorio" class="blog-card-img" />
+          <div class="blog-card-body">
+            <div class="blog-meta">
+              <span class="blog-tag">Laboratorio</span>
+              <span><i class="fas fa-calendar-alt"></i> 20 oct 2026</span>
+              <span><i class="fas fa-clock"></i> 6 min lectura</span>
+            </div>
+            <h2 class="blog-card-title">10 normas de seguridad esenciales en el laboratorio de química</h2>
+            <p class="blog-card-excerpt">La seguridad es lo primero. Repasamos las 10 reglas fundamentales para trabajar en laboratorio: uso correcto de EPP, manejo de sustancias peligrosas, procedimientos de emergencia, pictogramas de peligro GHS y disposición de residuos.</p>
+            <div class="blog-card-footer">
+              <div class="blog-author">
+                <div class="blog-author-avatar">RV</div>
+                <span>M.C. Roberto Vega</span>
+              </div>
+              <a href="#" class="blog-read-link"><i class="fas fa-book-open"></i> Leer más</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div style="text-align:center;padding-bottom:40px">
+        <p style="color:var(--text-muted);font-size:.9rem">¿Quieres que cubramos un tema específico? <a href="index.html#contacto" style="color:#2563eb;text-decoration:underline">Escríbenos tu sugerencia.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+        <p>Transformando vidas a través del conocimiento desde 2015.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="index.html#cursos">Cursos</a></li>
+          <li><a href="instructores.html">Instructores</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="ayuda.html">Centro de Ayuda</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 EduPro Química. Todos los derechos reservados.</p></div>
+  </footer>
+
+  <script src="js/whatsapp-widget.js"></script>
+  <script src="js/auth-api.js"></script>
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+  <script src="js/site-features.js"></script>
+</body>
+</html>

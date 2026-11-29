@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <title>Preguntas Frecuentes – EduPro Química</title>
+  <meta name="description" content="Resolvemos tus dudas sobre los cursos de química, métodos de pago, certificados, acceso a la plataforma, suscripciones y mucho más." />
+  <meta property="og:title" content="FAQ – EduPro Química" />
+  <meta property="og:description" content="Preguntas frecuentes sobre la plataforma educativa EduPro Química." />
+  <meta property="og:image" content="https://cursos.com.mx/assets/img/og-cover.webp" />
+  <meta property="og:url" content="https://cursos.com.mx/faq.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/preloader.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .faq-hero {
+      background: linear-gradient(135deg, #2563eb 0%, #2563eb 100%);
+      color: #fff;
+      padding: 120px 0 60px;
+      text-align: center;
+    }
+    .faq-hero h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; margin-bottom: 12px; }
+    .faq-hero p  { font-size: 1.1rem; opacity: .85; max-width: 600px; margin: 0 auto; }
+
+    .faq-section { padding: 60px 0; }
+    .faq-category-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2563eb;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .faq-category-title:first-child { margin-top: 0; }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 18px 20px;
+      font-size: .97rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: background .2s;
+    }
+    .faq-question:hover { background: #f8fbff; }
+    .faq-question .faq-icon {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: #eff6ff;
+      display: flex; align-items: center; justify-content: center;
+      color: #2563eb;
+      font-size: .75rem;
+      transition: transform .3s, background .2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: #2563eb; color: #fff; }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+      padding: 0 20px;
+      font-size: .9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 400px;
+      padding: 0 20px 18px;
+    }
+    .faq-answer a { color: #2563eb; text-decoration: underline; }
+
+    .faq-contact-cta {
+      text-align: center;
+      margin: 50px 0 0;
+      padding: 36px;
+      background: #eff6ff;
+      border-radius: 20px;
+    }
+    .faq-contact-cta h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .faq-contact-cta p { color: var(--text-muted); margin-bottom: 20px; }
+  </style>
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/analytics.js"></script>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#cursos">Cursos</a>
+        <a href="instructores.html">Instructores</a>
+        <a href="faq.html" style="color:#2563eb;font-weight:600">FAQ</a>
+        <a href="blog.html">Blog</a>
+        <a href="ayuda.html">Ayuda</a>
+        <a href="login.html" style="color:#2563eb;font-weight:600"><i class="fas fa-user"></i> Ingresar</a>
+        <a href="registro.html" class="btn-nav">Regístrate</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="faq-hero">
+    <div class="container">
+      <h1>Preguntas Frecuentes</h1>
+      <p>Todo lo que necesitas saber antes de comenzar tu aprendizaje en EduPro Química.</p>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="container" style="max-width:800px">
+
+      <div class="faq-category-title"><i class="fas fa-credit-card"></i> Pagos y Facturación</div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Qué métodos de pago aceptan?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Aceptamos tarjetas de crédito y débito (Visa, Mastercard, American Express), transferencia SPEI y pago en efectivo a través de OXXO. También puedes pagar con Mercado Pago o Stripe si eliges esas pasarelas al finalizar tu compra.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Puedo obtener una factura fiscal (CFDI)?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Sí. Una vez completado el pago, envíanos tu RFC, razón social y uso del CFDI al correo <a href="mailto:facturacion@edupro.com.mx">facturacion@edupro.com.mx</a> con el folio de tu compra. Emitimos la factura en un plazo de 48 horas hábiles.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Ofrecen reembolsos?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Sí. Si no estás satisfecho con un curso puedes solicitar reembolso dentro de los primeros <strong>7 días naturales</strong> desde la compra, siempre que hayas completado menos del 20% del contenido. Escríbenos a <a href="mailto:soporte@edupro.com.mx">soporte@edupro.com.mx</a>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Puedo pagar en meses sin intereses?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Dependiendo de tu banco y la pasarela de pago seleccionada (Stripe o Mercado Pago), es posible aplicar meses sin intereses. Verifica directamente en el formulario de pago las opciones disponibles según tu tarjeta.
+        </div>
+      </div>
+
+      <div class="faq-category-title"><i class="fas fa-play-circle"></i> Acceso a Cursos</div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Cuánto tiempo tengo acceso al curso después de comprarlo?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          El acceso a los cursos individuales es <strong>de por vida</strong>. Puedes avanzar a tu propio ritmo sin ninguna presión de tiempo. Las suscripciones (Plan Básico, Pro o Anual) tienen acceso vigente mientras la suscripción esté activa.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Puedo ver el contenido antes de comprar?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Sí. En la página de cada curso puedes ver el temario completo, la descripción, los objetivos y el perfil del instructor de forma gratuita. Para acceder a las lecciones, ejercicios y exámenes necesitas adquirir el curso o suscribirte.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Puedo acceder desde mi celular o tablet?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Sí, la plataforma es completamente responsive y funciona en cualquier dispositivo con navegador moderno (Chrome, Firefox, Safari, Edge). No se requiere instalar ninguna aplicación adicional.
+        </div>
+      </div>
+
+      <div class="faq-category-title"><i class="fas fa-certificate"></i> Certificados</div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Obtengo un certificado al terminar el curso?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Sí. Al completar el 100% del temario y obtener una calificación aprobatoria en el examen final (mínimo 70/100) recibirás un certificado digital en PDF con código QR de verificación. Los certificados del Plan Pro incluyen validación adicional.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Los certificados tienen validez oficial?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          El certificado acredita que completaste los requisitos del curso dentro de EduPro Química. No es un título académico ni una certificación oficial ante la SEP, salvo que se indique expresamente una acreditación específica.
+        </div>
+      </div>
+
+      <div class="faq-category-title"><i class="fas fa-id-card"></i> Cuenta y Acceso</div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Olvidé mi contraseña, ¿qué hago?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          En la pantalla de inicio de sesión, haz clic en "¿Olvidaste tu contraseña?" e ingresa tu correo electrónico. Recibirás un correo con instrucciones para restablecer tu contraseña en pocos minutos. Revisa también tu carpeta de spam.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Puedo cambiar mi correo electrónico registrado?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Por el momento el cambio de correo se gestiona a través de soporte. Escríbenos a <a href="mailto:soporte@edupro.com.mx">soporte@edupro.com.mx</a> desde tu cuenta actual y resolveremos tu solicitud en 24 horas hábiles.
+        </div>
+      </div>
+
+      <div class="faq-contact-cta">
+        <h3>¿No encontraste tu respuesta?</h3>
+        <p>Nuestro equipo de soporte está disponible de lunes a viernes de 9:00 a 19:00 hrs.</p>
+        <a href="ayuda.html" class="btn-primary" style="display:inline-block">
+          <i class="fas fa-headset"></i> Ir al Centro de Ayuda
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+        <p>Transformando vidas a través del conocimiento desde 2015.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="index.html#cursos">Cursos</a></li>
+          <li><a href="instructores.html">Instructores</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="ayuda.html">Centro de Ayuda</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 EduPro Química. Todos los derechos reservados.</p></div>
+  </footer>
+
+  <script src="js/whatsapp-widget.js"></script>
+  <script src="js/auth-api.js"></script>
+  <script>
+    // Navbar + hamburger
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Accordion FAQ
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        // Cierra todos
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        // Abre el actual (si no estaba abierto)
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+  <script src="js/site-features.js"></script>
+</body>
+</html>

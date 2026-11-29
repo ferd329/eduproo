@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <title>Calendario de clases – EduPro Química</title>
+  <meta name="description" content="Consulta las próximas clases en vivo de EduPro Química y agrega los eventos a tu Google Calendar o descárgalos en formato .ics." />
+  <meta property="og:title" content="Calendario de clases – EduPro Química" />
+  <meta property="og:description" content="Próximas clases en vivo, talleres y sesiones de dudas. Agrégalas a tu calendario en un clic." />
+  <meta property="og:image" content="https://cursos.com.mx/assets/img/og-cover.webp" />
+  <meta property="og:url" content="https://cursos.com.mx/calendario.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/preloader.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#cursos">Cursos</a>
+        <a href="instructores.html">Instructores</a>
+        <a href="faq.html">FAQ</a>
+        <a href="blog.html">Blog</a>
+        <a href="ayuda.html">Ayuda</a>
+        <a href="calendario.html" style="color:#2563eb;font-weight:600">Calendario</a>
+        <a href="login.html" style="color:#2563eb;font-weight:600"><i class="fas fa-user"></i> Ingresar</a>
+        <a href="registro.html" class="btn-nav">Regístrate</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="edu-cal-hero">
+    <h1>Calendario de clases en vivo</h1>
+    <p>Estas son las próximas sesiones de EduPro Química. Agrega cada evento a tu Google Calendar o descárgalo en formato .ics para tu calendario favorito.</p>
+  </section>
+
+  <main class="edu-cal-wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px">
+      <div>
+        <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:4px">Próximas clases</h2>
+        <p style="font-size:.86rem;color:var(--text-muted)">Horario de la Ciudad de México (GMT-6).</p>
+      </div>
+      <button type="button" class="edu-cal-btn primary" id="download-all">
+        <i class="fas fa-download"></i> Descargar todos los eventos
+      </button>
+    </div>
+
+    <div class="edu-cal-grid" id="cal-grid">
+      <p style="color:var(--text-muted)">Cargando clases…</p>
+    </div>
+
+    <section class="edu-cal-form">
+      <h2><i class="fas fa-bell" style="color:var(--primary)"></i> Recordatorio personalizado</h2>
+      <p>Crea un recordatorio para tu propia sesión de estudio y agrégalo a Google Calendar o descárgalo como .ics.</p>
+      <form id="reminder-form">
+        <div class="edu-cal-form-grid">
+          <div class="full">
+            <label for="rem-title">Título</label>
+            <input id="rem-title" type="text" required maxlength="90" placeholder="Ej. Repasar estereoquímica R/S" />
+          </div>
+          <div>
+            <label for="rem-date">Fecha</label>
+            <input id="rem-date" type="date" required />
+          </div>
+          <div>
+            <label for="rem-time">Hora</label>
+            <input id="rem-time" type="time" required value="18:00" />
+          </div>
+          <div>
+            <label for="rem-duration">Duración (minutos)</label>
+            <input id="rem-duration" type="number" min="15" max="240" step="15" value="60" />
+          </div>
+          <div>
+            <label for="rem-location">Lugar</label>
+            <input id="rem-location" type="text" maxlength="90" value="En línea" />
+          </div>
+          <div class="full">
+            <label for="rem-desc">Descripción (opcional)</label>
+            <textarea id="rem-desc" rows="2" maxlength="300" placeholder="¿Qué vas a repasar?"></textarea>
+          </div>
+        </div>
+        <div class="edu-panel-row" style="margin-top:14px">
+          <button type="submit" class="edu-cal-btn primary"><i class="fas fa-calendar-plus"></i> Generar recordatorio</button>
+        </div>
+      </form>
+      <div id="reminder-result" style="display:none;margin-top:16px"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+        <p>Transformando vidas a través del conocimiento desde 2015.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Cursos</h4>
+        <ul>
+          <li><a href="index.html#cursos">Química Orgánica</a></li>
+          <li><a href="index.html#cursos">Química Inorgánica</a></li>
+          <li><a href="index.html#cursos">Laboratorio</a></li>
+          <li><a href="index.html#cursos">Termodinámica</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="index.html#nosotros">Nosotros</a></li>
+          <li><a href="instructores.html">Instructores</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="ayuda.html">Centro de Ayuda</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="aviso-privacidad.html">Aviso de Privacidad</a></li>
+          <li><a href="terminos.html">Términos y Condiciones</a></li>
+          <li><a href="reembolsos.html">Política de Reembolso</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EduPro Química. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/courses-catalog.js"></script>
+  <script src="js/site-features.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script>
+    (function () {
+      var fallbackSessions = [
+        {
+          id: 1, title: 'Clase en vivo: Repaso de hibridación y enlaces',
+          date: '2026-12-03T18:00:00-06:00', duration: 60, instructor: 'Dr. Carlos Mendoza',
+          description: 'Repaso guiado de hibridación sp³, sp² y sp, con ejercicios de geometría molecular.',
+          location: 'En línea (Zoom)'
+        }
+      ];
+
+      var sessions = (window.COURSES_CATALOG && window.COURSES_CATALOG.sessions) || fallbackSessions;
+      var cal = window.EduFeatures.calendar;
+      var grid = document.getElementById('cal-grid');
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderSessions() {
+        if (!sessions.length) {
+          grid.innerHTML = '<p style="color:var(--text-muted)">Aún no hay clases programadas.</p>';
+          return;
+        }
+        grid.innerHTML = sessions.map(function (s) {
+          var gUrl = cal.googleUrl(s);
+          return '<article class="edu-cal-card">' +
+            '<div class="edu-cal-date">' +
+              '<div><strong>' + esc(cal.formatDate(s.date)) + '</strong><br><span>' + esc(cal.formatTime(s.date)) + ' · ' + (s.duration || 60) + ' min</span></div>' +
+              '<i class="fas fa-video" style="font-size:1.5rem;opacity:.7"></i>' +
+            '</div>' +
+            '<div class="edu-cal-body">' +
+              '<h3>' + esc(s.title) + '</h3>' +
+              '<p>' + esc(s.description || '') + '</p>' +
+              '<div class="edu-cal-meta">' +
+                (s.instructor ? '<span><i class="fas fa-user-tie"></i> ' + esc(s.instructor) + '</span>' : '') +
+                '<span><i class="fas fa-map-marker-alt"></i> ' + esc(s.location || 'En línea') + '</span>' +
+              '</div>' +
+              '<div class="edu-cal-actions">' +
+                '<a class="edu-cal-btn primary" href="' + gUrl + '" target="_blank" rel="noopener"><i class="fab fa-google"></i> Google Calendar</a>' +
+                '<button type="button" class="edu-cal-btn" data-ics="' + s.id + '"><i class="fas fa-download"></i> .ics</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        grid.querySelectorAll('[data-ics]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var s = sessions.find(function (x) { return String(x.id) === String(btn.dataset.ics); });
+            if (s) cal.downloadIcs([s], 'edupro-' + s.id + '.ics');
+          });
+        });
+      }
+
+      document.getElementById('download-all').addEventListener('click', function () {
+        cal.downloadIcs(sessions, 'edupro-clases.ics');
+      });
+
+      document.getElementById('reminder-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = document.getElementById('rem-title').value.trim();
+        var date = document.getElementById('rem-date').value;
+        var time = document.getElementById('rem-time').value || '18:00';
+        var duration = Number(document.getElementById('rem-duration').value) || 60;
+        var location = document.getElementById('rem-location').value.trim() || 'En línea';
+        var desc = document.getElementById('rem-desc').value.trim();
+        if (!title || !date) return;
+
+        var iso = new Date(date + 'T' + time + ':00').toISOString();
+        var session = { id: 'custom-' + Date.now(), title: title, date: iso, duration: duration, description: desc, location: location };
+        var result = document.getElementById('reminder-result');
+        result.style.display = 'block';
+        result.innerHTML = '<div class="edu-panel">' +
+          '<h4><i class="fas fa-check-circle" style="color:#3b82f6"></i> Recordatorio listo</h4>' +
+          '<p style="font-size:.86rem;color:var(--text-muted);margin-bottom:10px">' + esc(title) + ' · ' + esc(cal.formatDate(iso)) + ' a las ' + esc(cal.formatTime(iso)) + '</p>' +
+          '<div class="edu-panel-row">' +
+            '<a class="edu-cal-btn primary" href="' + cal.googleUrl(session) + '" target="_blank" rel="noopener"><i class="fab fa-google"></i> Agregar a Google Calendar</a>' +
+            '<button type="button" class="edu-cal-btn" id="rem-ics"><i class="fas fa-download"></i> Descargar .ics</button>' +
+          '</div>' +
+        '</div>';
+        document.getElementById('rem-ics').addEventListener('click', function () {
+          cal.downloadIcs([session], 'recordatorio-edupro.ics');
+        });
+      });
+
+      renderSessions();
+    })();
+  </script>
+</body>
+</html>

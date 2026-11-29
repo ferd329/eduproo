@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <title>Capacitación para empresas – EduPro Química</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/commerce.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#cursos">Cursos</a>
+        <a href="herramientas.html">Herramientas</a>
+        <a href="index.html#comparador">Comparar</a>
+        <a href="index.html#ofertas">Ofertas</a>
+        <a href="index.html#planes">Planes</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#contacto">Contacto</a>
+        <a href="login.html"><i class="fas fa-user" aria-hidden="true"></i> Ingresar</a>
+        <a href="registro.html" class="btn-nav">Regístrate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="commerce-page">
+    <div class="container">
+      <nav class="page-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Empresas</span>
+      </nav>
+      <div class="section-header">
+        <span class="section-tag">Capacitación B2B</span>
+        <h1>Capacita a tu equipo en química</h1>
+        <p>Solicita una propuesta para grupos de 2 a 500 personas. El precio mostrado es un estimado preliminar, no una cotización final.</p>
+      </div>
+      <div class="commerce-grid">
+        <form class="commerce-card commerce-form" id="b2b-form">
+          <h2>Solicitar cotización</h2>
+          <label for="b2b-name">Nombre de contacto</label>
+          <input id="b2b-name" name="name" type="text" maxlength="120" required autocomplete="name"/>
+          <label for="b2b-company">Empresa</label>
+          <input id="b2b-company" name="company" type="text" maxlength="160" required autocomplete="organization"/>
+          <label for="b2b-email">Correo de trabajo</label>
+          <input id="b2b-email" name="email" type="email" maxlength="254" required autocomplete="email"/>
+          <label for="b2b-phone">Teléfono (opcional)</label>
+          <input id="b2b-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"/>
+          <label for="b2b-product">Curso</label>
+          <select id="b2b-product" name="product" required>
+            <option value="1" data-price="1800">Química Orgánica I: Fundamentos</option>
+            <option value="2" data-price="2200">Química Orgánica II: Reacciones Avanzadas</option>
+            <option value="3" data-price="1600">Química Inorgánica I: Tabla Periódica y Enlace</option>
+            <option value="4" data-price="1900">Química Inorgánica II: Compuestos y Reacciones</option>
+            <option value="5" data-price="2500">Laboratorio de Química Orgánica</option>
+            <option value="6" data-price="2100">Termodinámica Química</option>
+            <option value="organic-complete" data-price="5525">Orgánica completa (3 cursos)</option>
+          </select>
+          <label for="b2b-students">Número de participantes (2–500)</label>
+          <input id="b2b-students" name="students" type="number" min="2" max="500" step="1" required/>
+          <div class="commerce-estimate" id="b2b-estimate" aria-live="polite">Estimado preliminar: ingresa la cantidad de participantes.</div>
+          <label for="b2b-rfc">RFC para facturación (opcional)</label>
+          <input id="b2b-rfc" name="rfc" type="text" maxlength="13" autocomplete="off"/>
+          <label class="commerce-consent"><input name="invoice" type="checkbox"/> También necesito factura.</label>
+          <label for="b2b-message">Comentarios (opcional)</label>
+          <textarea id="b2b-message" name="message" rows="3" maxlength="1200" placeholder="Fechas, modalidad u otras necesidades"></textarea>
+          <label class="commerce-consent"><input name="consent" type="checkbox" required/> Acepto que EduPro Química use estos datos para responder a mi solicitud.</label>
+          <input class="commerce-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+          <div class="commerce-estimate">El costo final, descuentos por grupo y facturación se confirman manualmente por correo.</div>
+          <button type="submit" class="btn-primary">Enviar solicitud</button>
+          <p class="commerce-feedback" id="b2b-feedback" aria-live="polite"></p>
+        </form>
+        <aside class="commerce-card">
+          <span class="commerce-badge">Atención por correo</span>
+          <h2>¿Qué sigue?</h2>
+          <p>El equipo revisará el tamaño del grupo, el curso y los requisitos de factura antes de confirmar el precio.</p>
+          <p>La solicitud no genera un cargo ni formaliza una compra. El estimado por participante no incluye descuentos especiales.</p>
+          <a class="btn-outline" href="mailto:info@edupro.com.mx">info@edupro.com.mx</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+        <p>Capacitación en química para estudiantes y equipos de trabajo.</p>
+        <a href="mailto:info@edupro.com.mx">info@edupro.com.mx</a>
+      </div>
+      <div class="footer-links">
+        <h4>Cursos</h4>
+        <ul>
+          <li><a href="index.html#cursos">Química Orgánica</a></li>
+          <li><a href="index.html#cursos">Química Inorgánica</a></li>
+          <li><a href="index.html#cursos">Laboratorio</a></li>
+          <li><a href="index.html#cursos">Termodinámica</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="instructores.html">Instructores</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="faq.html">Preguntas frecuentes</a></li>
+          <li><a href="ayuda.html">Centro de ayuda</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="aviso-privacidad.html">Aviso de privacidad</a></li>
+          <li><a href="terminos.html">Términos y condiciones</a></li>
+          <li><a href="reembolsos.html">Política de reembolsos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 EduPro Química. Todos los derechos reservados.</p></div>
+  </footer>
+  <script>
+    (function () {
+      var menuButton = document.getElementById('hamburger');
+      var nav = document.getElementById('nav-links');
+      menuButton.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(open));
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('open');
+          menuButton.setAttribute('aria-expanded', 'false');
+        });
+      });
+      window.addEventListener('scroll', function () {
+        document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 20);
+      });
+    })();
+  </script>
+  <script src="js/auth-api.js"></script>
+  <script src="js/commerce.js"></script>
+  <script src="js/cookie-consent.js"></script>
+</body>
+</html>

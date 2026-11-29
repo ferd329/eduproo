@@ -1,0 +1,19 @@
+{
+  "name": "EduPro Química",
+  "short_name": "EduPro Química",
+  "description": "Plataforma de cursos de Química Orgánica e Inorgánica con retos, insignias y seguimiento de progreso.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "assets/img/pwa-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

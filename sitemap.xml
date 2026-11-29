@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cursos.com.mx/</loc><priority>1.0</priority></url>
+  <url><loc>https://cursos.com.mx/index.html</loc><priority>1.0</priority></url>
+  <url><loc>https://cursos.com.mx/instructores.html</loc><priority>0.8</priority></url>
+  <url><loc>https://cursos.com.mx/blog.html</loc><priority>0.8</priority></url>
+  <url><loc>https://cursos.com.mx/faq.html</loc><priority>0.7</priority></url>
+  <url><loc>https://cursos.com.mx/ayuda.html</loc><priority>0.7</priority></url>
+  <url><loc>https://cursos.com.mx/calendario.html</loc><priority>0.7</priority></url>
+  <url><loc>https://cursos.com.mx/login.html</loc><priority>0.6</priority></url>
+  <url><loc>https://cursos.com.mx/registro.html</loc><priority>0.6</priority></url>
+  <url><loc>https://cursos.com.mx/curso.html?id=1</loc><priority>0.8</priority></url>
+  <url><loc>https://cursos.com.mx/curso.html?id=2</loc><priority>0.8</priority></url>
+  <url><loc>https://cursos.com.mx/curso.html?id=3</loc><priority>0.8</priority></url>
+  <url><loc>https://cursos.com.mx/curso.html?id=4</loc><priority>0.8</priority></url>
+  <url><loc>https://cursos.com.mx/curso.html?id=5</loc><priority>0.8</priority></url>
+  <url><loc>https://cursos.com.mx/curso.html?id=6</loc><priority>0.8</priority></url>
+</urlset>

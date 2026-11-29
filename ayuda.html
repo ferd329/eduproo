@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <title>Centro de Ayuda – EduPro Química</title>
+  <meta name="description" content="Centro de ayuda de EduPro Química. Encuentra artículos de soporte, contáctanos o visita nuestras preguntas frecuentes." />
+  <meta property="og:title" content="Centro de Ayuda – EduPro Química" />
+  <meta property="og:description" content="Soporte y ayuda para estudiantes de EduPro Química." />
+  <meta property="og:image" content="https://cursos.com.mx/assets/img/og-cover.webp" />
+  <meta property="og:url" content="https://cursos.com.mx/ayuda.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/preloader.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .help-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 120px 0 70px;
+      text-align: center;
+    }
+    .help-hero h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; margin-bottom: 14px; }
+    .help-hero p  { font-size: 1.05rem; opacity: .8; max-width: 540px; margin: 0 auto 28px; }
+
+    .help-search-bar {
+      display: flex;
+      max-width: 520px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,.3);
+    }
+    .help-search-bar input {
+      flex: 1;
+      border: none;
+      padding: 14px 18px;
+      font-size: .97rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .help-search-bar button {
+      background: #2563eb;
+      border: none;
+      color: #fff;
+      padding: 0 22px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background .2s;
+    }
+    .help-search-bar button:hover { background: #1e40af; }
+
+    .help-categories { padding: 60px 0 30px; }
+    .help-categories-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+    .help-cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+    .help-cat-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .help-cat-card:hover {
+      border-color: #2563eb;
+      box-shadow: 0 4px 20px rgba(37, 99, 235,.15);
+      transform: translateY(-3px);
+    }
+    .help-cat-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 14px;
+    }
+    .icon-pagos    { background: #dbeafe; color: #2563eb; }
+    .icon-cursos   { background: #dbeafe; color: #2563eb; }
+    .icon-cuenta   { background: #dbeafe; color: #2563eb; }
+    .icon-tecnico  { background: #dbeafe; color: #0284c7; }
+
+    .help-cat-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
+    .help-cat-card p  { font-size: .8rem; color: var(--text-muted); }
+
+    .help-articles-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .help-article-list { margin-bottom: 48px; }
+    .help-article-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .help-article-item:last-child { border-bottom: none; }
+    .help-article-item:hover .help-article-name { color: #2563eb; }
+    .help-article-name { font-size: .92rem; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .help-article-name i { color: #94a3b8; font-size: .8rem; }
+    .help-article-item i.arrow { color: #94a3b8; font-size: .75rem; flex-shrink: 0; }
+
+    .help-contact-box {
+      background: #f8fbff;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 60px;
+    }
+    .help-contact-box h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+    .help-contact-box p { color: var(--text-muted); margin-bottom: 24px; font-size: .92rem; }
+
+    .help-channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .help-channel {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+    .help-channel i { font-size: 1.5rem; color: #2563eb; margin-bottom: 10px; display: block; }
+    .help-channel strong { display: block; font-size: .9rem; margin-bottom: 4px; }
+    .help-channel span  { font-size: .8rem; color: var(--text-muted); }
+
+    .help-form label { font-weight: 600; font-size: .9rem; display: block; margin-bottom: 6px; }
+    .help-form input,
+    .help-form textarea,
+    .help-form select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: .92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .2s;
+      margin-bottom: 16px;
+      background: #fff;
+      color: var(--text);
+    }
+    .help-form input:focus,
+    .help-form textarea:focus,
+    .help-form select:focus { border-color: #2563eb; }
+    .help-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .help-form-row { grid-template-columns: 1fr; } }
+    .help-form-msg { color: #2563eb; font-size: .88rem; margin-top: -8px; display: none; }
+  </style>
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/analytics.js"></script>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#cursos">Cursos</a>
+        <a href="instructores.html">Instructores</a>
+        <a href="faq.html">FAQ</a>
+        <a href="blog.html">Blog</a>
+        <a href="ayuda.html" style="color:#2563eb;font-weight:600">Ayuda</a>
+        <a href="login.html" style="color:#2563eb;font-weight:600"><i class="fas fa-user"></i> Ingresar</a>
+        <a href="registro.html" class="btn-nav">Regístrate</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="help-hero">
+    <div class="container">
+      <h1>¿En qué podemos ayudarte?</h1>
+      <p>Encuentra respuestas rápidas o contáctanos directamente.</p>
+      <div class="help-search-bar" role="search">
+        <input type="search" id="help-search" placeholder="Busca un tema de ayuda..." aria-label="Buscar en ayuda" />
+        <button type="button" aria-label="Buscar"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="help-categories">
+    <div class="container" style="max-width:960px">
+
+      <!-- Categorías -->
+      <p class="help-categories-title">Explorar por categoría</p>
+      <div class="help-cats-grid">
+        <div class="help-cat-card" data-filter="pagos">
+          <div class="help-cat-icon icon-pagos"><i class="fas fa-credit-card"></i></div>
+          <h3>Pagos</h3>
+          <p>Métodos, facturas y reembolsos</p>
+        </div>
+        <div class="help-cat-card" data-filter="cursos">
+          <div class="help-cat-icon icon-cursos"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Cursos</h3>
+          <p>Acceso, progreso y certificados</p>
+        </div>
+        <div class="help-cat-card" data-filter="cuenta">
+          <div class="help-cat-icon icon-cuenta"><i class="fas fa-user-circle"></i></div>
+          <h3>Mi Cuenta</h3>
+          <p>Contraseña, datos y perfil</p>
+        </div>
+        <div class="help-cat-card" data-filter="tecnico">
+          <div class="help-cat-icon icon-tecnico"><i class="fas fa-tools"></i></div>
+          <h3>Técnico</h3>
+          <p>Problemas de reproducción y acceso</p>
+        </div>
+      </div>
+
+      <!-- Artículos populares -->
+      <p class="help-articles-title">Artículos más consultados</p>
+      <div class="help-article-list" id="help-articles">
+        <div class="help-article-item" data-cat="pagos">
+          <span class="help-article-name"><i class="fas fa-file-alt"></i> ¿Cómo realizo un pago con OXXO?</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="help-article-item" data-cat="pagos">
+          <span class="help-article-name"><i class="fas fa-file-alt"></i> ¿Cómo solicito mi reembolso?</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="help-article-item" data-cat="cursos">
+          <span class="help-article-name"><i class="fas fa-file-alt"></i> No puedo acceder al contenido del curso</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="help-article-item" data-cat="cursos">
+          <span class="help-article-name"><i class="fas fa-file-alt"></i> ¿Cómo descargo mi certificado?</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="help-article-item" data-cat="cuenta">
+          <span class="help-article-name"><i class="fas fa-file-alt"></i> Olvidé mi contraseña</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="help-article-item" data-cat="cuenta">
+          <span class="help-article-name"><i class="fas fa-file-alt"></i> ¿Cómo cambio mi correo electrónico?</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="help-article-item" data-cat="tecnico">
+          <span class="help-article-name"><i class="fas fa-file-alt"></i> El video del curso no carga</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+        <div class="help-article-item" data-cat="tecnico">
+          <span class="help-article-name"><i class="fas fa-file-alt"></i> ¿Funciona en mi celular?</span>
+          <i class="fas fa-chevron-right arrow"></i>
+        </div>
+      </div>
+
+      <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:48px">
+        ¿No encontraste lo que buscabas? Consulta nuestra <a href="faq.html" style="color:#2563eb;text-decoration:underline">sección de preguntas frecuentes</a>.
+      </p>
+
+      <!-- Canales de contacto -->
+      <div class="help-contact-box">
+        <h2>Contáctanos directamente</h2>
+        <p>Nuestro equipo responde de lunes a viernes, 9:00 – 19:00 hrs (Hora Ciudad de México).</p>
+        <div class="help-channels">
+          <div class="help-channel">
+            <i class="fas fa-envelope"></i>
+            <strong>Correo</strong>
+            <span>soporte@edupro.com.mx</span>
+          </div>
+          <div class="help-channel">
+            <i class="fab fa-whatsapp"></i>
+            <strong>WhatsApp</strong>
+            <span>+52 55 1234 5678</span>
+          </div>
+          <div class="help-channel">
+            <i class="fas fa-clock"></i>
+            <strong>Tiempo de respuesta</strong>
+            <span>Menos de 24 hrs hábiles</span>
+          </div>
+        </div>
+
+        <!-- Formulario de contacto -->
+        <form class="help-form" id="help-form" novalidate>
+          <div class="help-form-row">
+            <div>
+              <label for="h-nombre">Tu nombre *</label>
+              <input type="text" id="h-nombre" placeholder="Nombre completo" required />
+            </div>
+            <div>
+              <label for="h-email">Correo electrónico *</label>
+              <input type="email" id="h-email" placeholder="tu@correo.com" required />
+            </div>
+          </div>
+          <label for="h-categoria">Categoría</label>
+          <select id="h-categoria">
+            <option value="">Selecciona...</option>
+            <option value="pagos">Pagos y facturación</option>
+            <option value="cursos">Acceso a cursos</option>
+            <option value="cuenta">Mi cuenta</option>
+            <option value="tecnico">Problema técnico</option>
+            <option value="otro">Otro</option>
+          </select>
+          <label for="h-mensaje">Describe tu problema *</label>
+          <textarea id="h-mensaje" rows="4" placeholder="Cuéntanos qué está pasando con el mayor detalle posible..." required></textarea>
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-paper-plane"></i> Enviar solicitud
+          </button>
+          <p class="help-form-msg" id="help-form-msg">✅ Solicitud enviada. Te responderemos pronto.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+        <p>Transformando vidas a través del conocimiento desde 2015.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="index.html#cursos">Cursos</a></li>
+          <li><a href="instructores.html">Instructores</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="ayuda.html">Centro de Ayuda</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 EduPro Química. Todos los derechos reservados.</p></div>
+  </footer>
+
+  <script src="js/whatsapp-widget.js"></script>
+  <script src="js/auth-api.js"></script>
+  <script>
+    // Navbar + hamburger
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Filtro de categorías
+    document.querySelectorAll('.help-cat-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const filter = card.dataset.filter;
+        document.querySelectorAll('.help-article-item').forEach(item => {
+          item.style.display = (!filter || item.dataset.cat === filter) ? 'flex' : 'none';
+        });
+        document.querySelectorAll('.help-cat-card').forEach(c => c.style.borderColor = '');
+        card.style.borderColor = '#2563eb';
+      });
+    });
+
+    // Búsqueda de artículos (cosmética)
+    document.getElementById('help-search').addEventListener('input', function () {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('.help-article-item').forEach(item => {
+        const text = item.querySelector('.help-article-name').textContent.toLowerCase();
+        item.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    });
+
+    // Formulario de ayuda
+    document.getElementById('help-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const msgEl = document.getElementById('help-form-msg');
+      msgEl.style.display = 'block';
+      this.reset();
+      setTimeout(() => { msgEl.style.display = 'none'; }, 5000);
+    });
+  </script>
+  <script src="js/site-features.js"></script>
+</body>
+</html>

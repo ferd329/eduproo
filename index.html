@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb"/>
+  <title>EduPro Química | Cursos de Química</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/preloader.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/student-features.css"/>
+  <link rel="stylesheet" href="css/commerce.css" />
+  <link rel="stylesheet" href="css/app-extras.css"/>
+  <link rel="stylesheet" href="css/homepage-refresh.css"/>
+  <link rel="stylesheet" href="css/theme-refresh.css"/>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="logo">
+        <i class="fas fa-graduation-cap"></i> EduPro Química
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#cursos">Cursos</a>
+        <a href="herramientas.html">Herramientas</a>
+        <div class="nav-more">
+          <button type="button" class="nav-more-toggle" id="nav-more-toggle" aria-expanded="false" aria-controls="nav-more-menu">
+            Más <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="nav-more-menu" id="nav-more-menu" hidden>
+            <a href="#comparador">Comparar cursos</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="#planes">Planes</a>
+            <a href="empresas.html">Empresas</a>
+            <a href="#nosotros">Nosotros</a>
+          </div>
+        </div>
+        <a href="#contacto">Contacto</a>
+        <a href="login.html" style="color:#2563eb;font-weight:600"><i class="fas fa-user"></i> Ingresar</a>
+        <a href="registro.html" class="btn-nav">Regístrate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg" id="home-banner" aria-label="Promociones destacadas"></div>
+    <div class="container hero-content">
+      <span class="badge">🎓 Aprende química a tu ritmo</span>
+      <h1>Aprende. Crece.<br /><span>Transforma tu futuro.</span></h1>
+      <p>Aprende química con cursos en línea diseñados para avanzar desde los fundamentos hasta temas especializados.</p>
+      <div class="hero-cta">
+        <a href="#cursos" class="btn-primary">Ver Cursos</a>
+        <a href="#nosotros" class="btn-outline">Conoce más</a>
+        <button type="button" class="btn-outline" id="pwa-install-button">Instalar app</button>
+      </div>
+      <p class="pwa-install-note" id="pwa-install-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="trust-band" aria-label="Confianza y trayectoria">
+    <div class="container trust-band-inner">
+      <div class="trust-institutions">
+        <p>Trayectoria de nuestros instructores</p>
+        <div class="trust-wordmarks" aria-label="UNAM, IPN, UAM y PEMEX">
+          <span>UNAM</span><span>IPN</span><span>UAM</span><span>PEMEX</span>
+        </div>
+        <small>Referencias curriculares; no implican aval ni patrocinio institucional.</small>
+      </div>
+      <div class="trust-metrics">
+        <div><strong>+5,000</strong><span>estudiantes</span></div>
+        <div><strong>98%</strong><span>satisfacción</span></div>
+        <div><strong>12</strong><span>instructores</span></div>
+      </div>
+      <div class="trust-seals" aria-label="Beneficios">
+        <span><i class="fas fa-lock" aria-hidden="true"></i> Pago seguro</span>
+        <span><i class="fas fa-certificate" aria-hidden="true"></i> Certificado verificable</span>
+        <span><i class="fas fa-infinity" aria-hidden="true"></i> Acceso de por vida en cursos individuales</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CURSOS ===== -->
+  <section class="section" id="cursos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Lo que ofrecemos</span>
+        <h2>Cursos Disponibles</h2>
+        <p>Elige el camino que mejor se adapte a tus metas</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="organica">Química Orgánica</button>
+        <button class="filter-btn" data-filter="inorganica">Química Inorgánica</button>
+      </div>
+
+      <div class="courses-grid" id="courses-grid">
+
+        <div class="course-card" data-category="organica" data-course-id="1">
+          <div class="card-img">
+            <img src="assets/img/course-1.webp" alt="Química Orgánica I" />
+            <span class="card-badge tech">Q. Orgánica</span>
+            <span class="course-highlight-badge">Recomendado</span>
+          </div>
+          <div class="card-body">
+            <h3>Química Orgánica I: Fundamentos</h3>
+            <p class="course-instructor">Imparte: Dr. Carlos Mendoza Ruiz</p>
+            <div class="course-rating" data-course-rating="1" aria-live="polite"><span class="course-rating-skeleton skeleton" aria-hidden="true"></span><span class="sr-only">Cargando calificación…</span></div>
+            <p>Introducción a los compuestos orgánicos, nomenclatura IUPAC, grupos funcionales y reacciones básicas.</p>
+            <div class="card-meta">
+              <span><i class="fas fa-clock"></i> 60 hrs</span>
+              <span><i class="fas fa-signal"></i> Principiante</span>
+              <span><i class="fas fa-users"></i> 145 alumnos</span>
+            </div>
+            <div class="card-footer">
+              <span class="price">$1,800 MXN</span>
+              <div class="card-actions">
+                <a href="curso.html?id=1" class="btn-sm-outline">Ver</a>
+                <a href="checkout.html?type=course&id=1" class="btn-sm course-buy-button">Comprar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card" data-category="organica" data-course-id="2">
+          <div class="card-img">
+            <img src="assets/img/course-2.webp" alt="Química Orgánica II" />
+            <span class="card-badge tech">Q. Orgánica</span>
+            <span class="course-highlight-badge course-highlight-muted">Avanzado</span>
+          </div>
+          <div class="card-body">
+            <h3>Química Orgánica II: Reacciones Avanzadas</h3>
+            <p class="course-instructor">Imparte: Dr. Carlos Mendoza Ruiz</p>
+            <div class="course-rating" data-course-rating="2" aria-live="polite"><span class="course-rating-skeleton skeleton" aria-hidden="true"></span><span class="sr-only">Cargando calificación…</span></div>
+            <p>Mecanismos de reacción, estereoquímica, sustitución y eliminación avanzadas.</p>
+            <div class="card-meta">
+              <span><i class="fas fa-clock"></i> 70 hrs</span>
+              <span><i class="fas fa-signal"></i> Avanzado</span>
+              <span><i class="fas fa-users"></i> 98 alumnos</span>
+            </div>
+            <div class="card-footer">
+              <span class="price">$2,200 MXN</span>
+              <div class="card-actions">
+                <a href="curso.html?id=2" class="btn-sm-outline">Ver</a>
+                <a href="checkout.html?type=course&id=2" class="btn-sm course-buy-button">Comprar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card" data-category="inorganica" data-course-id="3">
+          <div class="card-img">
+            <img src="assets/img/course-3.webp" alt="Química Inorgánica I" />
+            <span class="card-badge design">Q. Inorgánica</span>
+            <span class="course-highlight-badge">Más vendido</span>
+          </div>
+          <div class="card-body">
+            <h3>Química Inorgánica I: Tabla Periódica y Enlace</h3>
+            <p class="course-instructor">Imparte: Dra. Sofía Ramírez Torres</p>
+            <div class="course-rating" data-course-rating="3" aria-live="polite"><span class="course-rating-skeleton skeleton" aria-hidden="true"></span><span class="sr-only">Cargando calificación…</span></div>
+            <p>Estructura atómica, tabla periódica, tipos de enlace químico y propiedades.</p>
+            <div class="card-meta">
+              <span><i class="fas fa-clock"></i> 55 hrs</span>
+              <span><i class="fas fa-signal"></i> Principiante</span>
+              <span><i class="fas fa-users"></i> 187 alumnos</span>
+            </div>
+            <div class="card-footer">
+              <span class="price">$1,600 MXN</span>
+              <div class="card-actions">
+                <a href="curso.html?id=3" class="btn-sm-outline">Ver</a>
+                <a href="checkout.html?type=course&id=3" class="btn-sm course-buy-button">Comprar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card" data-category="inorganica" data-course-id="4">
+          <div class="card-img">
+            <img src="assets/img/course-4.webp" alt="Química Inorgánica II" />
+            <span class="card-badge design">Q. Inorgánica</span>
+            <span class="course-highlight-badge course-highlight-muted">Intermedio</span>
+          </div>
+          <div class="card-body">
+            <h3>Química Inorgánica II: Compuestos y Reacciones</h3>
+            <p class="course-instructor">Imparte: Dra. Sofía Ramírez Torres</p>
+            <div class="course-rating" data-course-rating="4" aria-live="polite"><span class="course-rating-skeleton skeleton" aria-hidden="true"></span><span class="sr-only">Cargando calificación…</span></div>
+            <p>Óxidos, hidróxidos, ácidos y sales. Equilibrio químico y reacciones redox.</p>
+            <div class="card-meta">
+              <span><i class="fas fa-clock"></i> 65 hrs</span>
+              <span><i class="fas fa-signal"></i> Intermedio</span>
+              <span><i class="fas fa-users"></i> 134 alumnos</span>
+            </div>
+            <div class="card-footer">
+              <span class="price">$1,900 MXN</span>
+              <div class="card-actions">
+                <a href="curso.html?id=4" class="btn-sm-outline">Ver</a>
+                <a href="checkout.html?type=course&id=4" class="btn-sm course-buy-button">Comprar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card" data-category="organica" data-course-id="5">
+          <div class="card-img">
+            <img src="assets/img/course-5.webp" alt="Laboratorio Orgánica" />
+            <span class="card-badge tech">Q. Orgánica</span>
+            <span class="course-highlight-badge course-highlight-muted">Práctico</span>
+          </div>
+          <div class="card-body">
+            <h3>Laboratorio de Química Orgánica</h3>
+            <p class="course-instructor">Imparte: M.C. Roberto Vega Peña</p>
+            <div class="course-rating" data-course-rating="5" aria-live="polite"><span class="course-rating-skeleton skeleton" aria-hidden="true"></span><span class="sr-only">Cargando calificación…</span></div>
+            <p>Técnicas prácticas: destilación, cristalización, cromatografía y síntesis orgánica.</p>
+            <div class="card-meta">
+              <span><i class="fas fa-clock"></i> 40 hrs</span>
+              <span><i class="fas fa-signal"></i> Intermedio</span>
+              <span><i class="fas fa-users"></i> 76 alumnos</span>
+            </div>
+            <div class="card-footer">
+              <span class="price">$2,500 MXN</span>
+              <div class="card-actions">
+                <a href="curso.html?id=5" class="btn-sm-outline">Ver</a>
+                <a href="checkout.html?type=course&id=5" class="btn-sm course-buy-button">Comprar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card" data-category="inorganica" data-course-id="6">
+          <div class="card-img">
+            <img src="assets/img/course-6.webp" alt="Termodinámica" />
+            <span class="card-badge design">Q. Inorgánica</span>
+            <span class="course-highlight-badge course-highlight-new">Nuevo</span>
+          </div>
+          <div class="card-body">
+            <h3>Termodinámica Química</h3>
+            <p class="course-instructor">Imparte: Dr. Alejandro Castro Leal</p>
+            <div class="course-rating" data-course-rating="6" aria-live="polite"><span class="course-rating-skeleton skeleton" aria-hidden="true"></span><span class="sr-only">Cargando calificación…</span></div>
+            <p>Leyes de termodinámica, entalpía, entropía y energía de Gibbs en reacciones.</p>
+            <div class="card-meta">
+              <span><i class="fas fa-clock"></i> 50 hrs</span>
+              <span><i class="fas fa-signal"></i> Avanzado</span>
+              <span><i class="fas fa-users"></i> 0 alumnos</span>
+            </div>
+            <div class="card-footer">
+              <span class="price">$2,100 MXN</span>
+              <div class="card-actions">
+                <a href="curso.html?id=6" class="btn-sm-outline">Ver</a>
+                <a href="checkout.html?type=course&id=6" class="btn-sm course-buy-button">Comprar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section how-it-works" id="como-funciona">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Aprende paso a paso</span>
+        <h2>¿Cómo funciona?</h2>
+        <p>De tu primera clase a un certificado que puedes verificar.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span><span class="step-number">01</span><h3>Elige tu curso</h3><p>Explora los temarios y selecciona el curso que se adapta a tus metas.</p></article>
+        <article class="step-card"><span class="step-icon"><i class="fas fa-credit-card" aria-hidden="true"></i></span><span class="step-number">02</span><h3>Paga seguro</h3><p>Completa tu compra en la pasarela disponible al finalizar el pedido.</p></article>
+        <article class="step-card"><span class="step-icon"><i class="fas fa-play-circle" aria-hidden="true"></i></span><span class="step-number">03</span><h3>Aprende a tu ritmo</h3><p>Avanza por las lecciones, guarda tu progreso y presenta tus evaluaciones.</p></article>
+        <article class="step-card"><span class="step-icon"><i class="fas fa-award" aria-hidden="true"></i></span><span class="step-number">04</span><h3>Obtén tu certificado</h3><p>Al cumplir los requisitos, descarga tu certificado digital con QR verificable.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="comparador">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Elige con información</span>
+        <h2>Comparador de cursos</h2>
+        <p>Compara de dos a tres cursos lado a lado antes de decidir.</p>
+      </div>
+      <div class="compare-controls">
+        <label for="compare-course-1">Curso 1<select id="compare-course-1"></select></label>
+        <label for="compare-course-2">Curso 2<select id="compare-course-2"></select></label>
+        <label for="compare-course-3">Curso 3 (opcional)<select id="compare-course-3"></select></label>
+      </div>
+      <button type="button" class="btn-primary" id="compare-courses-button">Comparar cursos</button>
+      <p class="compare-status" id="compare-status" role="status" aria-live="polite"></p>
+      <div class="compare-table-wrap" id="compare-results"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="ofertas">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Ofertas y próximos cursos</span>
+        <h2>Aprende más, ahorra y recibe novedades</h2>
+        <p>Promociones transparentes y avisos por correo cuando publiquemos nuevos cursos.</p>
+      </div>
+      <div class="commerce-grid">
+        <article class="commerce-card bundle-card">
+          <span class="commerce-badge">Ahorra 15%</span>
+          <h3>Orgánica completa</h3>
+          <p>Química Orgánica I + Química Orgánica II + Laboratorio de Orgánica.</p>
+          <div class="bundle-price"><del>$6,500 MXN</del><strong>$5,525 MXN</strong></div>
+          <small>El descuento del paquete ya está incluido; no se acumula con cupones.</small>
+          <a class="btn-primary" href="checkout.html?type=bundle&id=organic-complete">Comprar el paquete</a>
+        </article>
+        <form class="commerce-card commerce-form" id="early-bird-form">
+          <span class="commerce-badge commerce-badge-soft">Preventa</span>
+          <h3>Avísame cuando salga un curso</h3>
+          <p>Déjanos tu correo y el nombre del curso; te notificaremos cuando esté disponible.</p>
+          <label for="early-course">Curso que te interesa</label>
+          <input id="early-course" name="course" type="text" maxlength="120" required placeholder="Ej. Química Analítica"/>
+          <label for="early-email">Correo electrónico</label>
+          <input id="early-email" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="tu@correo.com"/>
+          <label class="commerce-consent"><input name="consent" type="checkbox" required/> Acepto que EduPro Química use mi correo para enviarme esta notificación.</label>
+          <input class="commerce-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+          <button type="submit" class="btn-primary">Quiero recibir el aviso</button>
+          <p class="commerce-feedback" id="early-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+      <article class="commerce-card coupon-promotions-card" id="coupon-promotions" aria-live="polite">
+        <h3>Cargando promociones…</h3>
+      </article>
+      <p class="commerce-footnote">Los códigos promocionales se validan en el servidor. El paquete tiene un descuento propio y no admite descuentos adicionales.</p>
+    </div>
+  </section>
+
+  <section class="section certificate-showcase" id="certificado">
+    <div class="container certificate-showcase-inner">
+      <div class="certificate-preview" aria-label="Vista de muestra de un certificado EduPro Química">
+        <div class="certificate-preview-border">
+          <span class="certificate-preview-brand"><i class="fas fa-flask" aria-hidden="true"></i> EduPro Química</span>
+          <span class="certificate-preview-label">MUESTRA</span>
+          <h3>Certificado de finalización</h3>
+          <p>Se otorga a</p>
+          <strong class="certificate-preview-name">Nombre del estudiante</strong>
+          <p>por completar satisfactoriamente</p>
+          <strong>Química Orgánica I: Fundamentos</strong>
+          <div class="certificate-preview-bottom">
+            <span>EduPro Química<br/><small>Dirección académica</small></span>
+            <img id="certificate-demo-qr" alt="Código QR de demostración que dirige al verificador de certificados" width="72" height="72" loading="lazy"/>
+          </div>
+        </div>
+      </div>
+      <div class="certificate-showcase-copy">
+        <span class="section-tag">Un logro que puedes compartir</span>
+        <h2>Certificado digital verificable al completar</h2>
+        <p>Completa todas las lecciones y aprueba el examen final con al menos 70/100 para solicitar tu certificado PDF con código QR de verificación.</p>
+        <a href="faq.html" class="btn-outline">Conoce los requisitos</a>
+        <small>La imagen es una muestra ilustrativa; no representa un certificado emitido.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PLANES Y SUSCRIPCIONES ===== -->
+  <section class="section section-alt" id="planes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Membresías</span>
+        <h2>Planes de Suscripción</h2>
+        <p>Elige una suscripción mensual o anual y accede de inmediato con pago seguro</p>
+      </div>
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-name">Plan Básico</div>
+          <div class="plan-price">$299 MXN <span>/ mes</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check-circle"></i> Acceso a 1 curso a elección</li>
+            <li><i class="fas fa-check-circle"></i> Foros de discusión</li>
+            <li><i class="fas fa-check-circle"></i> Certificado digital</li>
+          </ul>
+          <a href="checkout.html?type=subscription&plan=1" class="btn-outline" style="color:var(--primary);border-color:var(--primary);text-align:center">Suscribirme</a>
+        </div>
+        <div class="plan-card featured">
+          <span class="plan-badge">Más popular</span>
+          <div class="plan-name">Plan Pro</div>
+          <div class="plan-price">$699 MXN <span>/ mes</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check-circle"></i> Acceso a todos los cursos</li>
+            <li><i class="fas fa-check-circle"></i> Soporte prioritario</li>
+            <li><i class="fas fa-check-circle"></i> Certificados verificados</li>
+            <li><i class="fas fa-check-circle"></i> Descargas de material</li>
+          </ul>
+          <a href="checkout.html?type=subscription&plan=2" class="btn-primary" style="text-align:center;justify-content:center">Suscribirme</a>
+        </div>
+        <div class="plan-card">
+          <div class="plan-name">Plan Anual</div>
+          <div class="plan-price">$4,999 MXN <span>/ año</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check-circle"></i> Todo lo del Plan Pro</li>
+            <li><i class="fas fa-check-circle"></i> Ahorra 30% anual</li>
+            <li><i class="fas fa-check-circle"></i> Acceso anticipado a cursos nuevos</li>
+          </ul>
+          <a href="checkout.html?type=subscription&plan=3" class="btn-outline" style="color:var(--primary);border-color:var(--primary);text-align:center">Suscribirme</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section featured-instructors" id="instructores-destacados">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Aprende con especialistas</span>
+        <h2>Conoce a tus instructores</h2>
+        <p>Cuatro perfiles destacados de nuestro equipo académico.</p>
+      </div>
+      <div class="featured-instructor-grid">
+        <article class="featured-instructor">
+          <img src="assets/img/inst-1.webp" alt="Dr. Carlos Mendoza Ruiz" loading="lazy"/>
+          <h3>Dr. Carlos Mendoza Ruiz</h3><p>Química Orgánica</p>
+        </article>
+        <article class="featured-instructor">
+          <img src="assets/img/inst-2.webp" alt="Dra. Sofía Ramírez Torres" loading="lazy"/>
+          <h3>Dra. Sofía Ramírez Torres</h3><p>Química Inorgánica</p>
+        </article>
+        <article class="featured-instructor">
+          <img src="assets/img/inst-3.webp" alt="M.C. Roberto Vega Peña" loading="lazy"/>
+          <h3>M.C. Roberto Vega Peña</h3><p>Laboratorio y técnicas analíticas</p>
+        </article>
+        <article class="featured-instructor">
+          <img src="assets/img/inst-4.webp" alt="Dr. Alejandro Castro Leal" loading="lazy"/>
+          <h3>Dr. Alejandro Castro Leal</h3><p>Termodinámica Química</p>
+        </article>
+      </div>
+      <div class="featured-instructors-link"><a href="instructores.html" class="btn-outline">Ver todos los instructores</a></div>
+    </div>
+  </section>
+
+  <section class="reviews-section homepage-reviews" id="resenas">
+    <div class="container">
+      <div class="reviews-header">
+        <div>
+          <span class="section-tag">Experiencias de estudiantes</span>
+          <h2>Reseñas y testimonios</h2>
+          <p>Mostramos reseñas reales una vez aprobadas; los avatares usan las iniciales del autor.</p>
+        </div>
+        <div class="reviews-actions">
+          <button type="button" class="btn-review-toggle" id="btn-toggle-review"><i class="fas fa-pen" aria-hidden="true"></i> Escribir reseña</button>
+          <a class="video-testimonial-link" href="mailto:info@edupro.com.mx?subject=Quiero%20compartir%20un%20video-testimonio"><i class="fas fa-video" aria-hidden="true"></i> Compartir video-testimonio</a>
+        </div>
+      </div>
+
+      <form class="review-form-card" id="review-form" style="display:none">
+        <div class="review-form-grid">
+          <div class="form-group" style="margin-bottom:0">
+            <label for="rev-name">Tu nombre *</label>
+            <input type="text" id="rev-name" placeholder="Ej. Ana López" maxlength="80" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="rev-course">Curso</label>
+            <select id="rev-course">
+              <option value="Química Orgánica I: Fundamentos" data-course-id="1">Química Orgánica I: Fundamentos</option>
+              <option value="Química Orgánica II: Reacciones Avanzadas" data-course-id="2">Química Orgánica II: Reacciones Avanzadas</option>
+              <option value="Química Inorgánica I: Tabla Periódica y Enlace" data-course-id="3">Química Inorgánica I: Tabla Periódica y Enlace</option>
+              <option value="Química Inorgánica II: Compuestos y Reacciones" data-course-id="4">Química Inorgánica II: Compuestos y Reacciones</option>
+              <option value="Laboratorio de Química Orgánica" data-course-id="5">Laboratorio de Química Orgánica</option>
+              <option value="Termodinámica Química" data-course-id="6">Termodinámica Química</option>
+              <option value="Plataforma EduPro Química" data-course-id="0">Plataforma en general</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label>Calificación</label>
+            <div class="star-picker" id="star-picker" aria-label="Calificación">
+              <button type="button" data-val="1">★</button>
+              <button type="button" data-val="2">★</button>
+              <button type="button" data-val="3">★</button>
+              <button type="button" data-val="4">★</button>
+              <button type="button" data-val="5">★</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:12px;margin-bottom:12px">
+          <label for="rev-comment">Tu reseña *</label>
+          <textarea id="rev-comment" rows="2" placeholder="Cuéntanos brevemente tu experiencia..." maxlength="500" required></textarea>
+        </div>
+        <div class="review-form-actions">
+          <span class="review-msg" id="review-msg"></span>
+          <button type="submit" class="btn-review-submit">Publicar reseña</button>
+        </div>
+      </form>
+
+      <div class="reviews-grid" id="reviews-list">
+        <p class="reviews-empty">Aún no hay reseñas. Sé el primero en compartir tu opinión.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOSOTROS ===== -->
+  <section class="section section-alt" id="nosotros">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Quiénes somos</span>
+        <h2>Nuestra Empresa</h2>
+        <p>Comprometidos con la educación de calidad desde 2015</p>
+      </div>
+      <div class="cards-vmv">
+
+        <div class="vmv-card">
+          <div class="vmv-icon vision">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h3>Visión</h3>
+          <p>Ser la plataforma educativa líder en América Latina, reconocida por transformar vidas a través del aprendizaje accesible, relevante y de alta calidad, formando profesionales que impulsen el desarrollo de sus comunidades.</p>
+        </div>
+
+        <div class="vmv-card">
+          <div class="vmv-icon mision">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h3>Misión</h3>
+          <p>Ofrecer cursos y programas de formación profesional y personal con metodologías innovadoras, instructores expertos y contenidos actualizados que respondan a las demandas reales del mercado laboral actual.</p>
+        </div>
+
+        <div class="vmv-card">
+          <div class="vmv-icon objetivo">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Objetivo</h3>
+          <p>Capacitar a más de 10,000 personas al año, garantizando que el 90% de nuestros egresados apliquen exitosamente los conocimientos adquiridos en su ámbito profesional, con certificaciones reconocidas por la industria.</p>
+        </div>
+
+      </div>
+
+      <!-- Valores -->
+      <div class="values-section">
+        <h3>Nuestros Valores</h3>
+        <div class="values-grid">
+          <div class="value-item"><i class="fas fa-star"></i><span>Excelencia</span></div>
+          <div class="value-item"><i class="fas fa-handshake"></i><span>Compromiso</span></div>
+          <div class="value-item"><i class="fas fa-lightbulb"></i><span>Innovación</span></div>
+          <div class="value-item"><i class="fas fa-users"></i><span>Comunidad</span></div>
+          <div class="value-item"><i class="fas fa-shield-alt"></i><span>Integridad</span></div>
+          <div class="value-item"><i class="fas fa-universal-access"></i><span>Inclusión</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="section section-alt" id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Escríbenos</span>
+        <h2>Contacto</h2>
+        <p>Estamos listos para ayudarte a elegir el curso perfecto</p>
+      </div>
+      <div class="contact-layout">
+
+        <div class="contact-info">
+          <h3>Información de Contacto</h3>
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong>Dirección</strong>
+              <span>Av. Insurgentes Sur 1234, Col. Del Valle, Ciudad de México, CP 03100</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <strong>Teléfono</strong>
+              <span>+52 55 1234 5678</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Correo</strong>
+              <span>info@edupro.com.mx</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <strong>Horario</strong>
+              <span>Lun – Vie: 9:00 – 19:00 hrs<br />Sáb: 9:00 – 14:00 hrs</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre *</label>
+              <input type="text" id="nombre" placeholder="Tu nombre completo" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" placeholder="tu@correo.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" placeholder="+52 55 0000 0000" />
+          </div>
+          <div class="form-group">
+            <label for="curso">Curso de interés</label>
+            <select id="curso">
+              <option value="">Selecciona un curso...</option>
+              <option>Química Orgánica I: Fundamentos</option>
+              <option>Química Orgánica II: Reacciones Avanzadas</option>
+              <option>Química Inorgánica I: Tabla Periódica y Enlace</option>
+              <option>Química Inorgánica II: Compuestos y Reacciones</option>
+              <option>Laboratorio de Química Orgánica</option>
+              <option>Termodinámica Química</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" rows="4" placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width">
+            <i class="fas fa-paper-plane"></i> Enviar mensaje
+          </button>
+          <p class="form-note" id="form-success" style="display:none;">
+            ✅ ¡Mensaje enviado! Te contactaremos pronto.
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section quick-faq" id="preguntas-frecuentes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Resolvemos tus dudas</span>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="quick-faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">¿Qué métodos de pago aceptan?<span class="faq-icon"><i class="fas fa-plus" aria-hidden="true"></i></span></button>
+          <div class="faq-answer"><p>Las formas de pago disponibles se muestran en la pasarela al finalizar tu compra y pueden variar según el medio seleccionado.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">¿Recibiré un certificado al terminar?<span class="faq-icon"><i class="fas fa-plus" aria-hidden="true"></i></span></button>
+          <div class="faq-answer"><p>Sí. Debes completar todas las lecciones y obtener al menos 70/100 en el examen final. El certificado se genera en PDF con un QR para verificarlo.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">¿Cuánto tiempo tengo acceso?<span class="faq-icon"><i class="fas fa-plus" aria-hidden="true"></i></span></button>
+          <div class="faq-answer"><p>Las compras de cursos individuales incluyen acceso de por vida. Las suscripciones dan acceso mientras estén activas.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">¿Puedo revisar el temario antes de pagar?<span class="faq-icon"><i class="fas fa-plus" aria-hidden="true"></i></span></button>
+          <div class="faq-answer"><p>Sí. Puedes consultar la descripción y el temario de cada curso sin comprarlo; el acceso a las lecciones requiere una compra o suscripción.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">¿Puedo solicitar un reembolso?<span class="faq-icon"><i class="fas fa-plus" aria-hidden="true"></i></span></button>
+          <div class="faq-answer"><p>Puedes solicitarlo durante los primeros 7 días naturales, siempre que hayas completado menos del 20% del curso. Consulta las condiciones en la <a href="faq.html">sección de preguntas frecuentes</a>.</p></div>
+        </div>
+      </div>
+      <div class="quick-faq-more"><a href="faq.html" class="btn-outline">Ver todas las preguntas</a></div>
+    </div>
+  </section>
+
+  <section class="final-cta" aria-label="Comienza a estudiar">
+    <div class="container final-cta-inner">
+      <div><span class="final-cta-eyebrow">Da el siguiente paso</span><h2>Empieza hoy</h2><p>Acceso inmediato · Garantía de 7 días*</p><small>*Aplican condiciones de reembolso.</small></div>
+      <a href="#cursos" class="btn-primary">Ver cursos</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+        <p>Transformando vidas a través del conocimiento desde 2015.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Cursos</h4>
+        <ul>
+          <li><a href="#cursos">Química Orgánica</a></li>
+          <li><a href="#cursos">Química Inorgánica</a></li>
+          <li><a href="#cursos">Laboratorio de Química Orgánica</a></li>
+          <li><a href="#cursos">Termodinámica Química</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="empresas.html">Capacitación para empresas</a></li>
+          <li><a href="#nosotros">Visión y Misión</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="aviso-privacidad.html">Aviso de Privacidad</a></li>
+          <li><a href="terminos.html">Términos y Condiciones</a></li>
+          <li><a href="reembolsos.html">Política de Reembolso</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Recibe novedades</h4>
+        <p>Suscríbete para recibir noticias y recursos de química.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <label for="newsletter-email">Correo electrónico</label>
+          <div class="newsletter-field"><input id="newsletter-email" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="tu@correo.com"/><button type="submit" aria-label="Suscribirme al boletín"><i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+          <label class="newsletter-consent"><input name="consent" type="checkbox" required/> Acepto recibir novedades por correo.</label>
+          <input class="commerce-honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+          <p id="newsletter-feedback" class="newsletter-feedback" aria-live="polite"></p>
+        </form>
+        <div class="footer-payment-methods" aria-label="Métodos disponibles en el checkout">
+          <span>Visa</span><span>Mastercard</span><span>SPEI</span><span>OXXO</span><span>Mercado Pago</span>
+        </div>
+        <div class="footer-security">
+          <span><i class="fas fa-shield-alt" aria-hidden="true"></i> Compra protegida en la pasarela</span>
+          <span id="https-security-badge" hidden><i class="fas fa-lock" aria-hidden="true"></i> Conexión HTTPS</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EduPro Química. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a href="#inicio" class="back-to-top" id="back-to-top" aria-label="Volver arriba">
+    <i class="fas fa-chevron-up"></i>
+  </a>
+
+  <script src="js/auth-api.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/affiliate-tracking.js"></script>
+  <script src="js/cart-recovery.js"></script>
+  <script src="js/coupon-promotions.js"></script>
+  <script src="js/home-banner.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/homepage-showcase.js"></script>
+  <script src="js/site-features.js"></script>
+  <script src="js/commerce.js"></script>
+  <script src="js/app-extras.js"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/cookie-consent.js"></script>
+</body>
+</html>

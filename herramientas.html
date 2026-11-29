@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <meta name="theme-color" content="#2563eb"/>
+  <meta name="description" content="Herramientas interactivas de química: glosario, masa molar, balanceo redox, tarjetas de estudio y preparación de exámenes."/>
+  <title>Herramientas de Química – EduPro Química</title>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/features.css"/>
+  <link rel="stylesheet" href="css/chem-tools.css"/>
+  <link rel="stylesheet" href="css/app-extras.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+      <nav class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#cursos">Cursos</a>
+        <a href="#glosario">Herramientas</a>
+        <a href="login.html" style="color:#2563eb;font-weight:600"><i class="fas fa-user"></i> Ingresar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chem-tools-page">
+    <section class="chem-tools-hero">
+      <div class="container">
+        <span class="section-tag">Centro de recursos</span>
+        <h1>Herramientas de Química</h1>
+        <p>Consulta conceptos, practica cálculos y estudia a tu ritmo.</p>
+        <nav class="chem-tools-nav" aria-label="Herramientas disponibles">
+          <a href="#glosario">Glosario</a>
+          <a href="#masa-molar">Masa molar</a>
+          <a href="#redox">Balanceo redox</a>
+          <a href="#flashcards">Flashcards</a>
+          <a href="#retos">Retos</a>
+          <a href="#ruta">Ruta de aprendizaje</a>
+          <a href="#examenes">Exámenes</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="container chem-tools-content">
+      <section class="chem-tool-section" id="glosario">
+        <div class="chem-section-heading">
+          <span class="chem-tool-icon">📚</span>
+          <div><h2>Glosario químico</h2><p>Busca términos por nombre, definición o categoría. También aparecen en el buscador global del sitio.</p></div>
+        </div>
+        <label class="chem-search">
+          <span class="sr-only">Buscar en el glosario</span>
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <input id="glossary-search" type="search" placeholder="Ej. oxidación, molaridad, grupo funcional" autocomplete="off"/>
+        </label>
+        <p id="glossary-count" class="chem-muted" aria-live="polite"></p>
+        <div id="glossary-list" class="glossary-list" aria-live="polite"></div>
+      </section>
+
+      <section class="chem-tool-section" id="masa-molar">
+        <div class="chem-section-heading">
+          <span class="chem-tool-icon">⚖️</span>
+          <div><h2>Calculadora de masa molar</h2><p>Escribe una fórmula con paréntesis o hidratos, por ejemplo <code>Ca(OH)2</code> o <code>CuSO4·5H2O</code>.</p></div>
+        </div>
+        <form id="molar-form" class="chem-form">
+          <label for="molar-formula">Fórmula química</label>
+          <div class="chem-inline-form">
+            <input id="molar-formula" type="text" placeholder="C6H12O6" autocomplete="off" required/>
+            <button type="submit" class="btn-primary">Calcular</button>
+          </div>
+        </form>
+        <div id="molar-result" class="chem-result" aria-live="polite"></div>
+      </section>
+
+      <section class="chem-tool-section" id="redox">
+        <div class="chem-section-heading">
+          <span class="chem-tool-icon">🧪</span>
+          <div><h2>Balanceador de ecuaciones redox</h2><p>Conserva átomos y carga; elige el medio para incorporar H₂O, H⁺ u OH⁻ cuando se requiera.</p></div>
+        </div>
+        <form id="redox-form" class="chem-form">
+          <label for="redox-equation">Ecuación sin balancear</label>
+          <input id="redox-equation" type="text" placeholder="MnO4^- + Fe^2+ -> Mn^2+ + Fe^3+" autocomplete="off" required/>
+          <div class="chem-inline-form">
+            <label for="redox-medium">Medio de reacción</label>
+            <select id="redox-medium">
+              <option value="general">Sin especies auxiliares</option>
+              <option value="acidic">Ácido (H₂O / H⁺)</option>
+              <option value="basic">Básico (H₂O / OH⁻)</option>
+            </select>
+            <button type="submit" class="btn-primary">Balancear</button>
+          </div>
+          <small>Separa especies con “ + ” y usa <code>^</code> para indicar cargas múltiples: <code>Fe^2+</code>.</small>
+        </form>
+        <div id="redox-result" class="chem-result" aria-live="polite"></div>
+      </section>
+
+      <section class="chem-tool-section" id="flashcards">
+        <div class="chem-section-heading">
+          <span class="chem-tool-icon">📋</span>
+          <div><h2>Flashcards con repaso espaciado</h2><p>Practica nomenclatura y reacciones; tus revisiones se programan según cómo recuerdes cada tarjeta.</p></div>
+        </div>
+        <div class="flashcard-toolbar">
+          <span id="flashcard-progress" class="chem-muted" aria-live="polite"></span>
+          <button type="button" class="btn-chem-outline" id="flashcard-shuffle"><i class="fas fa-shuffle"></i> Mezclar tarjetas</button>
+        </div>
+        <article class="flashcard" id="flashcard">
+          <span class="flashcard-category" id="flashcard-category"></span>
+          <p id="flashcard-text" class="flashcard-text"></p>
+          <p id="flashcard-answer" class="flashcard-answer" hidden></p>
+          <button type="button" id="flashcard-reveal" class="btn-primary">Mostrar respuesta</button>
+          <div id="flashcard-grades" class="flashcard-grades" hidden>
+            <button type="button" data-grade="again" class="grade-again">Otra vez</button>
+            <button type="button" data-grade="hard" class="grade-hard">Difícil</button>
+            <button type="button" data-grade="good" class="grade-good">Bien</button>
+            <button type="button" data-grade="easy" class="grade-easy">Fácil</button>
+          </div>
+        </article>
+        <p id="flashcard-storage-note" class="chem-muted" aria-live="polite">El progreso se guarda en este navegador.</p>
+      </section>
+
+      <section class="chem-tool-section" id="retos">
+        <div class="chem-section-heading">
+          <span class="chem-tool-icon">🎯</span>
+          <div><h2>Problema del día y reto semanal</h2><p>Un ejercicio nuevo cada día y un desafío más completo cada semana.</p></div>
+        </div>
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <span class="challenge-label">Problema del día</span>
+            <h3 id="daily-title"></h3>
+            <div id="daily-challenge"></div>
+          </article>
+          <article class="challenge-card challenge-weekly">
+            <span class="challenge-label">Reto semanal</span>
+            <h3 id="weekly-title"></h3>
+            <div id="weekly-challenge"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="chem-tool-section" id="ruta">
+        <div class="chem-section-heading">
+          <span class="chem-tool-icon">🛤️</span>
+          <div><h2>Ruta de aprendizaje</h2><p>Plan de seis meses para construir fundamentos sólidos de química orgánica, semana a semana.</p></div>
+        </div>
+        <div id="learning-path"></div>
+      </section>
+
+      <section class="chem-tool-section" id="examenes">
+        <div class="chem-section-heading">
+          <span class="chem-tool-icon">🎓</span>
+          <div><h2>Preparación para exámenes</h2><p>Banco original de práctica, con formato tipo EGEL/CENEVAL; no reproduce preguntas oficiales.</p></div>
+        </div>
+        <div class="exam-toolbar">
+          <label for="exam-filter">Banco
+            <select id="exam-filter">
+              <option value="all">EGEL y CENEVAL</option>
+              <option value="EGEL">Tipo EGEL</option>
+              <option value="CENEVAL">Tipo CENEVAL</option>
+            </select>
+          </label>
+          <button type="button" class="btn-chem-outline" id="exam-start"><i class="fas fa-rotate"></i> Iniciar simulacro</button>
+          <span id="exam-score" class="chem-muted" aria-live="polite"></span>
+        </div>
+        <article id="exam-question" class="exam-question" aria-live="polite"></article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom"><p>© 2026 EduPro Química · Recursos para aprender y practicar.</p></div>
+  </footer>
+
+  <script src="js/chem-tools.js"></script>
+  <script src="js/site-features.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/app-extras.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

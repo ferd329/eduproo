@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <meta name="theme-color" content="#2563eb"/>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <title>Ver Curso – EduPro Química</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/preloader.css"/>
+  <link rel="stylesheet" href="css/app-extras.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    .curso-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;max-width:1200px;margin:0 auto;padding:88px 24px 48px}
+    .video-player{background:#000;border-radius:14px;overflow:hidden;margin-bottom:20px}
+    .video-player iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+    .no-video{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:16/9;color:rgba(255,255,255,.75);gap:12px;background:linear-gradient(135deg,#0f172a,#1e3a8a);padding:24px;text-align:center}
+    .no-video i{font-size:3rem;color:#60a5fa}
+    .course-title-view{font-size:1.55rem;font-weight:800;margin-bottom:8px}
+    .course-meta-view{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;color:#475569;margin-bottom:20px}
+    .course-meta-view span{display:flex;align-items:center;gap:5px}
+    .access-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 20px;border-radius:12px;margin-bottom:20px;border:1px solid}
+    .access-banner.locked{background:#eff6ff;border-color:#dbeafe;color:#1e40af}
+    .access-banner.unlocked{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+    .access-banner strong{display:block;font-size:.95rem;margin-bottom:2px}
+    .access-banner span{font-size:.83rem;opacity:.9}
+    .trial-offer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .trial-offer span{font-size:.83rem;color:#475569}
+    .trial-offer p{flex-basis:100%;color:#1e40af;font-size:.85rem}
+    .tab-buttons{display:flex;gap:4px;border-bottom:2px solid #dbeafe;margin-bottom:20px;flex-wrap:wrap}
+    .tab-btn{padding:10px 18px;border:none;background:none;font-family:inherit;font-size:.9rem;font-weight:600;color:#475569;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+    .tab-btn.active{color:#2563eb;border-bottom-color:#2563eb}
+    .tab-pane{display:none}.tab-pane.active{display:block}
+    .topics-list{display:flex;flex-direction:column;gap:8px}
+    .topic-item{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s;border:1px solid #dbeafe;background:#fff}
+    .topic-item:hover,.topic-item.active-topic{background:#eff6ff;border-color:#60a5fa}
+    .topic-item.is-done .topic-num{background:#dbeafe;color:#2563eb}
+    .topic-num{width:30px;height:30px;border-radius:50%;background:#eff6ff;color:#2563eb;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .topic-info{flex:1}.topic-name{font-size:.92rem;font-weight:600;color:#0f172a}.topic-dur{font-size:.78rem;color:#475569}
+    .topic-status{font-size:.74rem;font-weight:700;color:#475569;white-space:nowrap}.topic-status.done{color:#2563eb}.topic-status.viewed{color:#2563eb}
+    .lesson-card{background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:24px;margin-top:16px}
+    .lesson-card h3{font-size:1.15rem;font-weight:800;color:#0f172a;margin-bottom:10px}
+    .lesson-theory{color:#1e3a5f;line-height:1.75;font-size:.93rem;white-space:pre-line;margin-bottom:16px}
+    .lesson-keypoints{background:#f8fbff;border-left:4px solid #2563eb;border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:16px}
+    .lesson-keypoints h4{font-size:.84rem;text-transform:uppercase;letter-spacing:.04em;color:#2563eb;margin-bottom:8px}
+    .lesson-keypoints ul{padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:#1e3a5f}
+    .btn-complete{background:#2563eb;color:#fff;border:none;border-radius:50px;padding:9px 18px;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+    .btn-complete.done{background:#2563eb}
+    .locked-panel{background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:34px 24px;text-align:center}
+    .locked-panel i{font-size:2.4rem;color:#2563eb;margin-bottom:12px}
+    .locked-panel h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+    .locked-panel p{color:#475569;font-size:.9rem;max-width:460px;margin:0 auto 18px;line-height:1.6}
+    .quiz-list{display:flex;flex-direction:column;gap:16px}
+    .quiz-card{background:#fff;border:1px solid #dbeafe;border-radius:12px;padding:18px 20px}
+    .quiz-q{font-weight:700;font-size:.95rem;color:#0f172a;margin-bottom:12px}
+    .quiz-opts{display:flex;flex-direction:column;gap:8px}
+    .quiz-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid #dbeafe;border-radius:8px;cursor:pointer;font-size:.88rem;transition:all .15s}
+    .quiz-opt:hover{border-color:#60a5fa;background:#f8fbff}
+    .quiz-opt.correct{border-color:#3b82f6;background:#eff6ff;color:#1e40af;font-weight:600}
+    .quiz-opt.wrong{border-color:#2563eb;background:#eff6ff;color:#1e3a8a}
+    .quiz-feedback{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.85rem;line-height:1.5;display:none}
+    .quiz-feedback.ok{display:block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+    .quiz-feedback.err{display:block;background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+    .exam-result{padding:18px 20px;border-radius:12px;margin-bottom:18px;border:1px solid}
+    .exam-result.pass{background:#eff6ff;border-color:#93c5fd;color:#1e40af}
+    .exam-result.fail{background:#eff6ff;border-color:#93c5fd;color:#1e3a8a}
+    .learning-sync-status{font-size:.84rem;color:#475569;margin:8px 0}
+    .certificate-panel{margin:14px 0;padding:16px 18px;border:1px solid #bfdbfe;border-radius:12px;background:#eff6ff;color:#1e3a8a}
+    .certificate-panel h3{font-size:1rem;margin-bottom:6px}.certificate-panel p{font-size:.86rem;line-height:1.55}
+    .certificate-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.certificate-actions a,.certificate-actions button{border:0;border-radius:8px;padding:9px 13px;background:#2563eb;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+    .certificate-actions a.secondary{background:#fff;color:#1e40af;border:1px solid #bfdbfe}
+    .video-list-sidebar{display:flex;flex-direction:column;gap:8px}
+    .video-item-side{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;cursor:pointer;transition:background .2s;border:1px solid #dbeafe;background:#fff}
+    .video-item-side:hover,.video-item-side.active-vid{background:#eff6ff;border-color:#60a5fa}
+    .vid-thumb-sm{width:72px;height:46px;border-radius:6px;background:#111;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .vid-thumb-sm img{width:100%;height:100%;object-fit:cover}
+    .vid-title-sm{font-size:.82rem;font-weight:600;line-height:1.3}
+    .vid-course-sm{font-size:.74rem;color:#475569}
+    .sidebar-card{background:#fff;border-radius:14px;border:1px solid #dbeafe;overflow:hidden;position:sticky;top:88px}
+    .sidebar-card-header{background:linear-gradient(135deg,#2563eb,#2563eb);padding:20px;color:#fff}
+    .sidebar-card-header h3{font-size:1.1rem;font-weight:700}
+    .sidebar-card-body{padding:16px}
+    .progress-bar{height:8px;background:#dbeafe;border-radius:99px;margin:12px 0 4px;overflow:hidden}
+    .progress-fill{height:100%;background:#2563eb;border-radius:99px;transition:width .3s ease}
+    .btn-enroll{display:block;text-align:center;background:#2563eb;color:#fff;font-weight:700;padding:13px;border-radius:10px;margin-top:16px;transition:background .2s;text-decoration:none}
+    .btn-enroll:hover{background:#1e40af}
+    @media(max-width:900px){.curso-layout{grid-template-columns:1fr}.sidebar-card{position:static}}
+  </style>
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/student-features.css"/>
+  <link rel="stylesheet" href="css/course-experience.css"/>
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+
+  <!-- Navbar simple -->
+  <header class="navbar" style="position:fixed">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduPro Química</a>
+      <nav class="nav-links">
+        <a href="index.html#cursos">Cursos</a>
+        <a href="index.html#planes">Planes</a>
+        <a href="estudiante/dashboard.html">Mi Cuenta</a>
+        <a href="login.html" style="color:#2563eb;font-weight:600"><i class="fas fa-user"></i> Ingresar</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="curso-layout">
+    <nav class="course-breadcrumbs" aria-label="Ruta de navegación">
+      <a href="index.html">Inicio</a><span aria-hidden="true">›</span>
+      <a href="index.html#cursos">Cursos</a><span aria-hidden="true">›</span>
+      <span id="course-breadcrumb-current" aria-current="page">Curso</span>
+    </nav>
+    <!-- MAIN -->
+    <main>
+      <button type="button" class="reading-mode-toggle" id="reading-mode-toggle" aria-pressed="false">Activar modo lectura</button>
+      <h1 class="course-title-view" id="course-title-view">Cargando curso…</h1>
+      <div class="course-meta-view" id="course-meta-view"></div>
+
+      <div id="access-banner"></div>
+
+      <!-- Vista previa solo con breve descripción antes de comprar -->
+      <div id="course-preview-box" style="display:none"></div>
+
+      <!-- Contenido completo desbloqueado tras la compra -->
+      <div id="course-unlocked-content" style="display:none">
+        <div class="video-player" id="video-player">
+          <div class="no-video">
+            <i class="fas fa-flask"></i>
+            <span>Selecciona una unidad del temario o un video para comenzar</span>
+          </div>
+        </div>
+        <div id="player-extras" style="display:none"></div>
+
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="tab-topics"><i class="fas fa-book-open"></i> Temario y Contenido</button>
+          <button class="tab-btn" data-tab="tab-exercises"><i class="fas fa-pen-square"></i> Ejercicios</button>
+          <button class="tab-btn" data-tab="tab-exam"><i class="fas fa-award"></i> Examen Final</button>
+          <button class="tab-btn" data-tab="tab-videos"><i class="fab fa-youtube"></i> Videos</button>
+          <button class="tab-btn" data-tab="tab-desc"><i class="fas fa-info-circle"></i> Descripción</button>
+          <button class="tab-btn" data-tab="tab-forum"><i class="fas fa-comments"></i> Foro</button>
+        </div>
+
+        <div id="tab-topics" class="tab-pane active">
+          <p class="learning-sync-status" id="learning-sync-status" aria-live="polite"></p>
+          <div class="topics-list" id="topics-list"></div>
+          <div id="lesson-detail"></div>
+        </div>
+        <div id="tab-exercises" class="tab-pane">
+          <div id="exercises-container"></div>
+        </div>
+        <div id="tab-exam" class="tab-pane">
+          <div id="exam-container"></div>
+        </div>
+        <div id="tab-videos" class="tab-pane">
+          <div class="video-list-sidebar" id="video-list-main"></div>
+        </div>
+        <div id="tab-desc" class="tab-pane">
+          <p id="course-desc-view" style="color:#475569;line-height:1.8"></p>
+        </div>
+        <div id="tab-forum" class="tab-pane">
+          <section id="course-forum" aria-labelledby="course-forum-heading">
+            <h2 id="course-forum-heading">Foro de discusión del curso</h2>
+            <p>Comparte preguntas y respuestas con estudiantes que tienen acceso a este curso.</p>
+            <div id="forum-posts" aria-live="polite"></div>
+            <form id="forum-form">
+              <label for="forum-message">Tu mensaje</label>
+              <textarea id="forum-message" minlength="2" maxlength="1000" required></textarea>
+              <button type="submit">Publicar en el foro</button>
+              <p id="forum-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">
+          <h3 id="sidebar-course-name">Curso</h3>
+          <p id="sidebar-course-cat" style="font-size:.82rem;opacity:.85;margin-top:4px"></p>
+        </div>
+        <div class="sidebar-card-body">
+          <div style="font-size:.82rem;color:#475569">Tu progreso</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%" id="progress-fill"></div></div>
+          <div style="font-size:.78rem;color:#475569" id="progress-text">0 de 0 temas completados</div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:.88rem">
+            <div><i class="fas fa-clock" style="color:#2563eb;width:18px"></i> <span id="sb-hours"></span></div>
+            <div><i class="fas fa-list-ul" style="color:#2563eb;width:18px"></i> <span id="sb-topics"></span></div>
+            <div><i class="fas fa-signal" style="color:#2563eb;width:18px"></i> <span id="sb-level"></span></div>
+            <div><i class="fas fa-tag" style="color:#2563eb;width:18px"></i> <span id="sb-price"></span></div>
+          </div>
+          <a href="checkout.html?type=course&id=1" class="btn-enroll" id="btn-enroll-course">Comprar curso ahora</a>
+          <a href="calendario.html" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:10px;border:1px solid #dbeafe;border-radius:10px;font-size:.85rem;font-weight:600;color:#2563eb">
+            <i class="fas fa-calendar-alt"></i> Calendario de clases en vivo
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="course-experience">
+    <section class="course-experience-panel course-reviews-panel" aria-labelledby="course-reviews-heading">
+      <h2 id="course-reviews-heading">Calificación y reseñas del curso</h2>
+      <div class="course-rating-summary" id="course-rating-summary" aria-live="polite">
+        <span class="skeleton" style="width:86px;height:20px;border-radius:6px" aria-hidden="true"></span>
+        <span class="sr-only">Cargando calificación del curso…</span>
+      </div>
+      <div class="course-review-list" id="course-review-list" aria-live="polite" aria-busy="true">
+        <div class="course-review-skeleton skeleton" aria-hidden="true"></div>
+        <div class="course-review-skeleton skeleton" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="course-experience-panel course-instructor-panel" aria-labelledby="course-instructor-heading">
+      <h2 id="course-instructor-heading">Tu instructor</h2>
+      <div class="course-instructor-details">
+        <img class="course-instructor-photo" id="course-instructor-photo" src="assets/img/inst-1.webp" alt="Instructor del curso"/>
+        <div>
+          <p class="course-instructor-name" id="course-instructor-name"></p>
+          <p class="course-instructor-specialty" id="course-instructor-specialty"></p>
+          <p class="course-instructor-bio" id="course-instructor-bio"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="course-experience-panel" aria-labelledby="related-courses-heading">
+      <h2 id="related-courses-heading">Cursos relacionados</h2>
+      <div class="related-course-grid" id="related-courses-grid" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div class="mobile-course-cta" id="mobile-course-cta" hidden>
+    <div class="mobile-course-cta-copy">
+      <strong id="mobile-course-title"></strong>
+      <span id="mobile-course-price"></span>
+    </div>
+    <a id="mobile-course-action" href="checkout.html?type=course&id=1">Comprar</a>
+  </div>
+
+  <script src="js/auth-api.js"></script>
+  <script src="js/courses-catalog.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/affiliate-tracking.js"></script>
+  <script src="js/forum.js"></script>
+  <script src="js/student-engagement.js"></script>
+  <script src="js/vendor/jspdf.umd.min.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script>
+    function getDB(key) { return JSON.parse(localStorage.getItem('edupro_' + key) || '[]'); }
+
+    const params = new URLSearchParams(location.search);
+    const courseId = parseInt(params.get('id'), 10) || 1;
+    const catData = window.COURSES_CATALOG || { courses: [], topics: [], exercises: {}, exams: {}, videos: [] };
+
+    const localCourses = getDB('courses');
+    const courses = localCourses.length ? localCourses : catData.courses;
+    const course = courses.find(c => Number(c.id) === courseId) || catData.courses.find(c => Number(c.id) === courseId) || courses[0];
+    if (window.EduAnalytics) EduAnalytics.track('course_open', { courseId: Number(course.id) });
+    const courseInstructors = {
+      1: { name: 'Dr. Carlos Mendoza Ruiz', specialty: 'Química Orgánica', photo: 'assets/img/inst-1.webp', bio: 'Doctor en Química Orgánica con experiencia docente y en síntesis de compuestos para la industria farmacéutica.' },
+      2: { name: 'Dr. Carlos Mendoza Ruiz', specialty: 'Química Orgánica', photo: 'assets/img/inst-1.webp', bio: 'Doctor en Química Orgánica con experiencia docente y en síntesis de compuestos para la industria farmacéutica.' },
+      3: { name: 'Dra. Sofía Ramírez Torres', specialty: 'Química Inorgánica', photo: 'assets/img/inst-2.webp', bio: 'Especialista en materiales avanzados, catálisis heterogénea y electroquímica, con experiencia académica y docente.' },
+      4: { name: 'Dra. Sofía Ramírez Torres', specialty: 'Química Inorgánica', photo: 'assets/img/inst-2.webp', bio: 'Especialista en materiales avanzados, catálisis heterogénea y electroquímica, con experiencia académica y docente.' },
+      5: { name: 'M.C. Roberto Vega Peña', specialty: 'Laboratorio y técnicas analíticas', photo: 'assets/img/inst-3.webp', bio: 'Especialista en química analítica, seguridad de laboratorio, cromatografía y destilación.' },
+      6: { name: 'Dr. Alejandro Castro Leal', specialty: 'Termodinámica Química', photo: 'assets/img/inst-4.webp', bio: 'Especialista en fisicoquímica, termodinámica estadística y equilibrio de fases.' },
+    };
+
+    const localTopics = getDB('topics').filter(t => Number(t.courseId) === Number(course?.id));
+    const catalogTopics = (catData.topics || []).filter(t => Number(t.courseId) === Number(course?.id));
+    const topics = (localTopics.length >= catalogTopics.length ? localTopics : catalogTopics)
+      .map(t => {
+        const ref = catalogTopics.find(ct => Number(ct.num) === Number(t.num) || Number(ct.id) === Number(t.id));
+        return ref ? { ...ref, ...t, theory: t.theory || ref.theory, keyPoints: t.keyPoints || ref.keyPoints } : t;
+      })
+      .sort((a, b) => a.num - b.num);
+
+    const localVideos = getDB('videos').filter(v => Number(v.courseId) === Number(course?.id));
+    const videos = localVideos.length ? localVideos : (catData.videos || []).filter(v => Number(v.courseId) === Number(course?.id));
+    const exercises = [...((catData.exercises && catData.exercises[course?.id]) || [])];
+    const examQuestions = [...((catData.exams && catData.exams[course?.id]) || [])];
+    const requestedTopicId = Number(params.get('topic'));
+    let activeTopicId = topics.some(topic => Number(topic.id) === requestedTopicId)
+      ? requestedTopicId
+      : topics[0]?.id || null;
+
+    function escapeCourseHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderCourseInstructor() {
+      if (!course) return;
+      const instructor = courseInstructors[Number(course.id)];
+      const photo = document.getElementById('course-instructor-photo');
+      const name = document.getElementById('course-instructor-name');
+      const specialty = document.getElementById('course-instructor-specialty');
+      const bio = document.getElementById('course-instructor-bio');
+      if (!instructor || !photo || !name || !specialty || !bio) return;
+      photo.src = instructor.photo;
+      photo.alt = instructor.name;
+      name.textContent = instructor.name;
+      specialty.textContent = instructor.specialty;
+      bio.textContent = instructor.bio;
+    }
+
+    function renderRelatedCourses() {
+      const grid = document.getElementById('related-courses-grid');
+      if (!grid || !course) return;
+      const related = catData.courses
+        .filter(item => Number(item.id) !== Number(course.id) && item.cat === course.cat)
+        .slice(0, 3);
+      grid.innerHTML = related.length ? related.map(item => `
+        <article class="related-course-card">
+          <img src="${escapeCourseHtml(item.img || 'assets/img/course-1.webp')}" alt="${escapeCourseHtml(item.name)}" loading="lazy"/>
+          <div class="related-course-card-body">
+            <h3>${escapeCourseHtml(item.name)}</h3>
+            <a href="curso.html?id=${encodeURIComponent(Number(item.id))}">Ver curso <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+      `).join('') : '<p>No hay otros cursos relacionados disponibles.</p>';
+    }
+
+    async function loadCourseReviews() {
+      const summary = document.getElementById('course-rating-summary');
+      const list = document.getElementById('course-review-list');
+      if (!summary || !list || !course) return;
+      try {
+        const data = await AuthAPI.apiRequest('api/reviews.php', 'list', null, { courseId: course.id });
+        if (!data || !data.ok) throw new Error(data && data.error ? data.error : 'No se pudieron cargar las reseñas.');
+        const stats = data.stats && data.stats[String(course.id)];
+        const count = Math.max(0, Number(stats && stats.count) || 0);
+        const average = Math.max(0, Math.min(5, Number(stats && stats.avg) || 0));
+        if (count) {
+          const rounded = Math.round(average);
+          summary.innerHTML = `<span class="course-rating-average">${average.toFixed(1)} / 5</span><span class="course-rating-stars" aria-label="${average.toFixed(1)} de 5 estrellas">${'★'.repeat(rounded)}${'☆'.repeat(5 - rounded)}</span><span class="course-rating-count">${count} ${count === 1 ? 'reseña aprobada' : 'reseñas aprobadas'}</span>`;
+        } else {
+          summary.innerHTML = '<span class="course-rating-stars" aria-hidden="true">☆☆☆☆☆</span><span class="course-rating-count">Aún no hay calificación ni reseñas aprobadas.</span>';
+        }
+
+        const reviews = Array.isArray(data.reviews) ? data.reviews.slice(0, 6) : [];
+        list.innerHTML = reviews.length ? reviews.map(review => {
+          const rating = Math.max(1, Math.min(5, Number(review.rating) || 1));
+          const date = review.createdAt ? new Date(review.createdAt) : null;
+          const dateLabel = date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString('es-MX') : '';
+          return `
+            <article class="course-review-card">
+              <div class="course-review-top">
+                <span class="course-rating-stars" aria-label="${rating} de 5 estrellas">${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}</span>
+                <time class="course-review-date">${escapeCourseHtml(dateLabel)}</time>
+              </div>
+              <p>${escapeCourseHtml(review.comment)}</p>
+              <strong class="course-review-name">${escapeCourseHtml(review.name || 'Estudiante')}</strong>
+            </article>
+          `;
+        }).join('') : '<p>Aún no hay reseñas aprobadas para este curso.</p>';
+        list.setAttribute('aria-busy', 'false');
+      } catch (error) {
+        console.error('Error al cargar las reseñas del curso:', error);
+        summary.textContent = 'No se pudo cargar la calificación en este momento.';
+        list.textContent = 'Intenta actualizar la página para volver a consultar las reseñas.';
+        list.setAttribute('aria-busy', 'false');
+      }
+    }
+
+    async function loadAdminCustomQuizzes() {
+      if (!course) return;
+      let custom = [];
+      try {
+        if (window.AuthAPI) {
+          const res = await AuthAPI.apiRequest('api/admin_tools.php', 'quizzes_list', null, { courseId: course.id });
+          if (res && res.ok && Array.isArray(res.quizzes)) custom = res.quizzes;
+        }
+      } catch (e) {}
+      if (!custom.length) {
+        try {
+          custom = JSON.parse(localStorage.getItem('edupro_quizzes') || '[]')
+            .filter(q => Number(q.courseId) === Number(course.id));
+        } catch (e) {}
+      }
+      custom.forEach(q => {
+        const item = { q: q.q, options: q.options || [], answer: Number(q.answer) || 0, explanation: q.explanation || '' };
+        if (q.quizType === 'exam') examQuestions.push(item);
+        else exercises.push(item);
+      });
+    }
+
+    const user = (() => { try { return JSON.parse(localStorage.getItem('edu_user') || 'null'); } catch (e) { return null; } })();
+    const progressKey = `edupro_progress_${user?.email || 'guest'}_${course?.id}`;
+    let completedTopicIds = (() => {
+      try {
+        const stored = JSON.parse(localStorage.getItem(progressKey) || '[]');
+        return Array.isArray(stored) ? stored.map(Number) : [];
+      } catch (e) { return []; }
+    })();
+    const viewedProgressKey = `edupro_viewed_${user?.email || 'guest'}_${course?.id}`;
+    let viewedTopicIds = (() => {
+      try {
+        const stored = JSON.parse(localStorage.getItem(viewedProgressKey) || '[]');
+        return Array.isArray(stored) ? stored.map(Number) : [];
+      } catch (e) { return []; }
+    })();
+    let serverCourseProgress = {};
+    let certificateRequestPending = false;
+
+    let hasAccess = false;
+    let trialActive = false;
+    let trialTimer = null;
+
+    function getYtId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtu\.be\/|youtube\.com(?:\/embed\/|\/v\/|\/watch\?v=|\/watch\?.+&v=))([\w-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    /* ===== Reproductor avanzado: velocidad, subtítulos, marcadores, notas y transcripción ===== */
+    let ytPlayer = null;
+    let ytApiPromise = null;
+    let currentVideo = null;
+    let playerRate = Number(localStorage.getItem('edupro_player_rate') || 1);
+    let pendingSeek = null;
+    let playerTimer = null;
+
+    function escHtml(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m + ':' + String(r).padStart(2, '0');
+    }
+
+    function userKey() { return user?.email || 'guest'; }
+    function listKey(kind) { return `edupro_${kind}_${userKey()}_${course?.id}`; }
+    function loadList(kind) {
+      try { return JSON.parse(localStorage.getItem(listKey(kind)) || '[]'); } catch (e) { return []; }
+    }
+    function saveList(kind, list) {
+      try { localStorage.setItem(listKey(kind), JSON.stringify(list)); } catch (e) {}
+    }
+
+    function loadYouTubeAPI() {
+      if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+      if (ytApiPromise) return ytApiPromise;
+      ytApiPromise = new Promise((resolve) => {
+        let settled = false;
+        const done = function (api) {
+          if (settled) return;
+          settled = true;
+          resolve(api || null);
+        };
+        const previous = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof previous === 'function') previous();
+          done(window.YT);
+        };
+        if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+          const s = document.createElement('script');
+          s.src = 'https://www.youtube.com/iframe_api';
+          s.onerror = function () { done(null); };
+          document.head.appendChild(s);
+        }
+        // Si la API está bloqueada (adblock, red), no dejamos la promesa colgada
+        setTimeout(function () { done(window.YT || null); }, 12000);
+      });
+      return ytApiPromise;
+    }
+
+    function getCurrentTime() {
+      try { return ytPlayer && ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0; } catch (e) { return 0; }
+    }
+
+    function seekTo(seconds) {
+      try { ytPlayer.seekTo(Number(seconds) || 0, true); ytPlayer.playVideo(); } catch (e) {}
+    }
+
+    function seekInVideo(videoId, seconds) {
+      if (currentVideo && String(currentVideo.id) === String(videoId)) {
+        seekTo(seconds);
+        return;
+      }
+      const target = videos.find(v => String(v.id) === String(videoId));
+      if (target) {
+        pendingSeek = Number(seconds) || 0;
+        playVideo(target.url);
+      }
+    }
+
+    function recordViewedVideo(video) {
+      if (!video || !video.id || video.id === 'video' || !course) return;
+      const historyKey = `edupro_video_history_${String(user?.email || 'guest').toLowerCase()}`;
+      try {
+        const history = JSON.parse(localStorage.getItem(historyKey) || '[]');
+        const nextHistory = Array.isArray(history) ? history.filter(item =>
+          !(Number(item.courseId) === Number(course.id) && String(item.videoId) === String(video.id))
+        ) : [];
+        nextHistory.unshift({
+          courseId: Number(course.id),
+          videoId: String(video.id),
+          viewedAt: new Date().toISOString()
+        });
+        localStorage.setItem(historyKey, JSON.stringify(nextHistory.slice(0, 100)));
+      } catch (error) {
+        console.warn('No se pudo guardar el historial de videos vistos.', error);
+      }
+    }
+
+    async function playVideo(url) {
+      const id = getYtId(url);
+      const playerEl = document.getElementById('video-player');
+      if (!hasAccess) {
+        playerEl.innerHTML = `<div class="no-video"><i class="fas fa-lock"></i><span>Adquiere este curso para reproducir las clases en video</span></div>`;
+        return;
+      }
+      if (!id) {
+        playerEl.innerHTML = `<div class="no-video"><i class="fab fa-youtube"></i><span>Video no disponible</span></div>`;
+        return;
+      }
+
+      currentVideo = videos.find(v => v.url === url) || { id: 'video', title: 'Video', url: url };
+      const videoForTracking = currentVideo;
+      if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch (e) {} ytPlayer = null; }
+      playerEl.innerHTML = '<div id="yt-player"></div>';
+
+      // Las herramientas se dibujan de inmediato para que funcionen aunque el reproductor tarde en cargar
+      renderPlayerExtras();
+
+      const YT = await loadYouTubeAPI();
+      if (!YT || !YT.Player) return;
+      ytPlayer = new YT.Player('yt-player', {
+        videoId: id,
+        playerVars: {
+          autoplay: 1, rel: 0, modestbranding: 1,
+          cc_load_policy: 1, cc_lang_pref: 'es', playsinline: 1
+        },
+        events: {
+          onReady: (e) => {
+            try { e.target.setPlaybackRate(playerRate); } catch (err) {}
+            if (pendingSeek != null) { try { e.target.seekTo(pendingSeek, true); } catch (err) {} pendingSeek = null; }
+          },
+          onStateChange: event => {
+            if (event.data === YT.PlayerState.PLAYING) recordViewedVideo(videoForTracking);
+          },
+        }
+      });
+    }
+
+    function renderPlayerExtras() {
+      const box = document.getElementById('player-extras');
+      if (!box) return;
+      box.style.display = 'block';
+
+      const rates = [0.75, 1, 1.25, 1.5, 2];
+      box.innerHTML = `
+        <div class="edu-player-tools">
+          <span style="font-size:.76rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em">Velocidad</span>
+          ${rates.map(r => `<button type="button" class="edu-chip ${Number(playerRate) === r ? 'active' : ''}" data-rate="${r}">${r}x</button>`).join('')}
+          <button type="button" class="edu-chip" id="edu-cc-btn"><i class="fas fa-closed-captioning"></i> Subtítulos</button>
+          <button type="button" class="edu-chip" id="edu-mark-btn"><i class="fas fa-bookmark"></i> Marcador</button>
+          <button type="button" class="edu-chip" id="edu-transcript-btn"><i class="fas fa-align-left"></i> Transcripción</button>
+          <span id="edu-player-time" style="margin-left:auto;font-size:.8rem;color:var(--text-muted);font-variant-numeric:tabular-nums">0:00</span>
+        </div>
+        <div id="edu-cc-note" class="edu-video-note" style="display:none">
+          Si los subtítulos no aparecen, actívalos con el botón <strong>CC</strong> dentro del reproductor de YouTube.
+        </div>
+        <div id="edu-transcript-panel" class="edu-panel" style="display:none">
+          <h4><i class="fas fa-align-left"></i> Transcripción del video</h4>
+          <div id="edu-transcript-body" class="edu-transcript"></div>
+        </div>
+        <div class="edu-panel">
+          <h4><i class="fas fa-bookmark"></i> Marcadores <span style="font-weight:400;color:var(--text-muted);font-size:.78rem">(se guardan en este dispositivo)</span></h4>
+          <div class="edu-list" id="edu-marks-list"></div>
+        </div>
+        <div class="edu-panel">
+          <h4><i class="fas fa-sticky-note"></i> Notas con timestamp</h4>
+          <textarea id="edu-note-text" placeholder="Escribe una nota... se guardará en el minuto actual del video"></textarea>
+          <div class="edu-panel-row">
+            <button type="button" class="edu-chip" id="edu-note-save"><i class="fas fa-save"></i> Guardar nota</button>
+            <span id="edu-note-hint" style="font-size:.76rem;color:var(--text-muted)">Se guardará en el minuto actual</span>
+          </div>
+          <div class="edu-list" id="edu-notes-list" style="margin-top:10px"></div>
+        </div>
+      `;
+
+      box.querySelectorAll('[data-rate]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playerRate = Number(btn.dataset.rate) || 1;
+          try { localStorage.setItem('edupro_player_rate', String(playerRate)); } catch (e) {}
+          try { ytPlayer && ytPlayer.setPlaybackRate(playerRate); } catch (e) {}
+          box.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === playerRate));
+        });
+      });
+
+      document.getElementById('edu-cc-btn').addEventListener('click', () => {
+        let ok = false;
+        try {
+          ytPlayer.loadModule('captions');
+          ytPlayer.setOption('captions', 'track', { languageCode: 'es' });
+          ytPlayer.setOption('captions', 'reload', true);
+          ok = true;
+        } catch (e) {}
+        const note = document.getElementById('edu-cc-note');
+        note.style.display = 'block';
+        note.textContent = ok
+          ? 'Subtítulos activados. Si el video no tiene pista en español, prueba con CC dentro del reproductor.'
+          : 'Activa los subtítulos con el botón CC dentro del reproductor de YouTube.';
+      });
+
+      document.getElementById('edu-mark-btn').addEventListener('click', () => {
+        const time = Math.floor(getCurrentTime());
+        const label = prompt('Nombre del marcador (opcional):', 'Minuto ' + fmtTime(time));
+        if (label === null) return;
+        const marks = loadList('marks');
+        marks.push({
+          id: Date.now(),
+          videoId: currentVideo?.id || 'video',
+          videoTitle: currentVideo?.title || 'Video',
+          time: time,
+          label: label.trim() || ('Minuto ' + fmtTime(time))
+        });
+        saveList('marks', marks);
+        renderMarks();
+      });
+
+      document.getElementById('edu-note-save').addEventListener('click', () => {
+        const text = document.getElementById('edu-note-text').value.trim();
+        if (!text) return;
+        const time = Math.floor(getCurrentTime());
+        const notes = loadList('notes');
+        notes.push({
+          id: Date.now(),
+          videoId: currentVideo?.id || 'video',
+          videoTitle: currentVideo?.title || 'Video',
+          time: time,
+          text: text,
+          date: new Date().toISOString()
+        });
+        saveList('notes', notes);
+        document.getElementById('edu-note-text').value = '';
+        document.getElementById('edu-note-hint').textContent = 'Nota guardada en ' + fmtTime(time);
+        renderNotes();
+      });
+
+      document.getElementById('edu-transcript-btn').addEventListener('click', () => {
+        const panel = document.getElementById('edu-transcript-panel');
+        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+      });
+
+      renderMarks();
+      renderNotes();
+      renderTranscript();
+
+      if (playerTimer) clearInterval(playerTimer);
+      playerTimer = setInterval(() => {
+        const el = document.getElementById('edu-player-time');
+        if (el) el.textContent = fmtTime(getCurrentTime());
+      }, 1000);
+    }
+
+    function renderMarks() {
+      const list = document.getElementById('edu-marks-list');
+      if (!list) return;
+      const marks = loadList('marks').sort((a, b) => a.time - b.time);
+      if (!marks.length) {
+        list.innerHTML = '<div class="edu-empty">Aún no tienes marcadores. Reproduce el video y pulsa “Marcador”.</div>';
+        return;
+      }
+      list.innerHTML = marks.map(m => `
+        <div class="edu-list-item">
+          <span class="edu-time" data-seek="${m.time}" data-video="${escHtml(m.videoId)}">${fmtTime(m.time)}</span>
+          <span class="edu-item-text">${escHtml(m.label)}<br><span style="font-size:.72rem;color:var(--text-muted)">${escHtml(m.videoTitle)}</span></span>
+          <button type="button" class="edu-del" data-del-mark="${m.id}" aria-label="Eliminar marcador"><i class="fas fa-trash"></i></button>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-seek]').forEach(el => {
+        el.addEventListener('click', () => seekInVideo(el.dataset.video, Number(el.dataset.seek)));
+      });
+      list.querySelectorAll('[data-del-mark]').forEach(el => {
+        el.addEventListener('click', () => {
+          saveList('marks', loadList('marks').filter(m => String(m.id) !== String(el.dataset.delMark)));
+          renderMarks();
+        });
+      });
+    }
+
+    function renderNotes() {
+      const list = document.getElementById('edu-notes-list');
+      if (!list) return;
+      const notes = loadList('notes').sort((a, b) => b.id - a.id);
+      if (!notes.length) {
+        list.innerHTML = '<div class="edu-empty">Aún no hay notas. Escribe una y se guardará con el minuto exacto.</div>';
+        return;
+      }
+      list.innerHTML = notes.map(n => `
+        <div class="edu-list-item">
+          <span class="edu-time" data-seek="${n.time}" data-video="${escHtml(n.videoId)}">${fmtTime(n.time)}</span>
+          <span class="edu-item-text">${escHtml(n.text)}<br><span style="font-size:.72rem;color:var(--text-muted)">${escHtml(n.videoTitle)}</span></span>
+          <button type="button" class="edu-del" data-del-note="${n.id}" aria-label="Eliminar nota"><i class="fas fa-trash"></i></button>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-seek]').forEach(el => {
+        el.addEventListener('click', () => seekInVideo(el.dataset.video, Number(el.dataset.seek)));
+      });
+      list.querySelectorAll('[data-del-note]').forEach(el => {
+        el.addEventListener('click', () => {
+          saveList('notes', loadList('notes').filter(n => String(n.id) !== String(el.dataset.delNote)));
+          renderNotes();
+        });
+      });
+    }
+
+    function renderTranscript() {
+      const body = document.getElementById('edu-transcript-body');
+      if (!body) return;
+      const transcript = currentVideo && Array.isArray(currentVideo.transcript) ? currentVideo.transcript : [];
+      if (!transcript.length) {
+        body.innerHTML = '<div class="edu-empty">Este video aún no tiene transcripción. Puedes activar los subtítulos con el botón CC.</div>';
+        return;
+      }
+      body.innerHTML = transcript.map(line => `
+        <div class="edu-transcript-line" data-t="${Number(line.t) || 0}">
+          <span class="edu-time">${fmtTime(line.t)}</span>
+          <span class="edu-transcript-text">${escHtml(line.text)}</span>
+        </div>
+      `).join('');
+      body.querySelectorAll('[data-t]').forEach(el => {
+        el.addEventListener('click', () => seekTo(Number(el.dataset.t)));
+      });
+    }
+
+    function updateProgressBar() {
+      const total = topics.length || 1;
+      const doneCount = topics.filter(t => completedTopicIds.includes(t.id)).length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = `${doneCount} de ${topics.length} temas completados (${pct}%)`;
+    }
+
+    function setLearningSyncStatus(message, isError = false) {
+      const status = document.getElementById('learning-sync-status');
+      if (!status) return;
+      status.textContent = message;
+      status.style.color = isError ? '#1e40af' : '#475569';
+    }
+
+    async function syncCourseProgress() {
+      if (!user?.email || !hasAccess || trialActive || user.role === 'admin') return;
+      try {
+        const result = await AuthAPI.apiRequest('api/learning.php', 'get');
+        if (!result?.ok) throw new Error(result?.error || 'No se pudo recuperar el progreso.');
+        serverCourseProgress = result.courses?.[String(course.id)] || {};
+        const remoteCompleted = new Set((serverCourseProgress.completedTopicIds || []).map(Number));
+        const remoteViewed = new Set((serverCourseProgress.viewedTopicIds || []).map(Number));
+        completedTopicIds = Array.from(new Set([
+          ...completedTopicIds.map(Number),
+          ...(serverCourseProgress.completedTopicIds || []).map(Number),
+        ])).filter(id => topics.some(topic => Number(topic.id) === id));
+        viewedTopicIds = Array.from(new Set([
+          ...viewedTopicIds.map(Number),
+          ...(serverCourseProgress.viewedTopicIds || []).map(Number),
+          ...completedTopicIds,
+        ])).filter(id => topics.some(topic => Number(topic.id) === id));
+        for (const topic of topics) {
+          const topicId = Number(topic.id);
+          const completed = completedTopicIds.includes(topicId);
+          const viewed = viewedTopicIds.includes(topicId);
+          if ((completed && !remoteCompleted.has(topicId)) || (viewed && !remoteViewed.has(topicId))) {
+            const synced = await AuthAPI.apiRequest('api/learning.php', 'topic_update', {
+              courseId: Number(course.id),
+              topicId,
+              completed,
+              viewed,
+            });
+            if (!synced?.ok) throw new Error(synced?.error || 'No se pudo subir el avance guardado en este navegador.');
+            serverCourseProgress = { ...serverCourseProgress, ...synced.progress };
+          }
+        }
+        localStorage.setItem(progressKey, JSON.stringify(completedTopicIds));
+        localStorage.setItem(viewedProgressKey, JSON.stringify(viewedTopicIds));
+        setLearningSyncStatus('Progreso sincronizado con tu cuenta.');
+      } catch (error) {
+        setLearningSyncStatus(error.message || 'No se pudo sincronizar el progreso con el servidor.', true);
+      }
+    }
+
+    async function saveTopicProgress(topicId, completed, viewed) {
+      if (!user?.email || !hasAccess || trialActive || user.role === 'admin') return;
+      try {
+        const result = await AuthAPI.apiRequest('api/learning.php', 'topic_update', {
+          courseId: Number(course.id),
+          topicId: Number(topicId),
+          completed: Boolean(completed),
+          viewed: Boolean(viewed),
+        });
+        if (!result?.ok) throw new Error(result?.error || 'No se pudo guardar el progreso.');
+        serverCourseProgress = {
+          ...serverCourseProgress,
+          ...result.progress,
+        };
+        setLearningSyncStatus('Progreso sincronizado con tu cuenta.');
+        if (completedTopicIds.length === topics.length && Number(serverCourseProgress.bestExamScore || 0) >= 70) {
+          issueCertificate();
+        }
+      } catch (error) {
+        setLearningSyncStatus(error.message || 'No se pudo guardar el progreso en el servidor.', true);
+      }
+    }
+
+    function renderTopics() {
+      const listEl = document.getElementById('topics-list');
+      if (!topics.length) {
+        listEl.innerHTML = '<p style="color:#94a3b8;text-align:center;padding:20px">No hay temas registrados para este curso.</p>';
+        return;
+      }
+      listEl.innerHTML = topics.map(t => {
+        const done = completedTopicIds.includes(t.id);
+        const viewed = viewedTopicIds.includes(t.id);
+        const active = hasAccess && Number(t.id) === Number(activeTopicId);
+        return `
+          <div class="topic-item ${active ? 'active-topic' : ''} ${done ? 'is-done' : ''}" onclick="selectTopic(${t.id})">
+            <div class="topic-num">${done ? '✓' : t.num}</div>
+            <div class="topic-info">
+              <div class="topic-name">${t.title}</div>
+              <div class="topic-dur">${t.duration || ''} ${t.desc ? '· ' + t.desc : ''}</div>
+            </div>
+            <span class="topic-status ${done ? 'done' : viewed ? 'viewed' : ''}">${done ? 'Completado' : viewed ? 'Visto' : 'Pendiente'}</span>
+            <i class="fas ${hasAccess ? 'fa-chevron-right' : 'fa-lock'}" style="color:${hasAccess ? '#2563eb' : '#94a3b8'};font-size:.85rem"></i>
+          </div>
+        `;
+      }).join('');
+      renderLessonDetail();
+    }
+
+    function renderLessonDetail() {
+      const box = document.getElementById('lesson-detail');
+      if (!hasAccess) {
+        box.innerHTML = `
+          <div class="locked-panel" style="margin-top:18px">
+            <i class="fas fa-lock"></i>
+            <h3>Contenido completo bloqueado</h3>
+            <p>Compra este curso o suscríbete al Plan Pro para acceder a la teoría desarrollada de cada unidad, fórmulas clave, ejercicios con solución y examen final.</p>
+            <a href="${AuthAPI.appUrl(`checkout.html?type=course&id=${course.id}`)}" class="btn-enroll" style="display:inline-block;padding:11px 24px;margin-top:0">
+              Comprar curso ($${Number(course.price).toLocaleString()} MXN)
+            </a>
+          </div>
+        `;
+        return;
+      }
+      const topic = topics.find(t => Number(t.id) === Number(activeTopicId)) || topics[0];
+      if (!topic) { box.innerHTML = ''; return; }
+      const done = completedTopicIds.includes(topic.id);
+      const pts = (topic.keyPoints || []).map(p => `<li>${p}</li>`).join('');
+      box.innerHTML = `
+        <div class="lesson-card">
+          <h3>Unidad ${topic.num}: ${topic.title}</h3>
+          <p class="lesson-theory">${topic.theory || topic.desc || 'Contenido en preparación.'}</p>
+          ${pts ? `<div class="lesson-keypoints"><h4><i class="fas fa-lightbulb"></i> Puntos clave y fórmulas</h4><ul>${pts}</ul></div>` : ''}
+          <button type="button" class="btn-complete ${done ? 'done' : ''}" onclick="toggleTopicComplete(${topic.id})">
+            <i class="fas ${done ? 'fa-check-circle' : 'fa-circle'}"></i>
+            ${done ? 'Tema completado' : 'Marcar tema como completado'}
+          </button>
+        </div>
+      `;
+    }
+
+    window.selectTopic = function (topicId) {
+      if (!hasAccess) {
+        renderLessonDetail();
+        return;
+      }
+      activeTopicId = topicId;
+      if (user?.email) {
+        try {
+          localStorage.setItem(`edupro_last_lesson_${user.email.toLowerCase()}`, JSON.stringify({
+            courseId: Number(course.id),
+            topicId: Number(topicId),
+            updatedAt: Date.now(),
+          }));
+        } catch (error) {
+          console.warn('No se pudo guardar la última lección abierta.', error);
+        }
+      }
+      if (!viewedTopicIds.includes(Number(topicId))) {
+        viewedTopicIds.push(Number(topicId));
+        localStorage.setItem(viewedProgressKey, JSON.stringify(viewedTopicIds));
+        saveTopicProgress(topicId, completedTopicIds.includes(Number(topicId)), true);
+      }
+      renderTopics();
+      const relVideo = videos.find(v => Number(v.topicId) === Number(topicId));
+      if (relVideo) playVideo(relVideo.url);
+    };
+
+    window.toggleTopicComplete = function (topicId) {
+      topicId = Number(topicId);
+      if (completedTopicIds.includes(topicId)) {
+        completedTopicIds = completedTopicIds.filter(id => id !== topicId);
+      } else {
+        completedTopicIds.push(topicId);
+        if (!viewedTopicIds.includes(topicId)) viewedTopicIds.push(topicId);
+        if (window.EduProEngagement) {
+          EduProEngagement.recordStudyActivity(`topic_${course?.id}_${topicId}`, 30, user?.email);
+        }
+      }
+      localStorage.setItem(progressKey, JSON.stringify(completedTopicIds));
+      localStorage.setItem(viewedProgressKey, JSON.stringify(viewedTopicIds));
+      updateProgressBar();
+      renderTopics();
+      saveTopicProgress(topicId, completedTopicIds.includes(topicId), true);
+    };
+
+    function renderExercises() {
+      const box = document.getElementById('exercises-container');
+      if (!hasAccess) {
+        box.innerHTML = `
+          <div class="locked-panel">
+            <i class="fas fa-lock"></i>
+            <h3>Ejercicios prácticos exclusivos para alumnos</h3>
+            <p>Al adquirir el curso desbloquearás ejercicios interactivos de ${course.name} con retroalimentación paso a paso.</p>
+            <a href="${AuthAPI.appUrl(`checkout.html?type=course&id=${course.id}`)}" class="btn-enroll" style="display:inline-block;padding:11px 24px;margin-top:0">Desbloquear ahora</a>
+          </div>
+        `;
+        return;
+      }
+      if (!exercises.length) {
+        box.innerHTML = '<p style="color:#475569">No hay ejercicios disponibles aún.</p>';
+        return;
+      }
+      box.innerHTML = `<div class="quiz-list">${exercises.map((ex, idx) => `
+        <div class="quiz-card" id="ex-card-${idx}">
+          <div class="quiz-q">${idx + 1}. ${ex.q}</div>
+          <div class="quiz-opts">
+            ${ex.options.map((opt, oIdx) => `
+              <label class="quiz-opt" id="ex-opt-${idx}-${oIdx}">
+                <input type="radio" name="ex-${idx}" value="${oIdx}"/>
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <button type="button" class="btn-complete" style="margin-top:12px" onclick="checkExercise(${idx})">
+            <i class="fas fa-check"></i> Verificar respuesta
+          </button>
+          <div class="quiz-feedback" id="ex-fb-${idx}"></div>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    window.checkExercise = function (idx) {
+      const ex = exercises[idx];
+      const chosen = document.querySelector(`input[name="ex-${idx}"]:checked`);
+      const fb = document.getElementById(`ex-fb-${idx}`);
+      if (!chosen) {
+        fb.className = 'quiz-feedback err';
+        fb.textContent = 'Selecciona una opción antes de verificar.';
+        return;
+      }
+      const val = Number(chosen.value);
+      ex.options.forEach((_, oIdx) => {
+        const lbl = document.getElementById(`ex-opt-${idx}-${oIdx}`);
+        lbl.classList.remove('correct', 'wrong');
+        if (oIdx === ex.answer) lbl.classList.add('correct');
+        else if (oIdx === val) lbl.classList.add('wrong');
+      });
+      if (val === ex.answer) {
+        fb.className = 'quiz-feedback ok';
+        fb.innerHTML = `<strong>✓ ¡Correcto!</strong> ${ex.explanation}`;
+        if (window.EduProEngagement) {
+          EduProEngagement.recordStudyActivity(`ex_${course?.id}_${idx}`, 15, user?.email);
+        }
+      } else {
+        fb.className = 'quiz-feedback err';
+        fb.innerHTML = `<strong>✗ Incorrecto.</strong> ${ex.explanation}`;
+      }
+    };
+
+    function renderCertificatePanel(certificate, message = '') {
+      const box = document.getElementById('certificate-status');
+      if (!box) return;
+      if (!certificate) {
+        box.innerHTML = message ? `<div class="certificate-panel"><p>${escHtml(message)}</p></div>` : '';
+        return;
+      }
+      const verifyUrl = AuthAPI.appUrl(`verificar-certificado.html?code=${encodeURIComponent(certificate.code)}`);
+      const downloadUrl = AuthAPI.appUrl(`api/certificates.php?action=download&code=${encodeURIComponent(certificate.code)}`);
+      const deliveryText = certificate.emailSentAt
+        ? `El PDF fue enviado a ${escHtml(user.email)}.`
+        : certificate.pdfReady
+          ? 'El certificado está generado; el correo no se pudo enviar automáticamente.'
+          : 'El certificado fue emitido. Preparando el PDF y el correo…';
+      box.innerHTML = `
+        <div class="certificate-panel">
+          <h3>Certificado emitido</h3>
+          <p>${escHtml(certificate.courseName)} · ${certificate.score}/100 · Código ${escHtml(certificate.code)}</p>
+          <p>${message ? escHtml(message) : deliveryText}</p>
+          <div class="certificate-actions">
+            ${certificate.pdfReady ? `<a href="${downloadUrl}">Descargar PDF</a>` : ''}
+            <a class="secondary" href="${verifyUrl}" target="_blank" rel="noopener">Verificar certificado</a>
+            ${!certificate.emailSentAt ? `<button type="button" id="retry-certificate-email" onclick="retryCertificateEmail('${escHtml(certificate.code)}')">Reintentar envío por correo</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    async function createCertificatePdf(certificate) {
+      if (!window.jspdf?.jsPDF || typeof window.qrcode !== 'function') {
+        throw new Error('No se pudieron cargar las herramientas locales para crear el PDF y el código QR.');
+      }
+      const template = certificate.template || {};
+      const color = /^#[0-9a-f]{6}$/i.test(template.color || '') ? template.color : '#2563eb';
+      const rgb = color.slice(1).match(/.{2}/g).map(value => parseInt(value, 16));
+      const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      doc.setFillColor(255, 255, 255);
+      doc.rect(0, 0, 297, 210, 'F');
+      doc.setDrawColor(...rgb);
+      doc.setLineWidth(1.5);
+      doc.roundedRect(9, 9, 279, 192, 5, 5, 'S');
+      if (template.logo) {
+        const logoUrl = new URL(template.logo, window.location.href);
+        const response = await fetch(logoUrl.href);
+        if (!response.ok) throw new Error('No se pudo cargar el logotipo configurado en la plantilla.');
+        const logoBlob = await response.blob();
+        const imageFormat = { 'image/png': 'PNG', 'image/jpeg': 'JPEG', 'image/webp': 'WEBP' }[logoBlob.type];
+        if (!imageFormat) throw new Error('El logotipo debe ser PNG, JPG o WebP.');
+        const logoData = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('No se pudo leer el logotipo del certificado.'));
+          reader.readAsDataURL(logoBlob);
+        });
+        doc.addImage(logoData, imageFormat, 20, 17, 28, 28);
+      }
+      doc.setTextColor(...rgb);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(24);
+      doc.text(template.title || 'Certificado de finalización', 148.5, 39, { align: 'center', maxWidth: 250 });
+      const body = String(template.body || '')
+        .replace(/\[NOMBRE_ESTUDIANTE\]/g, () => certificate.studentName)
+        .replace(/\[NOMBRE_CURSO\]/g, () => certificate.courseName)
+        .replace(/\[CALIFICACION\]/g, () => `${certificate.score}/100`)
+        .replace(/\[HORAS\]/g, () => String(certificate.hours))
+        .replace(/\[FECHA\]/g, () => new Date(certificate.issuedAt).toLocaleDateString('es-MX'));
+      doc.setTextColor(51, 65, 85);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(14);
+      doc.text(doc.splitTextToSize(body, 220), 148.5, 71, { align: 'center', maxWidth: 220 });
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(19);
+      doc.text(certificate.studentName, 148.5, 111, { align: 'center', maxWidth: 220 });
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(12);
+      doc.text(`${certificate.courseName} · ${certificate.hours} horas`, 148.5, 124, { align: 'center', maxWidth: 220 });
+      doc.text(`Calificación final: ${certificate.score}/100`, 148.5, 136, { align: 'center' });
+      doc.setFontSize(9);
+      doc.text(`${template.signer || 'EduPro Química'} · ${template.signerRole || 'Dirección académica'}`, 148.5, 167, { align: 'center' });
+      doc.text(`Emitido el ${new Date(certificate.issuedAt).toLocaleDateString('es-MX')} · ${certificate.code}`, 148.5, 184, { align: 'center' });
+      const qr = window.qrcode(0, 'M');
+      qr.addData(AuthAPI.appUrl(`verificar-certificado.html?code=${encodeURIComponent(certificate.code)}`));
+      qr.make();
+      doc.addImage(qr.createDataURL(5, 2), 'PNG', 245, 145, 30, 30);
+      return doc;
+    }
+
+    async function emailCertificate(certificate) {
+      const doc = await createCertificatePdf(certificate);
+      const dataUri = doc.output('datauristring');
+      const result = await AuthAPI.apiRequest('api/certificates.php', 'email', {
+        code: certificate.code,
+        pdfBase64: dataUri.substring(dataUri.indexOf(',') + 1),
+      });
+      if (!result?.ok) throw new Error(result?.error || 'No se pudo enviar el certificado.');
+      certificate.pdfReady = Boolean(result.pdfReady);
+      if (result.emailSent) certificate.emailSentAt = new Date().toISOString();
+      return result;
+    }
+
+    async function issueCertificate() {
+      if (!user?.email || certificateRequestPending) return;
+      certificateRequestPending = true;
+      renderCertificatePanel(null, 'Validando el avance y la calificación en el servidor…');
+      try {
+        const result = await AuthAPI.apiRequest('api/certificates.php', 'issue', { courseId: Number(course.id) });
+        if (!result?.ok) throw new Error(result?.error || 'Aún no se cumplen los requisitos del certificado.');
+        const certificate = result.certificate;
+        if (!certificate.emailSentAt) {
+          try {
+            const delivery = await emailCertificate(certificate);
+            renderCertificatePanel(certificate, delivery.emailSent
+              ? `Enviado a ${user.email}.`
+              : 'El PDF quedó guardado, pero no se pudo enviar el correo. Verifica la configuración SMTP y reintenta.');
+          } catch (emailError) {
+            renderCertificatePanel(certificate, emailError.message || 'El certificado se emitió, pero falló el envío por correo.');
+          }
+        } else {
+          certificate.pdfReady = true;
+          renderCertificatePanel(certificate);
+        }
+      } catch (error) {
+        renderCertificatePanel(null, error.message || 'No se pudo emitir el certificado.');
+      } finally {
+        certificateRequestPending = false;
+      }
+    }
+
+    window.retryCertificateEmail = async function (code) {
+      const button = document.getElementById('retry-certificate-email');
+      if (button) button.disabled = true;
+      try {
+        const result = await AuthAPI.apiRequest('api/certificates.php', 'issue', { courseId: Number(course.id) });
+        if (!result?.ok || result.certificate.code !== code) {
+          throw new Error(result?.error || 'No se encontró el certificado para reenviar.');
+        }
+        const delivery = await emailCertificate(result.certificate);
+        renderCertificatePanel(result.certificate, delivery.emailSent
+          ? `Enviado a ${user.email}.`
+          : 'El PDF quedó guardado, pero el envío volvió a fallar. Revisa SMTP e intenta otra vez.');
+      } catch (error) {
+        setLearningSyncStatus(error.message || 'No se pudo reenviar el certificado.', true);
+      } finally {
+        if (button) button.disabled = false;
+      }
+    };
+
+    function renderExam() {
+      const box = document.getElementById('exam-container');
+      if (!hasAccess) {
+        box.innerHTML = `
+          <div class="locked-panel">
+            <i class="fas fa-lock"></i>
+            <h3>Examen final bloqueado</h3>
+            <p>Compra el curso para presentar el examen final evaluado y validar tu dominio de ${course.name}.</p>
+            <a href="${AuthAPI.appUrl(`checkout.html?type=course&id=${course.id}`)}" class="btn-enroll" style="display:inline-block;padding:11px 24px;margin-top:0">Ir al checkout</a>
+          </div>
+        `;
+        return;
+      }
+      if (!examQuestions.length) {
+        box.innerHTML = '<p style="color:#475569">Examen en preparación.</p>';
+        return;
+      }
+      const bestKey = `edupro_exam_${user?.email || 'guest'}_${course.id}`;
+      const bestScore = localStorage.getItem(bestKey);
+      box.innerHTML = `
+        <div id="exam-result-box">${serverCourseProgress.bestExamScore !== undefined
+          ? `<div class="exam-result ${Number(serverCourseProgress.bestExamScore) >= 70 ? 'pass' : 'fail'}"><strong>Mejor calificación validada: ${serverCourseProgress.bestExamScore}/100</strong></div>`
+          : bestScore !== null ? `<div class="exam-result ${Number(bestScore) >= 70 ? 'pass' : 'fail'}"><strong>Resultado guardado en este navegador: ${bestScore}% (pendiente de validación)</strong></div>` : ''}</div>
+        <div id="certificate-status"></div>
+        <form id="exam-form" class="quiz-list">
+          ${examQuestions.map((q, idx) => `
+            <div class="quiz-card">
+              <div class="quiz-q">${idx + 1}. ${q.q}</div>
+              <div class="quiz-opts">
+                ${q.options.map((opt, oIdx) => `
+                  <label class="quiz-opt" id="exam-opt-${idx}-${oIdx}">
+                    <input type="radio" name="exam-${idx}" value="${oIdx}" required/>
+                    <span>${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+          <div>
+            <button type="submit" class="btn-complete"><i class="fas fa-award"></i> Calificar examen final</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('exam-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let localHits = 0;
+        const answers = [];
+        examQuestions.forEach((q, idx) => {
+          const sel = document.querySelector(`input[name="exam-${idx}"]:checked`);
+          const val = sel ? Number(sel.value) : -1;
+          answers.push(val);
+          q.options.forEach((_, oIdx) => {
+            const lbl = document.getElementById(`exam-opt-${idx}-${oIdx}`);
+            lbl.classList.remove('correct', 'wrong');
+            if (oIdx === q.answer) lbl.classList.add('correct');
+            else if (oIdx === val) lbl.classList.add('wrong');
+          });
+          if (val === q.answer) localHits++;
+        });
+        const submitButton = e.currentTarget.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = 'Validando examen…';
+        try {
+          const result = await AuthAPI.apiRequest('api/learning.php', 'exam_submit', {
+            courseId: Number(course.id),
+            answers,
+          });
+          if (!result?.ok) throw new Error(result?.error || 'No se pudo validar el examen en el servidor.');
+          const pct = Number(result.score);
+          const questionCount = Number(result.questionCount) || 5;
+          const hits = Math.round((pct / 100) * questionCount);
+          const passed = Boolean(result.passed);
+          serverCourseProgress.bestExamScore = Number(result.bestScore);
+          localStorage.setItem(bestKey, String(result.bestScore));
+          if (window.EduProEngagement) {
+            EduProEngagement.recordStudyActivity(
+              passed ? `exam_pass_${course.id}` : `exam_try_${course.id}`,
+              passed ? 100 : 20,
+              user?.email
+            );
+          }
+          document.getElementById('exam-result-box').innerHTML = `
+            <div class="exam-result ${passed ? 'pass' : 'fail'}">
+              <strong>${passed ? '🎉 ¡Examen aprobado!' : '📚 Sigue repasando'} — Calificación validada: ${pct}/100 (${hits} de ${questionCount} preguntas)</strong>
+              <div style="font-size:.86rem;margin-top:4px">${passed ? 'La calificación quedó registrada en tu cuenta.' : 'Necesitas al menos 70/100. Revisa las respuestas marcadas en verde.'}</div>
+            </div>
+          `;
+          if (result.certificateEligible) issueCertificate();
+          else if (passed) renderCertificatePanel(null, 'Examen aprobado. Completa todas las lecciones del curso para emitir el certificado.');
+        } catch (error) {
+          const pct = Math.round((localHits / examQuestions.length) * 100);
+          localStorage.setItem(bestKey, String(pct));
+          document.getElementById('exam-result-box').innerHTML = `
+            <div class="exam-result fail">
+              <strong>Resultado local: ${pct}% (${localHits} de ${examQuestions.length} aciertos)</strong>
+              <div style="font-size:.86rem;margin-top:4px">${escHtml(error.message || 'No se pudo validar el examen. Conéctate al servidor para registrar la calificación y emitir el certificado.')}</div>
+            </div>
+          `;
+        } finally {
+          submitButton.disabled = false;
+          submitButton.innerHTML = '<i class="fas fa-award"></i> Calificar examen final';
+        }
+      });
+    }
+
+    function renderVideos() {
+      const list = document.getElementById('video-list-main');
+      if (!hasAccess) {
+        list.innerHTML = `
+          <div class="locked-panel">
+            <i class="fas fa-lock"></i>
+            <h3>Videos bloqueados</h3>
+            <p>Adquiere el curso para ver todas las clases en video.</p>
+          </div>
+        `;
+        return;
+      }
+      list.innerHTML = videos.length
+        ? videos.map(v => {
+            const tid = getYtId(v.url);
+            const thumb = tid ? `https://img.youtube.com/vi/${tid}/mqdefault.jpg` : '';
+            const relTopic = topics.find(t => Number(t.id) === Number(v.topicId));
+            return `<div class="video-item-side" onclick="playVideo('${v.url}');this.classList.add('active-vid')">
+              <div class="vid-thumb-sm">${thumb ? `<img src="${thumb}" alt="">` : `<i class="fab fa-youtube" style="color:#2563eb;font-size:1.3rem"></i>`}</div>
+              <div>
+                <div class="vid-title-sm">${v.title}</div>
+                <div class="vid-course-sm">${relTopic ? 'Unidad ' + relTopic.num + ': ' + relTopic.title : 'Video general'}</div>
+              </div>
+            </div>`;
+          }).join('')
+        : '<p style="color:#94a3b8;text-align:center;padding:20px">No hay videos adicionales para este curso.</p>';
+    }
+
+    async function checkPurchaseAccess() {
+      if (!user || !user.email) return false;
+      if (user.role === 'admin') return true;
+      const userEmail = user.email.toLowerCase();
+      const entitlementKey = `edupro_offline_entitlements_${userEmail}`;
+      const cacheOfflineEntitlements = (payments, subscriptions) => {
+        const courseIds = payments
+          .filter(payment => payment.status === 'pagado')
+          .flatMap(payment => payment.itemType === 'bundle' && Array.isArray(payment.courseIds)
+            ? payment.courseIds.map(Number)
+            : payment.itemType === 'course' ? [Number(payment.itemId)] : [])
+          .filter(Number.isFinite);
+        const activeAccess = subscriptions.filter(subscription =>
+          subscription.status === 'activa'
+          && subscription.itemType === 'subscription'
+          && Number(subscription.itemId) >= 2
+          && (!subscription.end || subscription.end >= new Date().toISOString().slice(0, 10))
+        );
+        const allAccessEnd = activeAccess.some(subscription => !subscription.end)
+          ? null
+          : activeAccess.map(subscription => subscription.end).sort().pop() || '';
+        try {
+          localStorage.setItem(entitlementKey, JSON.stringify({
+            checkedAt: Date.now(),
+            courseIds: Array.from(new Set(courseIds)),
+            hasAllAccess: activeAccess.length > 0,
+            allAccessEnd,
+          }));
+        } catch (error) {
+          console.warn('No se pudo guardar el acceso para uso sin conexión.', error);
+        }
+      };
+
+      if (window.AuthAPI) {
+        try {
+          const res = await AuthAPI.paymentRequest('my_purchases', null, { email: userEmail });
+          if (res?.ok) {
+            cacheOfflineEntitlements(res.payments || [], res.subscriptions || []);
+            const boughtCourse = (res.payments || []).some(p =>
+              p.status === 'pagado' && (
+                (p.itemType === 'course' && Number(p.itemId) === Number(course.id))
+                || (p.itemType === 'bundle' && Array.isArray(p.courseIds) && p.courseIds.map(Number).includes(Number(course.id)))
+              )
+            );
+            const activeSub = (res.subscriptions || []).some(s =>
+              s.status === 'activa' && s.itemType === 'subscription' && Number(s.itemId) >= 2
+              && (!s.end || s.end >= new Date().toISOString().slice(0, 10))
+            );
+            if (boughtCourse || activeSub) return true;
+            return false;
+          }
+        } catch (error) {
+          console.warn('No se pudo verificar el acceso en línea; se revisará el acceso guardado.', error);
+        }
+      }
+      try {
+        const cached = JSON.parse(localStorage.getItem(entitlementKey) || 'null');
+        const cacheIsFresh = cached && Number(cached.checkedAt) > Date.now() - 30 * 24 * 60 * 60 * 1000;
+        const cachedCourse = cacheIsFresh && Array.isArray(cached.courseIds)
+          && cached.courseIds.map(Number).includes(Number(course.id));
+        const cachedSubscription = cacheIsFresh && cached.hasAllAccess
+          && (!cached.allAccessEnd || cached.allAccessEnd >= new Date().toISOString().slice(0, 10));
+        return Boolean(cachedCourse || cachedSubscription);
+      } catch (error) {
+        console.warn('No se pudo leer el acceso guardado para uso sin conexión.', error);
+        return false;
+      }
+    }
+
+    const trialStorageKey = 'edupro_beginner_trial_v1';
+
+    function getTrialState() {
+      if (Number(course.id) !== 1) return { eligible: false, active: false };
+      try {
+        const stored = localStorage.getItem(trialStorageKey);
+        if (stored === null) return { eligible: !user, active: false };
+        const trial = JSON.parse(stored);
+        const expiresAt = Number(trial && trial.expiresAt);
+        return Number.isFinite(expiresAt) && expiresAt > Date.now()
+          ? { eligible: false, active: true, expiresAt }
+          : { eligible: false, active: false };
+      } catch (error) {
+        return { eligible: false, active: false };
+      }
+    }
+
+    function startTrialCountdown(expiresAt) {
+      if (trialTimer) clearInterval(trialTimer);
+      const update = () => {
+        const remaining = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
+        const clock = document.getElementById('trial-countdown');
+        if (clock) {
+          const minutes = Math.floor(remaining / 60);
+          const seconds = remaining % 60;
+          clock.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
+        }
+        if (remaining === 0) {
+          clearInterval(trialTimer);
+          trialTimer = null;
+          trialActive = false;
+          hasAccess = false;
+          initCoursePage();
+        }
+      };
+      update();
+      trialTimer = setInterval(update, 1000);
+    }
+
+    function beginTrial() {
+      const state = getTrialState();
+      if (!state.eligible) return;
+      const expiresAt = Date.now() + 60 * 60 * 1000;
+      try {
+        localStorage.setItem(trialStorageKey, JSON.stringify({ expiresAt }));
+      } catch (error) {
+        const feedback = document.getElementById('trial-feedback');
+        if (feedback) feedback.textContent = 'No se pudo iniciar la prueba en este navegador.';
+        return;
+      }
+      initCoursePage();
+    }
+
+    async function initCoursePage() {
+      if (!course) return;
+      if (trialTimer) {
+        clearInterval(trialTimer);
+        trialTimer = null;
+      }
+      trialActive = false;
+      document.title = course.name + ' – EduPro Química';
+      document.getElementById('course-title-view').textContent = course.name;
+      document.getElementById('course-breadcrumb-current').textContent = course.name;
+      document.getElementById('course-desc-view').textContent = course.desc;
+      document.getElementById('sidebar-course-name').textContent = course.name;
+      document.getElementById('sidebar-course-cat').textContent = course.cat === 'organica' ? 'Química Orgánica' : 'Química Inorgánica';
+      document.getElementById('sb-hours').textContent = course.hours + ' horas de contenido';
+      document.getElementById('sb-topics').textContent = topics.length + ' unidades temáticas';
+      document.getElementById('sb-level').textContent = course.level;
+      document.getElementById('sb-price').textContent = '$' + Number(course.price).toLocaleString() + ' MXN';
+      document.getElementById('course-meta-view').innerHTML = `
+        <span><i class="fas fa-clock"></i> ${course.hours} horas</span>
+        <span><i class="fas fa-signal"></i> ${course.level}</span>
+        <span><i class="fas fa-list-ul"></i> ${topics.length} unidades</span>
+        <span><i class="fas fa-pen-square"></i> ${exercises.length} ejercicios</span>
+        <span><i class="fas fa-award"></i> Examen final (${examQuestions.length} preguntas)</span>
+      `;
+
+      hasAccess = await checkPurchaseAccess();
+      const trialState = getTrialState();
+      if (!hasAccess && trialState.active) {
+        hasAccess = true;
+        trialActive = true;
+      }
+      const mobileTitle = document.getElementById('mobile-course-title');
+      const mobilePrice = document.getElementById('mobile-course-price');
+      const mobileAction = document.getElementById('mobile-course-action');
+      const mobileCta = document.getElementById('mobile-course-cta');
+      mobileTitle.textContent = course.name;
+      mobilePrice.textContent = hasAccess ? (trialActive ? 'Prueba en curso' : 'Acceso disponible') : '$' + Number(course.price).toLocaleString() + ' MXN';
+      mobileAction.href = hasAccess ? '#course-unlocked-content' : AuthAPI.appUrl(`checkout.html?type=course&id=${course.id}`);
+      mobileAction.textContent = hasAccess ? (trialActive ? 'Continuar prueba' : 'Continuar') : 'Comprar';
+      mobileCta.hidden = false;
+      await loadAdminCustomQuizzes();
+      await syncCourseProgress();
+
+      const enrollBtn = document.getElementById('btn-enroll-course');
+      const bannerEl = document.getElementById('access-banner');
+      const previewBox = document.getElementById('course-preview-box');
+      const unlockedBox = document.getElementById('course-unlocked-content');
+
+      if (hasAccess) {
+        previewBox.style.display = 'none';
+        unlockedBox.style.display = 'block';
+        if (!trialActive) window.dispatchEvent(new Event('edupro:course-unlocked'));
+        enrollBtn.textContent = '✓ Curso desbloqueado';
+        enrollBtn.style.background = '#2563eb';
+        enrollBtn.href = '#tab-topics';
+        bannerEl.innerHTML = trialActive
+          ? `<div class="access-banner unlocked"><div><strong><i class="fas fa-hourglass-half"></i> Prueba gratis en curso</strong><span>Acceso de una hora en este navegador. Tiempo restante: <b id="trial-countdown"></b>.</span></div></div>`
+          : `
+            <div class="access-banner unlocked">
+              <div>
+                <strong><i class="fas fa-unlock"></i> Acceso completo activo</strong>
+                <span>Tienes acceso al temario completo, ejercicios con solución y examen final.</span>
+              </div>
+            </div>
+          `;
+        if (trialActive) startTrialCountdown(trialState.expiresAt);
+        const initialVideo = videos.find(video => Number(video.topicId) === Number(activeTopicId)) || videos[0];
+        if (initialVideo) playVideo(initialVideo.url);
+        updateProgressBar();
+        renderTopics();
+        renderExercises();
+        renderExam();
+        renderVideos();
+        if (completedTopicIds.length === topics.length && Number(serverCourseProgress.bestExamScore || 0) >= 70) {
+          issueCertificate();
+        }
+      } else {
+        unlockedBox.style.display = 'none';
+        previewBox.style.display = 'block';
+        document.getElementById('progress-text').textContent = 'Disponible al comprar el curso';
+        const buyHref = AuthAPI.appUrl(`checkout.html?type=course&id=${course.id}`);
+        enrollBtn.href = buyHref;
+        bannerEl.innerHTML = `
+          <div class="access-banner locked">
+            <div>
+              <strong><i class="fas fa-lock"></i> Contenido bloqueado hasta completar la compra</strong>
+              <span>Inicia sesión y compra este curso para ver el temario, ejercicios y examen final.</span>
+            </div>
+            <a href="${buyHref}" class="btn-sm">Comprar ($${Number(course.price).toLocaleString()} MXN)</a>
+          </div>
+          ${trialState.eligible ? '<div class="trial-offer"><button type="button" class="btn-primary" id="start-trial">Probar gratis durante 1 hora</button><span>Solo para visitantes nuevos; se habilita una vez por navegador y no requiere iniciar sesión.</span><p id="trial-feedback" aria-live="polite"></p></div>' : ''}
+        `;
+        const trialButton = document.getElementById('start-trial');
+        if (trialButton) trialButton.addEventListener('click', beginTrial);
+        previewBox.innerHTML = `
+          <div class="lesson-card" style="margin-top:0">
+            <h3><i class="fas fa-info-circle" style="color:#2563eb"></i> Descripción del curso</h3>
+            <p class="lesson-theory" style="margin-bottom:18px">${course.desc}</p>
+            <div class="lesson-keypoints">
+              <h4><i class="fas fa-unlock-alt"></i> Qué incluye al comprarlo</h4>
+              <ul>
+                <li>Acceso completo a las <strong>${topics.length} unidades temáticas</strong> con teoría y fórmulas clave.</li>
+                <li><strong>${exercises.length} ejercicios interactivos</strong> con verificación y explicación paso a paso.</li>
+                <li><strong>Examen final</strong> evaluado (${examQuestions.length} preguntas) y seguimiento de progreso.</li>
+                <li>Clases en video y acceso desde tu cuenta de estudiante.</li>
+              </ul>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+              <a href="${buyHref}" class="btn-enroll" style="display:inline-block;padding:12px 24px;margin-top:0">
+                <i class="fas fa-shopping-cart"></i> Comprar curso ($${Number(course.price).toLocaleString()} MXN)
+              </a>
+              <a href="${AuthAPI.appUrl('index.html#planes')}" style="color:#2563eb;font-weight:600;font-size:.9rem">
+                Ver planes de suscripción
+              </a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    initCoursePage();
+    renderCourseInstructor();
+    renderRelatedCourses();
+    loadCourseReviews();
+  </script>
+  <script src="js/site-features.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/app-extras.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

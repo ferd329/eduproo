@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="assets/img/pwa-icon.svg"/>
+  <title>Crear Cuenta – EduPro Química</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+  <link rel="stylesheet" href="css/preloader.css"/>
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/theme-refresh.css" />
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+    </div>
+    <div class="loader-brand">EduPro Química</div>
+    <div class="loader-bar"></div>
+  </div>
+  <script src="js/preloader.js"></script>
+
+  <div class="auth-bg">
+    <div class="auth-bg-shape shape1"></div>
+    <div class="auth-bg-shape shape2"></div>
+    <div class="auth-bg-shape shape3"></div>
+  </div>
+
+  <div class="auth-wrapper">
+
+    <!-- Panel izquierdo -->
+    <div class="auth-side">
+      <a href="index.html" class="auth-logo">
+        <i class="fas fa-flask"></i>
+        <div>
+          <span class="logo-t">EduPro Química</span>
+          <span class="logo-s">Química</span>
+        </div>
+      </a>
+      <div class="auth-side-content">
+        <h2>Únete a miles de<br/>estudiantes</h2>
+        <p>Regístrate gratis y accede a los mejores cursos de Química. Cuando finalices recibirás un certificado que avala tus conocimientos.</p>
+        <div class="auth-features">
+          <div class="af-item"><i class="fas fa-check-circle"></i><span>Registro 100% gratuito</span></div>
+          <div class="af-item"><i class="fas fa-envelope"></i><span>Correo de bienvenida automático</span></div>
+          <div class="af-item"><i class="fas fa-certificate"></i><span>Certificados al finalizar</span></div>
+          <div class="af-item"><i class="fas fa-infinity"></i><span>Acceso de por vida al contenido</span></div>
+        </div>
+      </div>
+      <a href="index.html" class="back-site"><i class="fas fa-arrow-left"></i> Volver al sitio</a>
+    </div>
+
+    <!-- Formulario -->
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <div class="auth-card-body">
+          <h1 class="auth-title">Crear cuenta</h1>
+          <p class="auth-subtitle">Completa el formulario para registrarte</p>
+
+          <div class="alert alert-error"   id="reg-error"   style="display:none"><i class="fas fa-exclamation-circle"></i><span id="reg-error-msg"></span></div>
+          <div class="alert alert-success" id="reg-success" style="display:none"><i class="fas fa-check-circle"></i><span id="reg-success-msg"></span></div>
+
+          <form id="register-form" autocomplete="on" novalidate>
+
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> Nombre completo *</label>
+              <input type="text" id="r-name" placeholder="Nombre y apellidos" required autocomplete="name"/>
+              <span class="field-hint" id="hint-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Correo electrónico *</label>
+              <input type="email" id="r-email" placeholder="tu@correo.com" required autocomplete="email"/>
+              <span class="field-hint" id="hint-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> Contraseña *</label>
+              <div class="input-eye">
+                <input type="password" id="r-pass" placeholder="Mínimo 12 caracteres" minlength="12" required autocomplete="new-password"/>
+                <button type="button" class="eye-toggle" id="eye1"><i class="fas fa-eye"></i></button>
+              </div>
+              <div class="password-strength" id="pass-strength">
+                <div class="ps-bars">
+                  <div class="ps-bar" id="ps1"></div>
+                  <div class="ps-bar" id="ps2"></div>
+                  <div class="ps-bar" id="ps3"></div>
+                  <div class="ps-bar" id="ps4"></div>
+                </div>
+                <span class="ps-label" id="ps-label">Escribe tu contraseña</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> Confirmar contraseña *</label>
+              <div class="input-eye">
+                <input type="password" id="r-pass2" placeholder="Repite la contraseña" required autocomplete="new-password"/>
+                <button type="button" class="eye-toggle" id="eye2"><i class="fas fa-eye"></i></button>
+              </div>
+              <span class="field-hint" id="hint-pass2"></span>
+            </div>
+
+            <label class="checkbox-label terms-check">
+              <input type="checkbox" id="r-terms" required/>
+              Acepto los <a href="terminos.html" style="color:#2563eb">Términos y Condiciones</a> y el <a href="aviso-privacidad.html" style="color:#2563eb">Aviso de Privacidad</a>
+            </label>
+
+            <button type="submit" class="btn-auth" id="btn-register">
+              <span>Crear cuenta</span>
+              <div class="btn-spinner" id="reg-spinner" style="display:none"></div>
+            </button>
+          </form>
+
+          <div class="auth-divider">
+            <span>¿Ya tienes cuenta?</span>
+          </div>
+          <a href="login.html" class="btn-auth-outline">
+            <i class="fas fa-sign-in-alt"></i> Iniciar sesión
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth-api.js?v=20261128"></script>
+  <script>
+    // ── Ojos contraseña ──────────────────────────────────
+    function toggleEye(inputId, btnId) {
+      document.getElementById(btnId).addEventListener('click', () => {
+        const inp  = document.getElementById(inputId);
+        const icon = document.querySelector('#' + btnId + ' i');
+        if (inp.type === 'password') { inp.type = 'text'; icon.className = 'fas fa-eye-slash'; }
+        else { inp.type = 'password'; icon.className = 'fas fa-eye'; }
+      });
+    }
+    toggleEye('r-pass', 'eye1');
+    toggleEye('r-pass2', 'eye2');
+
+    // ── Fuerza contraseña ────────────────────────────────
+    document.getElementById('r-pass').addEventListener('input', function() {
+      const v = this.value;
+      let score = 0;
+      if (v.length >= 12)  score++;
+      if (v.length >= 16)  score++;
+      if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const labels = ['', 'Débil', 'Regular', 'Buena', '¡Excelente!'];
+      const colors = ['', '#2563eb', '#60a5fa', '#3b82f6', '#3b82f6'];
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('ps' + i).style.background = i <= score ? colors[score] : '#dbeafe';
+      }
+      document.getElementById('ps-label').textContent = labels[score] || 'Muy corta';
+      document.getElementById('ps-label').style.color  = colors[score] || '#94a3b8';
+    });
+
+    // ── Validar coincidencia ─────────────────────────────
+    document.getElementById('r-pass2').addEventListener('input', function() {
+      const hint = document.getElementById('hint-pass2');
+      if (this.value !== document.getElementById('r-pass').value) {
+        hint.textContent = '⚠ Las contraseñas no coinciden';
+        hint.style.color = '#2563eb';
+      } else {
+        hint.textContent = '✓ Las contraseñas coinciden';
+        hint.style.color = '#3b82f6';
+      }
+    });
+
+    // ── Submit ────────────────────────────────────────────
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name  = document.getElementById('r-name').value.trim();
+      const email = document.getElementById('r-email').value.trim();
+      const pass  = document.getElementById('r-pass').value;
+      const pass2 = document.getElementById('r-pass2').value;
+      const terms = document.getElementById('r-terms').checked;
+
+      hideMessages();
+
+      if (!terms)         { showError('Debes aceptar los términos y condiciones.'); return; }
+      if (pass !== pass2) { showError('Las contraseñas no coinciden.'); return; }
+
+      showSpinner(true);
+      try {
+        const data = await AuthAPI.request('register', {
+          name,
+          email,
+          password: pass,
+          password2: pass2,
+        });
+
+        if (data.ok) {
+          if (data.confirmationRequired) {
+            showSuccess('Cuenta creada. Confirma tu correo para poder iniciar sesión.');
+            return;
+          }
+          localStorage.setItem('edu_user', JSON.stringify(data.user));
+          const nextParam = new URLSearchParams(window.location.search).get('next');
+          let nextUrl = AuthAPI.appUrl('estudiante/dashboard.html');
+          if (nextParam) {
+            try {
+              const parsed = new URL(nextParam, window.location.href);
+              if (parsed.origin === window.location.origin) nextUrl = parsed.href;
+            } catch (e) {}
+          }
+          showSuccess('¡Cuenta creada! Revisa tu correo. Redirigiendo en 2 segundos…');
+          setTimeout(() => window.location.href = nextUrl, 2000);
+        } else {
+          showError(data.error || 'No se pudo crear la cuenta.');
+        }
+      } catch(err) {
+        showError(AuthAPI.getErrorMessage(err));
+        console.error(err);
+      } finally {
+        showSpinner(false);
+      }
+    });
+
+    function showError(msg)   {
+      const b = document.getElementById('reg-error');
+      document.getElementById('reg-error-msg').textContent = msg;
+      b.style.display = 'flex';
+    }
+    function showSuccess(msg) {
+      const b = document.getElementById('reg-success');
+      document.getElementById('reg-success-msg').textContent = msg;
+      b.style.display = 'flex';
+    }
+    function hideMessages() {
+      document.getElementById('reg-error').style.display   = 'none';
+      document.getElementById('reg-success').style.display = 'none';
+    }
+    function showSpinner(v) {
+      document.getElementById('reg-spinner').style.display = v ? 'inline-block' : 'none';
+      document.querySelector('#btn-register span').textContent = v ? 'Creando cuenta…' : 'Crear cuenta';
+    }
+  </script>
+  <script src="js/site-features.js"></script>
+  <script src="js/cookie-consent.js"></script>
+</body>
+</html>
